@@ -1,9 +1,31 @@
 package controller;
 
-public class Application {
+import javafx.application.Application;
+import javafx.stage.Stage;
+import view.ViewImpl;
 
-    public static void main(String[] args) {
-        // TODO Auto-generated method stub
+/**
+ * 
+ * Application performer.
+ *
+ */
+public class Main extends Application {
+
+    /**
+     * Entry point of Application.
+     * 
+     * @param args
+     *  Command-line arguments
+     */
+    public static void main(final String[] args) {
+        launch(args);
     }
 
+    /**
+     * The main entry point for all JavaFX applications.
+     */
+    @Override
+    public void start(final Stage primaryStage) {
+        new ViewImpl();
+    }
 }
