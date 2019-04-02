@@ -2,7 +2,7 @@ package controller;
 
 /**
  * 
- * Interface to control the main functions of the application.
+ * Interface to control the main functions of entities.
  *
  */
 
