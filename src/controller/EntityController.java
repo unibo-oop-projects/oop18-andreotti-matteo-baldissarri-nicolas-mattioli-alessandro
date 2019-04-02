@@ -2,7 +2,7 @@ package controller;
 
 /**
  * 
- * @author mannaro
+ * Interface to control the main functions of the application.
  *
  */
 
