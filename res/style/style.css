@@ -1,0 +1,14 @@
+#mainPane {
+	-fx-background-image:url("../menu/MenuBackground.gif");
+	-fx-background-size: cover;
+}
+
+#menu-buttons{
+	-fx-font-weight: bold;
+	-fx-text-fill: #ffffff;
+	-fx-background-color: none;
+}
+
+#menu-buttons:hover{
+	-fx-background-color: #ff0000;
+}
