@@ -68,7 +68,7 @@ public final class MainMenu extends Scene {
         layout.getChildren().addAll(title, buttonList);
         this.setRoot(layout);
         layout.setId("mainPane");
-        this.getStylesheets().add("style" +  File.separator + "style.css");
+        this.getStylesheets().add("style.css");
     }
     /**
      * Singleton getMenu method.
