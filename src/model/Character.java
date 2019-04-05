@@ -21,11 +21,11 @@ public interface Character extends Movable {
     /**
      * @return The height of the Stuntman
      */
-    int getHeight();
+    double getHeight();
 
     /**
      * @return The width of the Stuntman
      */
-    int getWidth();
+    double getWidth();
 
 }
