@@ -1,9 +1,7 @@
 package model;
 
 /**
- * 
  * Model each entity that can move in the environment.
- *
  */
 public interface Movable {
 
