@@ -42,6 +42,8 @@ public abstract class AbstractPosition implements Position {
 
     /**
      * Determines if two positions are equal.
+     * 
+     * @param o A possible position to compare
      */
     @Override
     public boolean equals(final Object o) {
@@ -54,6 +56,8 @@ public abstract class AbstractPosition implements Position {
 
     /**
      * Define the hashcode of this Position.
+     * 
+     * @return The hashcode
      */
     @Override
     public int hashCode() {
