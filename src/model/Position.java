@@ -15,4 +15,12 @@ public interface Position {
      */
     int getY();
 
+    /**
+     * Change entity's position.
+     * 
+     * @param pos The possible new position
+     * @return The entity's new position
+     */
+    Position changePosition(Position pos);
+
 }
