@@ -40,4 +40,24 @@ public abstract class AbstractPosition implements Position {
     @Override
     public abstract Position changePosition(int x, int y);
 
+    /**
+     * Determines if two positions are equal.
+     */
+    @Override
+    public boolean equals(final Object o) {
+        if (o instanceof Position) {
+            final Position p = (Position) o;
+            return this.x == p.getX() && this.y == p.getY();
+        }
+        return false;
+    }
+
+    /**
+     * Define the hashcode of this Position.
+     */
+    @Override
+    public int hashCode() {
+        return this.x ^ this.y;
+    }
+
 }
