@@ -14,18 +14,23 @@ public interface Character extends Movable {
     void move(int x, int y);
 
     /**
-     * @throws Stuntman cannot move down
+     * @throws UnsupportedOperationException {@link Stuntman} cannot move down
      */
     void moveDown();
 
     /**
-     * @return The height of the Stuntman
+     * @return The height of the {@link Stuntman}
      */
     double getHeight();
 
     /**
-     * @return The width of the Stuntman
+     * @return The width of the {@link Stuntman}
      */
     double getWidth();
+
+    /**
+     * @return The {@link Stuntman} environment
+     */
+    Position getPosition();
 
 }

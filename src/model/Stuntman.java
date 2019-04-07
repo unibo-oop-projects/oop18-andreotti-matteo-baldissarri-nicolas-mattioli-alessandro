@@ -8,6 +8,7 @@ public class Stuntman implements Character {
     private static final double RATIO = 0.1;
     private final double height;
     private final double width;
+    private final EntityEnvironment environment;
 
     /**
      * Defines the stuntman based on the game map.
@@ -18,6 +19,7 @@ public class Stuntman implements Character {
     public Stuntman(final int vertical, final int horizontal) {
         this.height = vertical * RATIO;
         this.width = horizontal * RATIO;
+        this.environment = new EntityEnvironment(new EntityPosition(0, 0));
     }
 
     @Override
@@ -64,6 +66,14 @@ public class Stuntman implements Character {
     @Override
     public double getWidth() {
         return this.width;
+    }
+
+    /**
+     * @return The Stuntman environment
+     */
+    @Override
+    public Position getPosition() {
+        return this.environment.getPosition();
     }
 
 }
