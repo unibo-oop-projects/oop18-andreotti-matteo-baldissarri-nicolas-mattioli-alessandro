@@ -6,12 +6,30 @@ package model;
 public class EntityEnvironment {
 
     private final EntityPosition position;
+    private final int xUpperBound;
+    private final int xLowerBound;
+    private final int yUpperBound;
+    private final int yLowerBound;
 
     /**
      * @param position The initial position of the entity
+     * @param borders  The entity's boundaries
      */
-    public EntityEnvironment(final EntityPosition position) {
+    public EntityEnvironment(final EntityPosition position, final Border borders) {
         this.position = position;
+        this.xUpperBound = borders.getRight();
+        this.xLowerBound = borders.getLeft();
+        this.yUpperBound = borders.getTop();
+        this.yLowerBound = borders.getBottom();
+    }
+
+    /**
+     * @param pos The position to compare
+     * @return If the position is within the boundaries
+     */
+    public boolean canMove(final Position pos) {
+        return pos.getX() >= this.xLowerBound && pos.getX() <= this.xUpperBound
+               && pos.getY() >= this.yLowerBound && pos.getY() <= this.yUpperBound;
     }
 
     /**
