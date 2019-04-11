@@ -15,7 +15,7 @@ public class EntityEnvironment {
      * @param position The initial position of the entity
      * @param borders  The entity's boundaries
      */
-    public EntityEnvironment(final Position position, final Border borders) {
+    public EntityEnvironment(final EntityPosition position, final Border borders) {
         this.position = position;
         this.xUpperBound = borders.getRight();
         this.xLowerBound = borders.getLeft();
@@ -35,9 +35,11 @@ public class EntityEnvironment {
     /**
      * Move the entity in a new position.
      * 
-     * @param pos The new possible position
+     * @param x The horizontal displacement
+     * @param y The vertical displacement
      */
-    public void move(final Position pos) {
+    public void move(final int x, final int y) {
+        final Position pos = this.position.changePosition(x, y);
         if (this.canMove(pos)) {
             this.position = pos;
         }

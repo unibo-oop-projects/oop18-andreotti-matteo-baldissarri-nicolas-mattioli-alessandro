@@ -16,24 +16,24 @@ public class EntityPosition extends AbstractPosition {
     /**
      * Change entity's position.
      * 
-     * @param pos The new position
+     * @param pos The entity displacement
      * @return The entity's new position
      */
     @Override
     public Position changePosition(final Position pos) {
-        return new EntityPosition(pos.getX(), pos.getY());
+        return new EntityPosition(this.getX() + pos.getX(), this.getY() + pos.getY());
     }
 
     /**
      * Change entity's position.
      * 
-     * @param x The new horizontal position
-     * @param y The new vertical position
-     * @return The entity's new position
+     * @param x The horizontal displacement
+     * @param y The vertical displacement
+     * @return The entity's new position 
      */
     @Override
     public Position changePosition(final int x, final int y) {
-        return new EntityPosition(x, y);
+        return new EntityPosition(this.getX() + x, this.getY() + y);
     }
 
 }
