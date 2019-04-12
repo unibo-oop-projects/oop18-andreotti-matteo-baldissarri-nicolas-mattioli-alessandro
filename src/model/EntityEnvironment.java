@@ -38,7 +38,7 @@ public class EntityEnvironment {
      * @param x The horizontal displacement
      * @param y The vertical displacement
      */
-    public void move(final int x, final int y) {
+    public void move(final double x, final double y) {
         final Position pos = this.position.changePosition(x, y);
         if (this.canMove(pos)) {
             this.position = pos;

@@ -8,12 +8,12 @@ public interface Position {
     /**
      * @return The horizontal position
      */
-    int getX();
+    double getX();
 
     /**
      * @return The vertical position
      */
-    int getY();
+    double getY();
 
     /**
      * Change entity's position.
@@ -30,6 +30,6 @@ public interface Position {
      * @param y The new vertical position
      * @return The entity's new position
      */
-    Position changePosition(int x, int y);
+    Position changePosition(double x, double y);
 
 }

@@ -9,7 +9,7 @@ public class EntityPosition extends AbstractPosition {
      * @param x The horizontal position
      * @param y The vertical position
      */
-    public EntityPosition(final int x, final int y) {
+    public EntityPosition(final double x, final double y) {
         super(x, y);
     }
 
@@ -32,7 +32,7 @@ public class EntityPosition extends AbstractPosition {
      * @return The entity's new position 
      */
     @Override
-    public Position changePosition(final int x, final int y) {
+    public Position changePosition(final double x, final double y) {
         return new EntityPosition(this.getX() + x, this.getY() + y);
     }
 

@@ -6,14 +6,14 @@ package model;
  */
 public abstract class AbstractPosition implements Position {
 
-    private final int x;
-    private final int y;
+    private final double x;
+    private final double y;
 
     /**
      * @param x The horizontal position
      * @param y The vertical position
      */
-    public AbstractPosition(final int x, final int y) {
+    public AbstractPosition(final double x, final double y) {
         this.x = x;
         this.y = y;
     }
@@ -22,7 +22,7 @@ public abstract class AbstractPosition implements Position {
      * @return The horizontal position
      */
     @Override
-    public int getX() {
+    public double getX() {
         return this.x;
     }
 
@@ -30,7 +30,7 @@ public abstract class AbstractPosition implements Position {
      * @return The vertical position
      */
     @Override
-    public int getY() {
+    public double getY() {
         return this.y;
     }
 
@@ -38,7 +38,7 @@ public abstract class AbstractPosition implements Position {
     public abstract Position changePosition(Position pos);
 
     @Override
-    public abstract Position changePosition(int x, int y);
+    public abstract Position changePosition(double x, double y);
 
     /**
      * Determines if two positions are equal.
@@ -61,7 +61,7 @@ public abstract class AbstractPosition implements Position {
      */
     @Override
     public int hashCode() {
-        return this.x ^ this.y;
+        return (int) Math.pow(this.x, this.y);
     }
 
 }
