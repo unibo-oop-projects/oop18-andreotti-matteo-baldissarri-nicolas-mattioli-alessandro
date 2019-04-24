@@ -23,7 +23,7 @@ public final class ComputeBorders {
      * @param dim The windows dimension
      * @return The border of the stuntman
      */
-    public static Border computeStuntmanBorder(final Position pos, final Pair<Integer, Integer> dim) {
+    public static Border computeStuntmanBorder(final Position pos, final Pair<Double, Double> dim) {
         return new Border(pos.getY() + dim.getY() * SIGHT_FLOOR - dim.getY() / 2, pos.getY() - dim.getY() / 2,
                 pos.getX() - dim.getX() * WINDOW_LEFT_OF_STUNTMAN - dim.getX() / 2,
                 pos.getX() + dim.getX() * WINDOW_RIGHT_OF_STUNTMAN + dim.getX() / 2);

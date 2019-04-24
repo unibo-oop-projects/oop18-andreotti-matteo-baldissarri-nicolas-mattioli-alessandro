@@ -1,24 +1,26 @@
 package model;
 
+import utils.ComputeBorders;
+import utils.Pair;
+
 /**
  * The Climber.
  */
 public class Stuntman implements Character {
 
-    private static final double RATIO = 0.1;
-    private final double height;
-    private final double width;
-    private final EntityEnvironment environment = null;
+    private static final double RATIO = 0.63;
+    private final EntityEnvironment environment;
+    private final Pair<Double, Double> stuntmanshift;
 
     /**
      * Defines the stuntman based on the game map.
      * 
-     * @param vertical   The vertical resolution of the game map
-     * @param horizontal The horizontal resolution f the gama map
+     * @param initPos The initial position of the stuntman
+     * @param shift   The displacement size of the stuntman
      */
-    public Stuntman(final int vertical, final int horizontal) {
-        this.height = vertical * RATIO;
-        this.width = horizontal * RATIO;
+    public Stuntman(final EntityPosition initPos, final Pair<Double, Double> shift) {
+        this.stuntmanshift = new Pair<Double, Double>(shift.getX() * RATIO, shift.getY());
+        this.environment = new EntityEnvironment(initPos, ComputeBorders.computeStuntmanBorder(initPos, shift));
     }
 
     /**
@@ -26,7 +28,7 @@ public class Stuntman implements Character {
      */
     @Override
     public void moveUp() {
-        this.move(0, this.height / 2);
+        this.move(0, this.stuntmanshift.getY());
     }
 
     /**
@@ -34,7 +36,7 @@ public class Stuntman implements Character {
      */
     @Override
     public void moveLeft() {
-        this.move(-this.width, 0);
+        this.move(-this.stuntmanshift.getX(), 0);
     }
 
     /**
@@ -42,7 +44,7 @@ public class Stuntman implements Character {
      */
     @Override
     public void moveRight() {
-        this.move(this.width, 0);
+        this.move(this.stuntmanshift.getX(), 0);
     }
 
     /**
@@ -69,7 +71,7 @@ public class Stuntman implements Character {
      */
     @Override
     public double getHeight() {
-        return this.height;
+        return this.stuntmanshift.getY() * 2;
     }
 
     /**
@@ -77,7 +79,7 @@ public class Stuntman implements Character {
      */
     @Override
     public double getWidth() {
-        return this.width;
+        return this.stuntmanshift.getX() * RATIO;
     }
 
     /**
