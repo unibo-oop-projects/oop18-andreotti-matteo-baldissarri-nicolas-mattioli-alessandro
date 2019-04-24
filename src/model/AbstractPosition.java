@@ -64,4 +64,14 @@ public abstract class AbstractPosition implements Position {
         return (int) Math.pow(this.x, this.y);
     }
 
+    /**
+     * Returns a string representation of the Position.
+     * 
+     * @return A string representation of the Position
+     */
+    @Override
+    public String toString() {
+        return "[" + this.x + ", " + this.y + "]";
+    }
+
 }

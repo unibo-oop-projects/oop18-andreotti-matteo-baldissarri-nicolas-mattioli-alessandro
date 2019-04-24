@@ -84,7 +84,7 @@ public class Pair<X, Y> {
     }
 
     /**
-     * Returns a string representation of the object.
+     * Returns a string representation of the Pair.
      * 
      * @return A string representation of the Pair.
      */
