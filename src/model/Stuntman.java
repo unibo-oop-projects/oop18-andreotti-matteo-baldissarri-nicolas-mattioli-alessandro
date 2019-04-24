@@ -8,7 +8,7 @@ public class Stuntman implements Character {
     private static final double RATIO = 0.1;
     private final double height;
     private final double width;
-    private final EntityEnvironment environment;
+    private final EntityEnvironment environment = null;
 
     /**
      * Defines the stuntman based on the game map.
@@ -19,37 +19,49 @@ public class Stuntman implements Character {
     public Stuntman(final int vertical, final int horizontal) {
         this.height = vertical * RATIO;
         this.width = horizontal * RATIO;
-        this.environment = new EntityEnvironment(new EntityPosition(0, 0));
     }
 
+    /**
+     * Allows to move forward.
+     */
     @Override
     public void moveUp() {
-        // TODO Auto-generated method stub
-
+        this.move(0, this.height / 2);
     }
 
+    /**
+     * Allows to move left.
+     */
     @Override
     public void moveLeft() {
-        // TODO Auto-generated method stub
-
+        this.move(-this.width, 0);
     }
 
+    /**
+     * Allows to move right.
+     */
     @Override
     public void moveRight() {
-        // TODO Auto-generated method stub
-
+        this.move(this.width, 0);
     }
 
+    /**
+     * Allows the stuntman to move.
+     * 
+     * @param x Where to move horizontally
+     * @param y Where to move vertically
+     */
     @Override
-    public void move(final int x, final int y) {
-        // TODO Auto-generated method stub
-
+    public void move(final double x, final double y) {
+        this.environment.move(x, y);
     }
 
+    /**
+     * @throws UnsupportedOperationException {@link Stuntman} cannot move down
+     */
     @Override
     public void moveDown() {
-        // TODO Auto-generated method stub
-
+        throw new UnsupportedOperationException();
     }
 
     /**

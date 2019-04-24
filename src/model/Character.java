@@ -11,7 +11,7 @@ public interface Character extends Movable {
      * @param x Where to move horizontally
      * @param y Where to move vertically
      */
-    void move(int x, int y);
+    void move(double x, double y);
 
     /**
      * @throws UnsupportedOperationException {@link Stuntman} cannot move down
