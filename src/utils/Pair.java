@@ -83,4 +83,14 @@ public class Pair<X, Y> {
         return true;
     }
 
+    /**
+     * Returns a string representation of the object.
+     * 
+     * @return A string representation of the Pair.
+     */
+    @Override
+    public String toString() {
+        return "Pair [x=" + this.x + ", y=" + this.y + "]";
+    }
+
 }
