@@ -5,10 +5,10 @@ package model;
  */
 public class Border {
 
-    private final int top;
-    private final int bottom;
-    private final int left;
-    private final int right;
+    private final double top;
+    private final double bottom;
+    private final double left;
+    private final double right;
 
     /**
      * @param top    The upper border
@@ -16,7 +16,7 @@ public class Border {
      * @param left   The left border
      * @param right  The right border
      */
-    public Border(final int top, final int bottom, final int left, final int right) {
+    public Border(final double top, final double bottom, final double left, final double right) {
         this.top = top;
         this.bottom = bottom;
         this.left = left;
@@ -27,28 +27,28 @@ public class Border {
     /**
      * @return The upper border
      */
-    public int getTop() {
+    public double getTop() {
         return this.top;
     }
 
     /**
      * @return The lower border
      */
-    public int getBottom() {
+    public double getBottom() {
         return this.bottom;
     }
 
     /**
      * @return The left border
      */
-    public int getLeft() {
+    public double getLeft() {
         return this.left;
     }
 
     /**
      * @return The right border
      */
-    public int getRight() {
+    public double getRight() {
         return this.right;
     }
 
