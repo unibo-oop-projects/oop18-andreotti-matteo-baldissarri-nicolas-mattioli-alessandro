@@ -16,7 +16,7 @@ public interface Property {
     void increment();
 
     /**
-     * Decrement the value of the proprierty.
+     * Decrement the value of the property.
      */
     void decrement();
 
