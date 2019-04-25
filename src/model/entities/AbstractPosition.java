@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * This class provides a skeletal implementation of the {@link Position}

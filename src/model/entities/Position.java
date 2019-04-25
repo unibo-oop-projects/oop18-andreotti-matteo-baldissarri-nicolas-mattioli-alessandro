@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Define entities position.

@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Models the environment in which a entity is situated.

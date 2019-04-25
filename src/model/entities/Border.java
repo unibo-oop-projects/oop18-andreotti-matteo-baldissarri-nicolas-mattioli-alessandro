@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Models the movement boundary of an entity.

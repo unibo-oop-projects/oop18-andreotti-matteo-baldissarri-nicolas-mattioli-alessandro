@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Model the Stuntman.
