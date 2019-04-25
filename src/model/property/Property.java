@@ -21,6 +21,11 @@ public interface Property {
     void decrement();
 
     /**
+     * @return If the property is at its maximum
+     */
+    boolean isMaximum();
+
+    /**
      * @return If the property is consumed
      */
     boolean isConsummate();

@@ -36,6 +36,9 @@ public abstract class AbstractProperty implements Property {
         }
     }
 
+    @Override
+    public abstract boolean isMaximum();
+
     /**
      * @return If the property is consumed
      */
