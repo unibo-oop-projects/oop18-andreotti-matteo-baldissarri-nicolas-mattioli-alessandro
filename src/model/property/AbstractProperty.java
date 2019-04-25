@@ -23,8 +23,15 @@ public abstract class AbstractProperty implements Property {
         return this.value;
     }
 
+    /**
+     * Increment the value of the property.
+     */
     @Override
-    public abstract void increment();
+    public void increment() {
+        if (!this.isMaximum()) {
+            this.value++;
+        }
+    }
 
     /**
      * Decrement the value of the property.
