@@ -54,4 +54,14 @@ public abstract class AbstractProperty implements Property {
         return this.value <= 0;
     }
 
+    /**
+     * Returns a string representation of the Property.
+     * 
+     * @return A string representation of the Property
+     */
+    @Override
+    public String toString() {
+        return this.getClass().getSimpleName() + ": " + this.value;
+    }
+
 }
