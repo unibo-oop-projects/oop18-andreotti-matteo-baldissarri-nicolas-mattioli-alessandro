@@ -23,7 +23,7 @@ public class EntityEnvironment {
      */
     public boolean canMove(final Position pos) {
         return pos.getX() >= this.borders.getLeft() && pos.getX() <= this.borders.getRight()
-               && pos.getY() >= this.borders.getBottom() && pos.getY() <= this.borders.getTop();
+                && pos.getY() <= this.borders.getBottom() && pos.getY() >= this.borders.getTop();
     }
 
     /**
