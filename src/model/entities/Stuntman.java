@@ -1,5 +1,7 @@
 package model.entities;
 
+import model.property.Life;
+import model.property.Property;
 import utils.ComputeBorders;
 import utils.Pair;
 
@@ -11,6 +13,7 @@ public class Stuntman implements Character {
     private static final double RATIO = 0.63;
     private final EntityEnvironment environment;
     private final Pair<Double, Double> stuntmanshift;
+    private final Property life;
 
     /**
      * Defines the stuntman based on the game map.
@@ -21,6 +24,7 @@ public class Stuntman implements Character {
     public Stuntman(final EntityPosition initPos, final Pair<Double, Double> shift) {
         this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
         this.environment = new EntityEnvironment(initPos, ComputeBorders.computeStuntmanBorder(initPos, shift));
+        this.life = new Life();
     }
 
     /**
@@ -80,6 +84,13 @@ public class Stuntman implements Character {
     @Override
     public double getWidth() {
         return this.stuntmanshift.getX() * RATIO;
+    }
+
+    /**
+     * @return The Stuntman's life
+     */
+    public Property getLife() {
+        return this.life;
     }
 
     /**
