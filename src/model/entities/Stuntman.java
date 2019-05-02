@@ -19,7 +19,7 @@ public class Stuntman implements Character {
      * @param shift   The displacement size of the stuntman
      */
     public Stuntman(final EntityPosition initPos, final Pair<Double, Double> shift) {
-        this.stuntmanshift = new Pair<Double, Double>(shift.getX() * RATIO, shift.getY());
+        this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
         this.environment = new EntityEnvironment(initPos, ComputeBorders.computeStuntmanBorder(initPos, shift));
     }
 
