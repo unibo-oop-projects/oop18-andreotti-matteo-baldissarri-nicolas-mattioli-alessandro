@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * This class provides a skeletal implementation of the {@link Position}
@@ -62,6 +62,16 @@ public abstract class AbstractPosition implements Position {
     @Override
     public int hashCode() {
         return (int) Math.pow(this.x, this.y);
+    }
+
+    /**
+     * Returns a string representation of the Position.
+     * 
+     * @return A string representation of the Position
+     */
+    @Override
+    public String toString() {
+        return "[" + this.x + ", " + this.y + "]";
     }
 
 }

@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Models the Position for the mobile entities.

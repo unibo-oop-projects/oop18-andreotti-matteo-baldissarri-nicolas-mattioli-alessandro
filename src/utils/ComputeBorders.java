@@ -1,7 +1,7 @@
 package utils;
 
-import model.Border;
-import model.Position;
+import model.entities.Border;
+import model.entities.Position;
 
 /**
  * Calculate entity boundaries.

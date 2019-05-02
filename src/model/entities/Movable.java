@@ -1,4 +1,4 @@
-package model;
+package model.entities;
 
 /**
  * Model each entity that can move in the environment.
