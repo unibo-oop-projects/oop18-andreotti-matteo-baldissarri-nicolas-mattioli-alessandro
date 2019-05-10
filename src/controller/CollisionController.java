@@ -32,26 +32,41 @@ public class CollisionController implements CollisionObserver {
     @Override
     public void colliedWithVase(final Position stuntmanPos, final Position vasePos,
             final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> vaseDim) {
-        if ((vasePos.getY() + vaseDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2
-                && vasePos.getY() + vaseDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
-                || vasePos.getY() - vaseDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
-                && vasePos.getY() - vaseDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2)
-                && vasePos.getX() + vaseDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
-                && vasePos.getX() + vaseDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2
-                || vasePos.getX() - vaseDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
-                && vasePos.getX() - vaseDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2) {
+        this.collideWithEnemies(stuntmanPos, vasePos, stuntmanDim, vaseDim);
+    }
+
+    /**
+     * Check if the stuntman collides with a hawk.
+     */
+    @Override
+    public void collideWithHawk(final Position stuntmanPos, final Position hawkPos,
+            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> hawkDim) {
+        this.collideWithEnemies(stuntmanPos, hawkPos, stuntmanDim, hawkDim);
+    }
+
+    /**
+     * Check if the stuntman collied with a enemy.
+     * 
+     * @param stuntmanPos The stuntman's position
+     * @param enemyPos    The position of the enemy
+     * @param stuntmanDim The stuntman's dimension
+     * @param enemyDim    The dimension of the enemy
+     */
+    private void collideWithEnemies(final Position stuntmanPos, final Position enemyPos,
+            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> enemyDim) {
+        if ((enemyPos.getY() + enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2
+                && enemyPos.getY() + enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
+                || enemyPos.getY() - enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
+                && enemyPos.getY() - enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2)
+                && enemyPos.getX() + enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
+                && enemyPos.getX() + enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2
+                || enemyPos.getX() - enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
+                && enemyPos.getX() - enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2) {
             this.stuntman.getLife().decrement();
             if (this.stuntman.getLife().isConsummate()) {
                 // GameController.lost()
             }
         }
-    }
-
-    @Override
-    public void collideWithHawk(final Position stuntmanPos, final Position hawkPos,
-            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> hawkDim) {
-        // TODO Auto-generated method stub
-
     }
 
 }
