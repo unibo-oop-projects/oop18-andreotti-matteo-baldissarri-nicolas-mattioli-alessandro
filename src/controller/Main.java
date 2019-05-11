@@ -2,7 +2,6 @@ package controller;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.ViewImpl;
 
 /**
  * 
@@ -26,6 +25,6 @@ public class Main extends Application {
      */
     @Override
     public void start(final Stage primaryStage) {
-        new ViewImpl();
+        new MainControllerImpl();
     }
 }
