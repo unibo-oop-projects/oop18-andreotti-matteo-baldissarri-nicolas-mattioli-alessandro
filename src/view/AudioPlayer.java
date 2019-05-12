@@ -16,6 +16,7 @@ public class AudioPlayer {
      * constructor that load main music.
      */
     public AudioPlayer() {
+        loadTune(Sound.MENUTRACK.getPath());
     }
 
     /**
@@ -33,16 +34,23 @@ public class AudioPlayer {
      * @param path Music path.
      */
     public void playMusic(final String path) {
-        stopMusic();
+        mediaPlayer.stop();
         loadTune(path);
         mediaPlayer.play();
     }
 
     /**
-     * method to stop music.
+     * method to pause music.
      */
-    public void stopMusic() {
-        mediaPlayer.stop();
+    public void pauseMusic() {
+        mediaPlayer.pause();
+    }
+
+    /**
+     * method to pause music.
+     */
+    public void resumeMusic() {
+        mediaPlayer.play();
     }
 
     private void loadTune(final String path) {

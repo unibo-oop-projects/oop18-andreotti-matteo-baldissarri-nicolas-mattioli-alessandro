@@ -1,5 +1,7 @@
 package controller;
 
+import view.AudioPlayer;
+import view.Sound;
 import view.View;
 import view.ViewImpl;
 
@@ -11,7 +13,7 @@ import view.ViewImpl;
 public final class MainControllerImpl implements MainController {
 
     private final View view = new ViewImpl();
-
+    private final AudioPlayer player = new AudioPlayer();
 
     /**
      * 
@@ -23,6 +25,7 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void menu() {
+        player.playMusic(Sound.MENUTRACK.getPath());
         new MenuControllerImpl(view, this);
     }
 
