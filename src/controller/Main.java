@@ -13,8 +13,7 @@ public class Main extends Application {
     /**
      * Entry point of Application.
      * 
-     * @param args
-     *  Command-line arguments
+     * @param args Command-line arguments
      */
     public static void main(final String[] args) {
         launch(args);
