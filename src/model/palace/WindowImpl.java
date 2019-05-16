@@ -23,14 +23,6 @@ public class WindowImpl implements Window {
         this.windowPosition = p;
     }
 
-    /**
-     * 
-     * Window builder.
-     * 
-     */
-    public WindowImpl() {
-    }
-
     private StatusOfWindow nextStatus() {
         return status.equals(StatusOfWindow.OPEN) ? StatusOfWindow.PARTIAL_CLOSE
                 : status.equals(StatusOfWindow.PARTIAL_CLOSE) ? StatusOfWindow.CLOSE : StatusOfWindow.OPEN;
@@ -54,14 +46,6 @@ public class WindowImpl implements Window {
         return this.status;
     }
 
-    /**
-     * 
-     * @param p The new position.
-     * 
-     */
-    public void changePosition(final Position p) {
-        this.windowPosition = p;
-    }
 
     /**
      * 

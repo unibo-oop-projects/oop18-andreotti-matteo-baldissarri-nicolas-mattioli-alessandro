@@ -5,6 +5,8 @@ import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.entities.Position;
+
 /**
  * 
  * Implements the Palace.
@@ -19,10 +21,11 @@ public class PalaceImpl implements Palace {
     /**
      * 
      * Palace builder.
+     * @param p List contains the Position of all Windows.
      * 
      */
-    public PalaceImpl() {
-        this.floors = Stream.generate(FloorImpl::new)
+    public PalaceImpl(final List<List<Position>> p) {
+        this.floors = Stream.generate(() -> new FloorImpl(p.remove(0)))
                             .limit(VISIBLE_FLOORS)
                             .collect(Collectors.toList());
     }

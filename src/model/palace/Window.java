@@ -34,13 +34,6 @@ public interface Window {
 
     /**
      * 
-     * @param p The new position.
-     * 
-     */
-    void changePosition(Position p);
-
-    /**
-     * 
      * @return The position of Window.
      * 
      */
