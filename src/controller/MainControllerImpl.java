@@ -26,7 +26,7 @@ public final class MainControllerImpl implements MainController {
     @Override
     public void menu() {
         player.playMusic(Sound.MENUTRACK.getPath());
-        new MenuControllerImpl(view, this);
+        new MenuControllerImpl(view, this, player);
     }
 
     @Override

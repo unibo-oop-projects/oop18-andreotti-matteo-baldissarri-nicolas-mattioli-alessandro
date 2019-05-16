@@ -1,5 +1,6 @@
 package controller;
 
+import view.AudioPlayer;
 import view.View;
 
 /**
@@ -11,15 +12,18 @@ public final class MenuControllerImpl implements MenuController {
 
     private final MainController controller;
     private final View view;
+    private final AudioPlayer player;
 
     /**
      * 
-     * @param controller MainController.
-     * @param view MainView.
+     * @param controller the main controller.
+     * @param view       the application view.
+     * @param player     the application audio.
      */
-    public MenuControllerImpl(final View view, final MainController controller) {
+    public MenuControllerImpl(final View view, final MainController controller, final AudioPlayer player) {
         this.controller = controller;
         this.view = view;
+        this.player = player;
         goToMainMenu();
     }
 
@@ -53,8 +57,18 @@ public final class MenuControllerImpl implements MenuController {
     }
 
     @Override
+    public void sfxVolumeChanger(final double volume) {
+        player.setSfxVol(volume);
+    }
+
+    @Override
+    public void musicVolumeChanger(final double volume) {
+        player.setMusicVol(volume);
+    }
+
+    @Override
     public void quit() {
-       controller.exit();
+        controller.exit();
 
     }
 
