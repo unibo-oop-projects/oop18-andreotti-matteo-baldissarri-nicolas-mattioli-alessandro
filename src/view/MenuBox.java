@@ -23,4 +23,15 @@ public class MenuBox extends VBox {
         setTranslateY(TRANSLATEY);
     }
 
+    /**
+     * 
+     * @param x Horizontal position of Menu box.
+     * @param y Vertical position of Menu box.
+     */
+    public MenuBox(final double x, final double y) {
+        super();
+        setTranslateX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / x);
+        setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / y);
+    }
+
 }

@@ -1,6 +1,7 @@
 package controller;
 
 import view.AudioPlayer;
+import view.CreditsView;
 import view.MainMenuView;
 import view.OptionsView;
 import view.View;
@@ -53,7 +54,7 @@ public final class MenuControllerImpl implements MenuController {
 
     @Override
     public void goToCredits() {
-        // TODO Auto-generated method stub
+        view.setMenu(new CreditsView(this, view.getScene()));
 
     }
 
