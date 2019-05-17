@@ -2,6 +2,7 @@ package controller;
 
 import view.AudioPlayer;
 import view.MainMenuView;
+import view.OptionsView;
 import view.View;
 
 /**
@@ -47,8 +48,7 @@ public final class MenuControllerImpl implements MenuController {
 
     @Override
     public void goToOptions() {
-        // TODO Auto-generated method stub
-
+        view.setMenu(new OptionsView(this, view.getScene(), player.getMusicVol(), player.getSfxVol()));
     }
 
     @Override
