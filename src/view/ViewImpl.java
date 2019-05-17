@@ -39,7 +39,7 @@ public final class ViewImpl implements View {
     @Override
     public void mainMenu(final MenuController controller) {
         new KeyboardInput(scene, this.controller);
-        new MainMenu(controller, scene);
+        new MainMenuView(controller, scene);
     }
 
     @Override
