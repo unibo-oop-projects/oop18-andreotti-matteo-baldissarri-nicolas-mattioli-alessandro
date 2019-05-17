@@ -12,8 +12,8 @@ import javafx.scene.image.ImageView;
  */
 public class MenuTitle extends ImageView {
 
-    private static final double TITLESCALEX = 2953;
-    private static final double TITLESCALEY = 1661.5;
+    private static final double TITLESCALEX = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 2953;
+    private static final double TITLESCALEY = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 1661.5;
 
     /**
      * 
@@ -22,8 +22,8 @@ public class MenuTitle extends ImageView {
      */
     public MenuTitle(final double x, final double y) {
         super("menu" + File.separator + "logo.png");
-        setScaleX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / TITLESCALEX);
-        setScaleY(Toolkit.getDefaultToolkit().getScreenSize().getHeight() / TITLESCALEY);
+        setScaleX(TITLESCALEX);
+        setScaleY(TITLESCALEY);
         setTranslateX(-(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / x));
         setTranslateY(-(Toolkit.getDefaultToolkit().getScreenSize().getHeight() / y));
     }
