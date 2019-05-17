@@ -15,16 +15,12 @@ import javafx.scene.input.KeyEvent;
 public class KeyboardInput {
 
     private KeyCode pressedKey = KeyCode.UNDEFINED;
-    private final Optional<MainController> controller;
+    private Optional<MainController> controller;
 
     /**
-     * Constructor of KeyboardInput.
-     * 
-     * @param mainScene   NewGame scene.
-     * @param controller2 MainController.
+     * @param mainScene The view main scene.
      */
-    public KeyboardInput(final Scene mainScene, final Optional<MainController> controller2) {
-        this.controller = controller2;
+    public KeyboardInput(final Scene mainScene) {
         mainScene.addEventHandler(KeyEvent.KEY_PRESSED, this::onKeyEvent);
     }
 
@@ -52,5 +48,13 @@ public class KeyboardInput {
             controller.get().exit();
         }
         pressedKey = KeyCode.UNDEFINED;
+    }
+
+    /**
+     * 
+     * @param controller The main controller.
+     */
+    public void setController(final MainController controller) {
+        this.controller = Optional.of(controller);
     }
 }

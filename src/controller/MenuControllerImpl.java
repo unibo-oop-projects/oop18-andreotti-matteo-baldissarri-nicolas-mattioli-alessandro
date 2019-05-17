@@ -1,6 +1,7 @@
 package controller;
 
 import view.AudioPlayer;
+import view.MainMenuView;
 import view.View;
 
 /**
@@ -29,7 +30,7 @@ public final class MenuControllerImpl implements MenuController {
 
     @Override
     public void goToMainMenu() {
-        view.mainMenu(this);
+        view.setMenu(new MainMenuView(this, view.getScene()));
     }
 
     @Override

@@ -1,7 +1,8 @@
 package view;
 
 import controller.MainController;
-import controller.MenuController;
+import javafx.scene.Scene;
+import javafx.scene.layout.StackPane;
 
 
 /**
@@ -13,17 +14,15 @@ public interface View {
 
     /**
      * 
-     * @param controller
-     *          controller for menus
+     * @param root The new scene root.
      */
-    void mainMenu(MenuController controller);
+    void setMenu(StackPane root);
 
     /**
      * 
-     * @return
-     *          game view root.
+     * @return the mainScene.
      */
-    GameView newGameView();
+    Scene getScene();
 
     /**
      * 
