@@ -12,12 +12,12 @@ import model.palace.Palace;
 import utils.Pair;
 
 /**
- * 
  * Builds and maintains entities.
- * 
  */
 public final class EntityFactory {
 
+    private static final int INIT_FLOOR_STUNTMAN_LOCATED = 1;
+    private static final int INIT_WINDOW_STUNTMAN_LOCATED = 3;
     private static final int SIGHT_FLOOR = 11;
     private static final int WINDOWS_PER_FLOOR = 6;
     private static final double SCREEN_X_RATIO = 0.4;
@@ -28,41 +28,38 @@ public final class EntityFactory {
     private Palace palace;
 
     /**
-     * 
-     * Instantiate the factory controller.
-     * 
+     * Instantiate the factory controller and the entities.
      */
     public EntityFactory() {
         this.factoryObserver = new EntityFactoryController();
+        this.palace();
+        this.stuntman();
     }
 
     /**
-     * 
-     * Initialize the Stuntman.
-     * 
-     * @param initPos The stuntman's initial position
-     * @param shift   The displacement size of the Stuntman
-     * 
-     */
-    public void stuntman(final EntityPosition initPos, final Pair<Double, Double> shift) {
-        this.stuntman = this.factoryObserver.createStuntman(initPos, shift);
-    }
-
-    /**
-     * 
      * Initialize the Palace.
-     * 
      */
     public void palace() {
         this.palace = this.factoryObserver.createPalace(this.createWindowsPosition());
     }
 
     /**
-     * 
+     * Initialize the Stuntman.
+     */
+    public void stuntman() {
+        this.stuntman = this.factoryObserver.createStuntman(
+                new EntityPosition(
+                        this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
+                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
+                        this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
+                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getY()),
+                new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT));
+    }
+
+    /**
      * Add the positions to the windows.
      * 
      * @return The list of position lists.
-     * 
      */
     private List<List<Position>> createWindowsPosition() {
         List<List<Position>> windowsPosition = new ArrayList<List<Position>>();
@@ -80,20 +77,17 @@ public final class EntityFactory {
     }
 
     /**
-     * 
+     * @return The Palace.
+     */
+    public Palace getPalace() {
+        return this.palace;
+    }
+
+    /**
      * @return The Stuntman
-     * 
      */
     public Stuntman getStuntman() {
         return this.stuntman;
     }
 
-    /**
-     * 
-     * @return The Palace.
-     * 
-     */
-    public Palace getPalace() {
-        return this.palace;
-    }
 }
