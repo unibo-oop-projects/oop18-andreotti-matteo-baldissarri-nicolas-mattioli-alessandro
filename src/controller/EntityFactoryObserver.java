@@ -1,7 +1,11 @@
 package controller;
 
+import java.util.List;
+
 import model.entities.EntityPosition;
+import model.entities.Position;
 import model.entities.Stuntman;
+import model.palace.Palace;
 import utils.Pair;
 
 /**
@@ -17,5 +21,13 @@ public interface EntityFactoryObserver {
      * @return The Stuntman
      */
     Stuntman createStuntman(EntityPosition initPos, Pair<Double, Double> shift);
+
+    /**
+     * Create the Palace.
+     * 
+     * @param positions The list of window positions
+     * @return The Palace
+     */
+    Palace createPalace(List<List<Position>> positions);
 
 }
