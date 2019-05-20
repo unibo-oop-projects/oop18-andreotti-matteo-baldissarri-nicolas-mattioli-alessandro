@@ -52,7 +52,7 @@ public final class EntityFactory {
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
                                 .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
-                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getY()),
+                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getY() + WINDOWS_HEIGHT / 2),
                 new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT));
     }
 
@@ -67,8 +67,10 @@ public final class EntityFactory {
         for (int i = 0; i <= SIGHT_FLOOR; i++) {
             for (int j = 0; j < WINDOWS_PER_FLOOR; j++) {
                 tmp.add(new EntityPosition(
-                        Toolkit.getDefaultToolkit().getScreenSize().getWidth() * SCREEN_X_RATIO + j * WINDOWS_WIDTH,
-                        Toolkit.getDefaultToolkit().getScreenSize().getHeight() - i * WINDOWS_HEIGHT));
+                        Toolkit.getDefaultToolkit().getScreenSize().getWidth() * SCREEN_X_RATIO + j * WINDOWS_WIDTH
+                                + WINDOWS_WIDTH / 2,
+                        Toolkit.getDefaultToolkit().getScreenSize().getHeight() - i * WINDOWS_HEIGHT
+                                - WINDOWS_HEIGHT / 2));
             }
             windowsPosition.add(new ArrayList<>(tmp));
             tmp.clear();
