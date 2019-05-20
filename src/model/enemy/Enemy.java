@@ -1,55 +1,27 @@
 package model.enemy;
 
+import model.entities.Movable;
 import model.entities.Position;
 
 /**
  * 
- * Abstract Enemy class.
+ * Interface of Abstract Enemy class.
  *
  */
-public abstract class Enemy {
-
-    /**
-     * 
-     * The position of Enemy.
-     * 
-     */
-    protected Position position;
-
-    /**
-     * 
-     * @param position The position of enemy.
-     * 
-     */
-    public Enemy(final Position position) {
-        this.position = position;
-    }
+public interface Enemy extends Movable {
 
     /**
      * 
      * @return The Position of Enemy.
      * 
      */
-    public Position getPosition() {
-        return this.position;
-    }
+    Position getPosition();
 
     /**
      * 
-     * @param position The new position.
+     * Update the position of Enemy.
      * 
      */
-    public void updatePosition(final Position position) {
-        this.position = position;
-    }
-
-    /**
-     * 
-     * @param y The new y value.
-     * 
-     */
-    public void updatePosition(final double y) {
-        this.position.changePosition(this.position.getX(), y);
-    }
+    void move();
 
 }
