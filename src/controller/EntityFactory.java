@@ -75,7 +75,7 @@ public final class EntityFactory {
             windowsPosition.add(new ArrayList<>(tmp));
             tmp.clear();
         }
-        return Collections.unmodifiableList(windowsPosition);
+        return windowsPosition;
     }
 
     /**
