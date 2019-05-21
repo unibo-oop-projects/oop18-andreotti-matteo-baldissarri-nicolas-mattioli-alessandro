@@ -2,7 +2,6 @@ package controller;
 
 import java.awt.Toolkit;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 import model.entities.EntityPosition;
@@ -18,7 +17,7 @@ public final class EntityFactory {
 
     private static final int INIT_FLOOR_STUNTMAN_LOCATED = 1;
     private static final int INIT_WINDOW_STUNTMAN_LOCATED = 3;
-    private static final int SIGHT_FLOOR = 11;
+    private static final int SIGHT_FLOOR = 12;
     private static final int WINDOWS_PER_FLOOR = 6;
     private static final double SCREEN_X_RATIO = 0.4;
     private static final double WINDOWS_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 12.5;
