@@ -22,7 +22,7 @@ public class CreditsView extends StackPane {
 
     private final MenuTitle title = new MenuTitle(3.7, 4);
     private final MenuBox rolesBox = new MenuBox();
-    private final MenuBox peopleBox = new MenuBox(2.5, 3.8);
+    private final MenuBox peopleBox = new MenuBox(2.5, 2);
     private final List<Label> labels = new ArrayList<>();
     private final List<Label> peopleLabels = new ArrayList<>();
     private final MenuButton back = new MenuButton("BACK");
