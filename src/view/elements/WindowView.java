@@ -23,11 +23,11 @@ public class WindowView extends AbstractElementView {
     public WindowView() {
         super(new Dimension2D(DIMENSION_WIDTH, DIMENSION_HEIGHT));
         getSprites().addAll(Arrays.asList(
-                new Image("entity" + File.separator + "window" + File.separator + "windowClosed.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "window" + File.separator + "windowHalfClosed.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "window" + File.separator + "windowOpen.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true)));
+                new Image("entity" + File.separator + "window" + File.separator + "windowClosed.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "window" + File.separator + "windowHalfClosed.png",
+                        DIMENSION_WIDTH, DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "window" + File.separator + "windowOpen.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true)));
     }
 }

@@ -23,23 +23,23 @@ public class HawkView extends AbstractElementView {
     public HawkView() {
         super(new Dimension2D(DIMENSION_WIDTH, DIMENSION_HEIGHT));
         getSprites().addAll(Arrays.asList(
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk00.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk01.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk02.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk03.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk04.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk05.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk06.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk07.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true),
-                new Image("entity" + File.separator + "hawk" + File.separator + "hawk08.png", DIMENSION_WIDTH, DIMENSION_HEIGHT, false,
-                        true)));
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk00.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk01.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk02.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk03.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk04.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk05.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk06.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk07.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true),
+                new Image("entity" + File.separator + "hawk" + File.separator + "hawk08.png", DIMENSION_WIDTH,
+                        DIMENSION_HEIGHT, false, true)));
     }
 }
