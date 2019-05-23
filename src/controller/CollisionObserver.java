@@ -1,6 +1,10 @@
 package controller;
 
+import java.util.List;
+
 import model.entities.Position;
+import model.entities.Stuntman;
+import model.palace.Floor;
 import utils.Pair;
 
 /**
@@ -10,8 +14,12 @@ public interface CollisionObserver {
 
     /**
      * Check if the stuntman is over a closed window.
+     * 
+     * @param stuntman     The Stuntman
+     * @param floors       The floors list of the Palace
+     * @param windowHeight The windows height
      */
-    void collideWithClosedWindow();
+    void collideWithClosedWindow(Stuntman stuntman, List<Floor> floors, double windowHeight);
 
     /**
      * Check if the stuntman collides with a vase.

@@ -1,29 +1,46 @@
 package controller;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
+import model.entities.EntityPosition;
 import model.entities.Position;
 import model.entities.Stuntman;
+import model.palace.Floor;
+import model.palace.Window;
 import utils.Pair;
 
 /**
  * Manage the collisions between entities.
  */
-public class CollisionController implements CollisionObserver {
+public final class CollisionController implements CollisionObserver {
 
-    private final Stuntman stuntman;
+    private final MainController main;
 
     /**
-     * Initialize the stuntman.
-     * 
-     * @param stuntman The stuntman
+     * @param main The MainController
      */
-    public CollisionController(final Stuntman stuntman) {
-        this.stuntman = stuntman;
+    public CollisionController(final MainController main) {
+        this.main = main;
     }
 
     @Override
-    public void collideWithClosedWindow() {
-        // TODO Auto-generated method stub
-
+    public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors, final double windowHeight) {
+        final List<Window> windows = floors.stream()
+                                           .map(fl -> fl.getWindows())
+                                           .flatMap(List::stream)
+                                           .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
+                                           .collect(Collectors.toList());
+        if (windows.stream()
+                .anyMatch(win -> new EntityPosition(win.getPosition().getX(),
+                        win.getPosition().getY() - windowHeight / 2).equals(stuntman.getPosition())
+                        || new EntityPosition(win.getPosition().getX(), win.getPosition().getY() + windowHeight / 2)
+                                .equals(stuntman.getPosition()))) {
+            while (!stuntman.getLife().isConsummate()) {
+                stuntman.getLife().decrement();
+            }
+            this.main.gameOver();
+        }
     }
 
     /**
@@ -57,15 +74,15 @@ public class CollisionController implements CollisionObserver {
         if ((enemyPos.getY() + enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2
                 && enemyPos.getY() + enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
                 || enemyPos.getY() - enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
-                && enemyPos.getY() - enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2)
+                        && enemyPos.getY() - enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2)
                 && enemyPos.getX() + enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
                 && enemyPos.getX() + enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2
                 || enemyPos.getX() - enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
-                && enemyPos.getX() - enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2) {
-            this.stuntman.getLife().decrement();
-            if (this.stuntman.getLife().isConsummate()) {
-                // GameController.lost()
-            }
+                        && enemyPos.getX() - enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2) {
+//            this.stuntman.getLife().decrement();
+//            if (this.stuntman.getLife().isConsummate()) {
+//                 GameController.lost()
+//            }
         }
     }
 
