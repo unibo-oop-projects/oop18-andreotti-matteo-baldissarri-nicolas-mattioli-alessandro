@@ -2,7 +2,6 @@ package controller;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
-import view.ViewImpl;
 
 /**
  * 
@@ -14,8 +13,7 @@ public class Main extends Application {
     /**
      * Entry point of Application.
      * 
-     * @param args
-     *  Command-line arguments
+     * @param args Command-line arguments
      */
     public static void main(final String[] args) {
         launch(args);
@@ -26,6 +24,6 @@ public class Main extends Application {
      */
     @Override
     public void start(final Stage primaryStage) {
-        new ViewImpl();
+        new MainControllerImpl();
     }
 }

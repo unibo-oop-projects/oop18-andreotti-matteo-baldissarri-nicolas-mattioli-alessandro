@@ -1,5 +1,7 @@
 package controller;
 
+import model.palace.Palace;
+
 /**
  * 
  * Interface to control the main functions of entities.
@@ -9,9 +11,12 @@ package controller;
 public interface EntityController {
 
     /**
+     * 
      * Change the status of all windows in the palace.
+     * @param palace The palace on which to change the state of the windows 
+     * 
      */
-    void switchPalaceStatus();
+    void switchPalaceStatus(Palace palace);
 
     /**
      * Spawn a Hawk that crosses the map.
