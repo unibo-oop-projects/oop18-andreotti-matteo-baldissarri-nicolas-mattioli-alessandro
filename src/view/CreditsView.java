@@ -34,16 +34,14 @@ public class CreditsView extends StackPane {
      */
     public CreditsView(final MenuController controller, final Scene scene) {
         super();
-        this.labels.addAll(Arrays.asList(new Label("GRAPHICS"),
-                new Label("STUNTMAN"), new Label("ENEMIES"),
+        this.labels.addAll(Arrays.asList(new Label("GRAPHICS"), new Label("STUNTMAN"), new Label("ENEMIES"),
                 new Label("SCORE & BONUS")));
         this.labels.forEach(label -> {
             label.setPadding(new Insets(0, 0, PADDING, 0));
             label.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));
         });
-        this.peopleLabels.addAll(Arrays.asList(new Label("Nicolas Baldassarri"),
-                new Label("Matteo Andreotti"), new Label("Alessandro Mattioli"),
-                new Label("Anna Mingaroni")));
+        this.peopleLabels.addAll(Arrays.asList(new Label("Nicolas Baldassarri"), new Label("Matteo Andreotti"),
+                new Label("Alessandro Mattioli"), new Label("Anna Mingaroni")));
         this.peopleLabels.forEach(label -> {
             label.setPadding(new Insets(0, 0, PADDING, 0));
             label.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));
