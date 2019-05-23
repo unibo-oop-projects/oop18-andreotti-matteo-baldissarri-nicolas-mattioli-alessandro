@@ -1,37 +1,37 @@
 package controller;
 
-import model.entities.Stuntman;
 import utils.Direction;
 
 /**
  * Control the entities movement.
  */
-public class MovementController implements MovementObserver {
+public final class MovementController implements MovementObserver {
 
-    private final Stuntman stuntman;
+    private final EntityFactory factory;
+    private final CollisionObserver collision;
 
     /**
-     * Initialize the Stuntman.
-     * 
-     * @param stuntman The Stuntman
+     * @param factory   The {@link EntityFactory}
+     * @param collision The {@link CollisionObserver}
      */
-    public MovementController(final Stuntman stuntman) {
-        this.stuntman = stuntman;
+    public MovementController(final EntityFactory factory, final CollisionObserver collision) {
+        this.factory = factory;
+        this.collision = collision;
     }
 
-    /**
-     * Move the Stuntman.
-     */
     @Override
     public void moveStuntman(final Direction direction) {
         try {
-            this.stuntman.getClass()
+            this.factory.getStuntman().getClass()
                     .getMethod("move" + direction.toString().substring(0, 1)
                             + direction.toString().substring(1, direction.toString().length()).toLowerCase())
-                    .invoke(this.stuntman);
+                    .invoke(this.factory.getStuntman());
         } catch (Exception e) {
             e.printStackTrace();
         }
+        this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors(),
+                this.factory.getPalace().getFloors().get(0).getWindows().get(0).getPosition().getY()
+                        - this.factory.getPalace().getFloors().get(1).getWindows().get(0).getPosition().getY());
     }
 
     @Override

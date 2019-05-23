@@ -26,11 +26,8 @@ public final class CollisionController implements CollisionObserver {
 
     @Override
     public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors, final double windowHeight) {
-        final List<Window> windows = floors.stream()
-                                           .map(fl -> fl.getWindows())
-                                           .flatMap(List::stream)
-                                           .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
-                                           .collect(Collectors.toList());
+        final List<Window> windows = floors.stream().map(fl -> fl.getWindows()).flatMap(List::stream)
+                .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE)).collect(Collectors.toList());
         if (windows.stream()
                 .anyMatch(win -> new EntityPosition(win.getPosition().getX(),
                         win.getPosition().getY() - windowHeight / 2).equals(stuntman.getPosition())
@@ -43,18 +40,12 @@ public final class CollisionController implements CollisionObserver {
         }
     }
 
-    /**
-     * Check if the stuntman collides with a vase.
-     */
     @Override
     public void colliedWithVase(final Position stuntmanPos, final Position vasePos,
             final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> vaseDim) {
         this.collideWithEnemies(stuntmanPos, vasePos, stuntmanDim, vaseDim);
     }
 
-    /**
-     * Check if the stuntman collides with a hawk.
-     */
     @Override
     public void collideWithHawk(final Position stuntmanPos, final Position hawkPos,
             final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> hawkDim) {
