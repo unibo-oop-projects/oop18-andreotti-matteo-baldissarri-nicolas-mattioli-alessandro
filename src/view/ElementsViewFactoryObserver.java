@@ -8,7 +8,7 @@ import view.elements.VaseView;
 import view.elements.WindowView;
 
 /**
- * Models the entities creation.
+ * Models the view elements creation.
  */
 public interface ElementsViewFactoryObserver {
 

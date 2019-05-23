@@ -8,7 +8,7 @@ import view.elements.VaseView;
 import view.elements.WindowView;
 
 /**
- * Create the game entities.
+ * Create the game view elements.
  */
 public final class ElementsViewFactoryController implements ElementsViewFactoryObserver {
 
