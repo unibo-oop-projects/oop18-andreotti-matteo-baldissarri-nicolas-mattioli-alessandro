@@ -22,4 +22,11 @@ public interface Palace {
      * 
      */
     List<Floor> getFloors();
+
+    /**
+     * 
+     * Remove the first floor and add a new floor on the top of palace.
+     * 
+     */
+    void addFloor();
 }
