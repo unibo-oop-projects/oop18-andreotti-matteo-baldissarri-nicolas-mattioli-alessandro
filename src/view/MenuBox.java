@@ -31,7 +31,7 @@ public class MenuBox extends VBox {
     public MenuBox(final double x, final double y) {
         super();
         setTranslateX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / x);
-        setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / y);
+        setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getHeight() / y);
     }
 
 }
