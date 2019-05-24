@@ -9,6 +9,8 @@ import model.entities.Position;
  */
 public final class Hawk extends AbstractEnemy {
 
+    private static final int SPEED = 5;
+
     /**
      * 
      * Hawk builder.
@@ -25,7 +27,7 @@ public final class Hawk extends AbstractEnemy {
      * 
      */
     public void move() {
-        getPosition().changePosition(CHANGE_POSITION, 0);
+        getPosition().changePosition(SPEED, 0);
     }
 
     @Override
@@ -47,4 +49,5 @@ public final class Hawk extends AbstractEnemy {
     public void moveRight() {
         move();
     }
+
 }

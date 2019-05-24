@@ -9,6 +9,8 @@ import model.entities.Position;
  */
 public final class Vase extends AbstractEnemy {
 
+    private static final int SPEED = 8;
+
     /**
      * 
      * Vase builder.
@@ -25,7 +27,7 @@ public final class Vase extends AbstractEnemy {
      * 
      */
     public void move() {
-        getPosition().changePosition(0, CHANGE_POSITION);
+        getPosition().changePosition(0, SPEED);
     }
 
     @Override
