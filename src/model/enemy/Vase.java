@@ -1,6 +1,6 @@
 package model.enemy;
 
-import model.entities.Position;
+import utils.Pair;
 
 /**
  * 
@@ -14,11 +14,11 @@ public final class Vase extends AbstractEnemy {
     /**
      * 
      * Vase builder.
-     * @param position The position of vase.
+     * @param dimension The dimension of vase.
      * 
      */
-    public Vase(final Position position) {
-        super(position);
+    public Vase(final Pair<Double, Double> dimension) {
+        super(dimension);
     }
 
     /**

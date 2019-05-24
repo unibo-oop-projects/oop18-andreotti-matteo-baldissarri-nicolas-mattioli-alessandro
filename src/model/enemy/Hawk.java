@@ -1,6 +1,7 @@
 package model.enemy;
 
-import model.entities.Position;
+import model.entities.EntityPosition;
+import utils.Pair;
 
 /**
  * 
@@ -9,16 +10,16 @@ import model.entities.Position;
  */
 public final class Hawk extends AbstractEnemy {
 
-    private static final int SPEED = 5;
+    private static final int SPEED = 2;
 
     /**
      * 
      * Hawk builder.
-     * @param position The position of vase.
+     * @param dimension The dimension of Hawk.
      * 
      */
-    public Hawk(final Position position) {
-        super(position);
+    public Hawk(final Pair<Double, Double> dimension) {
+        super(dimension);
     }
 
     /**
@@ -27,7 +28,7 @@ public final class Hawk extends AbstractEnemy {
      * 
      */
     public void move() {
-        getPosition().changePosition(SPEED, 0);
+        this.setPosition(new EntityPosition(this.getPosition().getX() + SPEED, this.getPosition().getY()));
     }
 
     @Override
