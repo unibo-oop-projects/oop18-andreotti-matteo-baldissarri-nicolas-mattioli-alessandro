@@ -1,5 +1,6 @@
 package model.enemy;
 
+import model.entities.EntityPosition;
 import utils.Pair;
 
 /**
@@ -27,7 +28,7 @@ public final class Vase extends AbstractEnemy {
      * 
      */
     public void move() {
-        getPosition().changePosition(0, SPEED);
+        this.setPosition(new EntityPosition(this.getPosition().getX(), this.getPosition().getY() + SPEED));
     }
 
     @Override
