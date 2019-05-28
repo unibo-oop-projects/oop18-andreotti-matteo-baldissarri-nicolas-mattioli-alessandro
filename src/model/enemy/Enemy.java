@@ -1,7 +1,6 @@
 package model.enemy;
 
 import model.entities.EntityPosition;
-import model.entities.Movable;
 import model.entities.Position;
 import utils.Pair;
 
@@ -10,7 +9,7 @@ import utils.Pair;
  * Interface of Abstract Enemy class.
  *
  */
-public interface Enemy extends Movable {
+public interface Enemy {
 
     /**
      * 

@@ -30,24 +30,4 @@ public final class Vase extends AbstractEnemy {
     public void move() {
         this.setPosition(new EntityPosition(this.getPosition().getX(), this.getPosition().getY() + SPEED));
     }
-
-    @Override
-    public void moveUp() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
-    }
-
-    @Override
-    public void moveDown() {
-        move();
-    }
-
-    @Override
-    public void moveLeft() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
-    }
-
-    @Override
-    public void moveRight() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
-    }
 }
