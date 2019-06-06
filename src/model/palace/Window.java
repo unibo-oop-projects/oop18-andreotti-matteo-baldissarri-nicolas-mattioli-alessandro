@@ -38,4 +38,12 @@ public interface Window {
      * 
      */
     Position getPosition();
+
+    /**
+     * 
+     * Set the status of another window when add a new floor.
+     * @param windowStatus The status of one window.
+     * 
+     */
+    void setStatus(StatusOfWindow windowStatus);
 }
