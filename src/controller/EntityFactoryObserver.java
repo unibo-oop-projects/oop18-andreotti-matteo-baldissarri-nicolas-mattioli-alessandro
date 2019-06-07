@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import model.enemy.Hawk;
+import model.enemy.Vase;
 import model.entities.EntityPosition;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -29,5 +31,21 @@ public interface EntityFactoryObserver {
      * @return The Palace
      */
     Palace createPalace(List<List<Position>> positions);
+
+    /**
+     * Create the Hawk.
+     * 
+     * @param dimension The dimension of Hawk.
+     * @return The Hawk
+     */
+    Hawk createHawk(Pair<Double, Double> dimension);
+
+    /**
+     * Create the Vase.
+     * 
+     * @param dimension The dimension of Vase.
+     * @return The Vase
+     */
+    Vase createVase(Pair<Double, Double> dimension);
 
 }

@@ -1,8 +1,13 @@
 package controller;
 
+import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Random;
+
+import model.enemy.Enemy;
+import model.entities.EntityPosition;
 import model.palace.Floor;
 import model.palace.Palace;
 import model.palace.Window;
@@ -15,11 +20,18 @@ import model.palace.Window.StatusOfWindow;
  */
 public class EntityControllerImpl implements EntityController {
 
-
-    private List<Window> changedWindows = new ArrayList<Window>();
+    private List<Window> changedWindows = new ArrayList<>();
     private static final int NUM_WINDOWS_TO_CHANGE_STATUS = 5;
     private static final int MAX_WINDOWS_NOT_DEFAULT_STATUS = 4;
-
+    private static final int DIFFICULTY = 8;
+    private static final int VISIBLE_FLOOR = 11;
+    private static final int SPAWN_RANGE = 5;
+    private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    private static final int SECONDS = 90;
+    private int loop = 0;
+    private boolean isHawkCallable = false;
+    private boolean isVaseCallable = false;
     /**
      * 
      * Change the status of all windows in the palace.
@@ -28,45 +40,100 @@ public class EntityControllerImpl implements EntityController {
      */
     public void switchPalaceStatus(final Palace palace) {
         int count = 0;
-        for (int i = 0; i < NUM_WINDOWS_TO_CHANGE_STATUS; i++) {
-            Floor floor = palace.getRandomFloor();
-            Iterator<Window> it = floor.getWindows().iterator();
-            while (it.hasNext()) {
-                Window tmp = it.next();
-                if (tmp.getStatus() != StatusOfWindow.OPEN) {
-                    count++;
+        loop++;
+        if (loop % SECONDS == 0) {
+            for (int i = 0; i < NUM_WINDOWS_TO_CHANGE_STATUS; i++) {
+                Floor floor = palace.getRandomFloor();
+                Iterator<Window> it = floor.getWindows().iterator();
+                while (it.hasNext()) {
+                    Window tmp = it.next();
+                    if (tmp.getStatus() != StatusOfWindow.OPEN) {
+                        count++;
+                    }
+                }
+                if (count <= MAX_WINDOWS_NOT_DEFAULT_STATUS - 1) {
+                    Window win = floor.getRandomWindow();
+                    if (this.changedWindows.size() == 0 || !this.changedWindows.contains(win)) {
+                        win.changeStatus();
+                        this.changedWindows.add(win);
+                    }
+                }
+                if (count > MAX_WINDOWS_NOT_DEFAULT_STATUS - 1) {
+                    Window win = floor.getRandomWindow();
+                    if (!this.changedWindows.contains(win) && win.getStatus() != StatusOfWindow.OPEN) {
+                        win.changeStatus();
+                        this.changedWindows.add(win);
+                    }
                 }
             }
-            if (count <= MAX_WINDOWS_NOT_DEFAULT_STATUS - 1) {
-                Window win = floor.getRandomWindow();
-                if (this.changedWindows.size() == 0 || !this.changedWindows.contains(win)) {
-                    win.changeStatus();
-                    this.changedWindows.add(win);
+            this.changedWindows.clear();
+        }
+    }
+
+    /**
+     * 
+     * Spawn a Hawk that crosses the map.
+     * @param hawks The list of Hawks.
+     * 
+     */
+    public void spawnHawk(final List<Enemy> hawks) {
+        Random r = new Random();
+        boolean isHawkNullPosition = false;
+        if (loop % SECONDS == 0 || isHawkCallable) {
+            isHawkCallable = true;
+            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
+                Iterator<Enemy> it = hawks.iterator();
+                while (it.hasNext() && !isHawkNullPosition) {
+                    Enemy tmp = it.next();
+                    if (tmp.getPosition() == null) {
+                        int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR) * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
+                        tmp.setPosition(new EntityPosition(-tmp.getSize().getX(), casualSpan));
+                        isHawkNullPosition = true;
+                    }
                 }
+                isHawkCallable = false;
             }
-            if (count > MAX_WINDOWS_NOT_DEFAULT_STATUS - 1) {
-                Window win = floor.getRandomWindow();
-                if (!this.changedWindows.contains(win) && win.getStatus() != StatusOfWindow.OPEN) {
-                    win.changeStatus();
-                    this.changedWindows.add(win);
+        }
+        updateEnemy(hawks);
+    }
+
+    /**
+     * 
+     * Spawn a Jar that crosses the map.
+     * @param palace The palace on which to change the state of the windows.
+     * @param vases The list of Vase.
+     * 
+     */
+    public void spawnVase(final Palace palace, final List<Enemy> vases) {
+        Random r = new Random();
+        Window window;
+        if (loop % SECONDS == 0 || isVaseCallable) {
+            isVaseCallable = true;
+            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && vases.get(0).getPosition() == null) {
+                window = palace.getRandomFloor(SPAWN_RANGE).getRandomWindow();
+                isVaseCallable = false;
+                vases.get(0).setPosition(new EntityPosition(window.getPosition().getX(), 0.0 - vases.get(0).getSize().getY()));
+            }
+            if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && vases.get(1).getPosition() == null) {
+                window = palace.getRandomFloor(SPAWN_RANGE).getRandomWindow(SPAWN_RANGE);
+                isVaseCallable = false;
+                vases.get(1).setPosition(new EntityPosition(window.getPosition().getX(), 0.0 - vases.get(1).getSize().getY()));
+            }
+        }
+        updateEnemy(vases);
+    }
+
+    private void updateEnemy(final List<Enemy> e) {
+        Iterator<Enemy> it = e.iterator();
+        while (it.hasNext()) {
+            Enemy enemy = it.next();
+            if (enemy.getPosition() != null) {
+                enemy.move();
+                if (enemy.getPosition().getX() > SCREEN_WIDTH) {
+                    enemy.setPosition(null);
                 }
             }
         }
-        this.changedWindows.clear();
-    }
-
-    /**
-     * Spawn a Hawk that crosses the map.
-     */
-    public void spawnHawk() {
-        // TODO Auto-generated method stub
-    }
-
-    /**
-     * Spawn a Jar that crosses the map.
-     */
-    public void spawnJar() {
-        // TODO Auto-generated method stub
     }
 
     /**

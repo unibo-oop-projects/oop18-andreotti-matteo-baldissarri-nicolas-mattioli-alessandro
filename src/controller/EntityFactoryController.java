@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import model.enemy.Hawk;
+import model.enemy.Vase;
 import model.entities.EntityPosition;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -22,6 +24,16 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     @Override
     public Palace createPalace(final List<List<Position>> positions) {
         return new PalaceImpl(positions);
+    }
+
+    @Override
+    public Hawk createHawk(final Pair<Double, Double> dimension) {
+        return new Hawk(dimension);
+    }
+
+    @Override
+    public Vase createVase(final Pair<Double, Double> dimension) {
+        return new Vase(dimension);
     }
 
 }
