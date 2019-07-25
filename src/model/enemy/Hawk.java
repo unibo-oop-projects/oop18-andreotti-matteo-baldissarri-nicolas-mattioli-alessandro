@@ -33,7 +33,7 @@ public final class Hawk extends AbstractEnemy {
 
     @Override
     public void moveUp() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
     }
 
     @Override
@@ -43,12 +43,12 @@ public final class Hawk extends AbstractEnemy {
 
     @Override
     public void moveLeft() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
     }
 
     @Override
     public void moveRight() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
     }
 
 }
