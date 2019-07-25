@@ -10,7 +10,8 @@ import utils.Pair;
  */
 public final class Vase extends AbstractEnemy {
 
-    private static final int SPEED = 8;
+
+    private static final int SPEED = 5;
 
     /**
      * 
@@ -29,5 +30,25 @@ public final class Vase extends AbstractEnemy {
      */
     public void move() {
         this.setPosition(new EntityPosition(this.getPosition().getX(), this.getPosition().getY() + SPEED));
+    }
+
+    @Override
+    public void moveUp() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+    }
+
+    @Override
+    public void moveDown() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+    }
+
+    @Override
+    public void moveLeft() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+    }
+
+    @Override
+    public void moveRight() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
     }
 }

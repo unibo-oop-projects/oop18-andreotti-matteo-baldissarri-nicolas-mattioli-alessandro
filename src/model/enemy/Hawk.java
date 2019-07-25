@@ -31,6 +31,11 @@ public final class Hawk extends AbstractEnemy {
         this.setPosition(new EntityPosition(this.getPosition().getX() + SPEED, this.getPosition().getY()));
     }
 
+    @Override
+    public void moveUp() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
+    }
+
     /**
      * 
      * Move hawk down when stuntman move up.
@@ -39,5 +44,13 @@ public final class Hawk extends AbstractEnemy {
     public void moveDown() {
         this.setPosition(new EntityPosition(this.getPosition().getX(), this.getPosition().getY() + this.getSize().getY() / 10));
     }
+    @Override
+    public void moveLeft() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
+    }
 
+    @Override
+    public void moveRight() {
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
+    }
 }
