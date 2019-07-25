@@ -1,6 +1,7 @@
 package model.enemy;
 
-import model.entities.Position;
+import model.entities.EntityPosition;
+import utils.Pair;
 
 /**
  * 
@@ -9,14 +10,16 @@ import model.entities.Position;
  */
 public final class Vase extends AbstractEnemy {
 
+    private static final int SPEED = 5;
+
     /**
      * 
      * Vase builder.
-     * @param position The position of vase.
+     * @param dimension The dimension of vase.
      * 
      */
-    public Vase(final Position position) {
-        super(position);
+    public Vase(final Pair<Double, Double> dimension) {
+        super(dimension);
     }
 
     /**
@@ -25,7 +28,7 @@ public final class Vase extends AbstractEnemy {
      * 
      */
     public void move() {
-        getPosition().changePosition(0, CHANGE_POSITION);
+        this.setPosition(new EntityPosition(this.getPosition().getX(), this.getPosition().getY() + SPEED));
     }
 
     @Override
@@ -35,7 +38,7 @@ public final class Vase extends AbstractEnemy {
 
     @Override
     public void moveDown() {
-        move();
+        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
     }
 
     @Override

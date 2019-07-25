@@ -1,7 +1,9 @@
 package model.enemy;
 
+import model.entities.EntityPosition;
 import model.entities.Movable;
 import model.entities.Position;
+import utils.Pair;
 
 /**
  * 
@@ -19,9 +21,24 @@ public interface Enemy extends Movable {
 
     /**
      * 
+     * Set the new enemy position.
+     * @param position The new Enemy Position.
+     * 
+     */
+    void setPosition(EntityPosition position);
+
+    /**
+     * 
+     * @return The size of Enemy.
+     */
+    Pair<Double, Double> getSize();
+
+    /**
+     * 
      * Update the position of Enemy.
      * 
      */
     void move();
 
 }
+

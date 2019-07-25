@@ -1,6 +1,8 @@
 package model.enemy;
 
+import model.entities.EntityPosition;
 import model.entities.Position;
+import utils.Pair;
 
 /**
  * 
@@ -16,20 +18,17 @@ public abstract class AbstractEnemy implements Enemy {
      */
     private Position position;
 
-    /**
-     * 
-     * The constant movement of the enemy.
-     * 
-     */
-    protected static final int CHANGE_POSITION = 50;
+    private final Pair<Double, Double> size;
+
 
     /**
      * 
-     * @param position The position of enemy.
+     * @param size The size of Enemy.
      * 
      */
-    public AbstractEnemy(final Position position) {
-        this.position = position;
+    public AbstractEnemy(final Pair<Double, Double> size) {
+        this.size = size;
+        this.position = null;
     }
 
     /**
@@ -39,6 +38,24 @@ public abstract class AbstractEnemy implements Enemy {
      */
     public Position getPosition() {
         return this.position;
+    }
+
+    /**
+     * 
+     * Set the new enemy position.
+     * @param position The new Enemy Position.
+     * 
+     */
+    public void setPosition(final EntityPosition position) {
+        this.position = position;
+    }
+
+    /**
+     * 
+     * @return The size of Enemy.
+     */
+    public Pair<Double, Double> getSize() {
+        return this.size;
     }
 
 }
