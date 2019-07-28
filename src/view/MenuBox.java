@@ -12,7 +12,7 @@ import javafx.scene.layout.VBox;
 public class MenuBox extends VBox {
 
     private static final double TRANSLATEX = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 10;
-    private static final double TRANSLATEY = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 3.8;
+    private static final double TRANSLATEY = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 2;
 
     /**
      * constructor.
@@ -31,7 +31,7 @@ public class MenuBox extends VBox {
     public MenuBox(final double x, final double y) {
         super();
         setTranslateX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / x);
-        setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / y);
+        setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getHeight() / y);
     }
 
 }

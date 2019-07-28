@@ -22,7 +22,7 @@ public class CreditsView extends StackPane {
 
     private final MenuTitle title = new MenuTitle(3.7, 4);
     private final MenuBox rolesBox = new MenuBox();
-    private final MenuBox peopleBox = new MenuBox(2.5, 3.8);
+    private final MenuBox peopleBox = new MenuBox(2.5, 2);
     private final List<Label> labels = new ArrayList<>();
     private final List<Label> peopleLabels = new ArrayList<>();
     private final MenuButton back = new MenuButton("BACK");
@@ -34,16 +34,14 @@ public class CreditsView extends StackPane {
      */
     public CreditsView(final MenuController controller, final Scene scene) {
         super();
-        this.labels.addAll(Arrays.asList(new Label("GRAPHICS"),
-                new Label("STUNTMAN"), new Label("ENEMIES"),
+        this.labels.addAll(Arrays.asList(new Label("GRAPHICS"), new Label("STUNTMAN"), new Label("ENEMIES"),
                 new Label("SCORE & BONUS")));
         this.labels.forEach(label -> {
             label.setPadding(new Insets(0, 0, PADDING, 0));
             label.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));
         });
-        this.peopleLabels.addAll(Arrays.asList(new Label("Nicolas Baldassarri"),
-                new Label("Matteo Andreotti"), new Label("Alessandro Mattioli"),
-                new Label("Anna Mingaroni")));
+        this.peopleLabels.addAll(Arrays.asList(new Label("Nicolas Baldassarri"), new Label("Matteo Andreotti"),
+                new Label("Alessandro Mattioli"), new Label("Anna Mingaroni")));
         this.peopleLabels.forEach(label -> {
             label.setPadding(new Insets(0, 0, PADDING, 0));
             label.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));
