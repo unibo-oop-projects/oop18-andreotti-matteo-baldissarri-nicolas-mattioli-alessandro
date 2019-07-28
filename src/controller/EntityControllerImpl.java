@@ -110,12 +110,12 @@ public class EntityControllerImpl implements EntityController {
         if (loop % SECONDS == 0 || isVaseCallable) {
             isVaseCallable = true;
             if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && vases.get(0).getPosition() == null) {
-                window = palace.getRandomFloor(SPAWN_RANGE).getRandomWindow();
+                window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
                 vases.get(0).setPosition(new EntityPosition(window.getPosition().getX(), 0.0 - vases.get(0).getSize().getY()));
             }
             if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && vases.get(1).getPosition() == null) {
-                window = palace.getRandomFloor(SPAWN_RANGE).getRandomWindow(SPAWN_RANGE);
+                window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
                 vases.get(1).setPosition(new EntityPosition(window.getPosition().getX(), 0.0 - vases.get(1).getSize().getY()));
             }

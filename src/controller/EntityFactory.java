@@ -7,8 +7,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.enemy.Enemy;
-import model.enemy.Hawk;
-import model.enemy.Vase;
 import model.entities.EntityPosition;
 import model.entities.Position;
 import model.entities.Stuntman;
