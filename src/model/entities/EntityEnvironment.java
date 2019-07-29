@@ -7,17 +7,29 @@ import org.dyn4j.geometry.Vector2;
 /**
  * Models the environment in which a entity is situated.
  */
-public class EntityEnvironment extends AbstractEnvironment {
+public final class EntityEnvironment extends AbstractEnvironment {
 
-    public EntityEnvironment(double height, double width, Optional<Border> borders) {
+    /**
+     * @param height  The height of the entity
+     * @param width   The width of the entity
+     * @param borders The entity's boundaries
+     */
+    public EntityEnvironment(final double height, final double width, final Optional<Border> borders) {
         super(height, width, borders);
-        // TODO Auto-generated constructor stub
     }
 
     @Override
-    public boolean canMove(Vector2 position) {
-        // TODO Auto-generated method stub
-        return false;
+    public boolean canMove(final Vector2 position) {
+        if (!this.getBorders().isPresent()) {
+            return true;
+        }
+        return this.getBorders().get().getBottom().isPresent()
+                && position.y <= this.getBorders().get().getBottom().get()
+                && this.getBorders().get().getTop().isPresent() && position.y >= this.getBorders().get().getTop().get()
+                && this.getBorders().get().getLeft().isPresent()
+                && position.x >= this.getBorders().get().getLeft().get()
+                && this.getBorders().get().getRight().isPresent()
+                && position.x <= this.getBorders().get().getRight().get();
     }
-    
+
 }
