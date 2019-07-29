@@ -1,5 +1,7 @@
 package utils;
 
+import java.util.Optional;
+
 import model.entities.Border;
 import model.entities.Position;
 
@@ -24,9 +26,10 @@ public final class ComputeBorders {
      * @return The border of the stuntman
      */
     public static Border computeStuntmanBorder(final Position pos, final Pair<Double, Double> dim) {
-        return new Border(pos.getY() - dim.getY() * SIGHT_FLOOR + dim.getY(), pos.getY() + dim.getY() / 2,
-                pos.getX() - dim.getX() * WINDOW_LEFT_OF_STUNTMAN - dim.getX() / 2,
-                pos.getX() + dim.getX() * WINDOW_RIGHT_OF_STUNTMAN + dim.getX() / 2);
+        return new Border(Optional.of(pos.getY() - dim.getY() * SIGHT_FLOOR + dim.getY()),
+                          Optional.of(pos.getY() + dim.getY() / 2),
+                          Optional.of(pos.getX() - dim.getX() * WINDOW_LEFT_OF_STUNTMAN - dim.getX() / 2),
+                          Optional.of(pos.getX() + dim.getX() * WINDOW_RIGHT_OF_STUNTMAN + dim.getX() / 2));
     }
 
 }
