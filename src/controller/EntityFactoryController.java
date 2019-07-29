@@ -21,7 +21,7 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public Palace createPalace(final List<List<Position>> positions) {
+    public Palace createPalace(final List<List<Vector2>> positions) {
         return new PalaceImpl(positions);
     }
 

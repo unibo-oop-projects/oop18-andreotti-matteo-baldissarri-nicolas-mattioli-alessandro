@@ -6,8 +6,6 @@ import java.util.List;
 
 import org.dyn4j.geometry.Vector2;
 
-import model.entities.EntityPosition;
-import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
 import utils.Pair;
@@ -51,9 +49,9 @@ public final class EntityFactory {
         this.stuntman = this.factoryObserver.createStuntman(
                 new Vector2(
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
-                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
+                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().x,
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
-                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getY() + WINDOWS_HEIGHT / 2),
+                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().y + WINDOWS_HEIGHT / 2),
                 new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT));
     }
 
@@ -62,12 +60,12 @@ public final class EntityFactory {
      * 
      * @return The list of position lists.
      */
-    private List<List<Position>> createWindowsPosition() {
-        List<List<Position>> windowsPosition = new ArrayList<List<Position>>();
-        List<Position> tmp = new ArrayList<Position>();
+    private List<List<Vector2>> createWindowsPosition() {
+        List<List<Vector2>> windowsPosition = new ArrayList<List<Vector2>>();
+        List<Vector2> tmp = new ArrayList<Vector2>();
         for (int i = 0; i <= SIGHT_FLOOR; i++) {
             for (int j = 0; j < WINDOWS_PER_FLOOR; j++) {
-                tmp.add(new EntityPosition(
+                tmp.add(new Vector2(
                         Toolkit.getDefaultToolkit().getScreenSize().getWidth() * SCREEN_X_RATIO + j * WINDOWS_WIDTH
                                 + WINDOWS_WIDTH / 2,
                         Toolkit.getDefaultToolkit().getScreenSize().getHeight() - i * WINDOWS_HEIGHT

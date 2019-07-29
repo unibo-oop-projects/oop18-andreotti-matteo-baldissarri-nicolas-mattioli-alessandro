@@ -29,6 +29,6 @@ public interface EntityFactoryObserver {
      * @param positions The list of window positions
      * @return The Palace
      */
-    Palace createPalace(List<List<Position>> positions);
+    Palace createPalace(List<List<Vector2>> positions);
 
 }
