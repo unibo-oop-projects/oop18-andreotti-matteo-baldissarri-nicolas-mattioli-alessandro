@@ -15,12 +15,15 @@ public abstract class AbstractEnvironment implements Environment {
     private final Optional<Border> borders;
 
     /**
+     * @param initPos The initial position of the entity
      * @param height  The height of the entity
      * @param width   The width of the entity
      * @param borders The entity's boundaries
      */
-    public AbstractEnvironment(final Vector2 initPos, final double height, final double width, final Optional<Border> borders) {
+    public AbstractEnvironment(final Vector2 initPos, final double height, final double width,
+            final Optional<Border> borders) {
         this.entityShape = new Rectangle(width, height);
+        this.entityShape.translate(initPos.x, initPos.y);
         this.borders = borders;
     }
 
