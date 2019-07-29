@@ -46,4 +46,12 @@ public abstract class AbstractEnvironment implements Environment {
         return this.entityShape.getCenter();
     }
 
+    /**
+     * @return The boundaries of the entity's environment
+     */
+    @Override
+    public Optional<Border> getBorders() {
+        return this.borders;
+    }
+
 }

@@ -1,5 +1,7 @@
 package model.entities;
 
+import java.util.Optional;
+
 import org.dyn4j.geometry.Vector2;
 
 /**
@@ -7,7 +9,6 @@ import org.dyn4j.geometry.Vector2;
  */
 public interface Environment {
     /**
-     * 
      * @param position The position to compare
      * @return If the position is within the boundaries
      */
@@ -22,9 +23,13 @@ public interface Environment {
     void move(double x, double y);
 
     /**
-     * 
      * @return The entity position
      */
     Vector2 getPosition();
+
+    /**
+     * @return The boundaries of the entity's environment
+     */
+    Optional<Border> getBorders();
 
 }
