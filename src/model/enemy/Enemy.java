@@ -2,7 +2,7 @@ package model.enemy;
 
 import org.dyn4j.geometry.Vector2;
 
-import model.entities.EntityPosition;
+import model.entities.Environment;
 import model.entities.Movable;
 import utils.Pair;
 
@@ -11,7 +11,7 @@ import utils.Pair;
  * Interface of Abstract Enemy class.
  *
  */
-public interface Enemy  extends Movable {
+public interface Enemy extends Movable {
 
     /**
      * 
@@ -23,6 +23,7 @@ public interface Enemy  extends Movable {
     /**
      * 
      * Set the new enemy position.
+     * 
      * @param position The new Enemy Position.
      * 
      */
@@ -41,5 +42,9 @@ public interface Enemy  extends Movable {
      */
     void move();
 
-}
+    /**
+     * @return The enemy environment
+     */
+    Environment getEnvironment();
 
+}

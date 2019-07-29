@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.dyn4j.geometry.Vector2;
 
 import model.entities.EntityEnvironment;
+import model.entities.Environment;
 import utils.Pair;
 
 /**
@@ -50,6 +51,14 @@ public abstract class AbstractEnemy implements Enemy {
      */
     public Pair<Double, Double> getSize() {
         return this.size;
+    }
+
+    /**
+     * @return The enemy environment
+     */
+    @Override
+    public Environment getEnvironment() {
+        return this.environment;
     }
 
 }
