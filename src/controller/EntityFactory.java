@@ -4,6 +4,8 @@ import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.dyn4j.geometry.Vector2;
+
 import model.entities.EntityPosition;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -47,7 +49,7 @@ public final class EntityFactory {
      */
     public void stuntman() {
         this.stuntman = this.factoryObserver.createStuntman(
-                new EntityPosition(
+                new Vector2(
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
                                 .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()

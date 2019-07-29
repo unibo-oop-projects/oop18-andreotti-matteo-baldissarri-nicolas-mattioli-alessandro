@@ -2,7 +2,8 @@ package controller;
 
 import java.util.List;
 
-import model.entities.EntityPosition;
+import org.dyn4j.geometry.Vector2;
+
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
@@ -20,7 +21,7 @@ public interface EntityFactoryObserver {
      * @param shift   The displacement size of the Stuntman
      * @return The Stuntman
      */
-    Stuntman createStuntman(EntityPosition initPos, Pair<Double, Double> shift);
+    Stuntman createStuntman(Vector2 initPos, Pair<Double, Double> shift);
 
     /**
      * Create the Palace.
