@@ -8,9 +8,6 @@ import java.util.stream.Stream;
 
 import org.dyn4j.geometry.Vector2;
 
-import model.entities.EntityPosition;
-import model.entities.Position;
-
 /**
  * 
  * Implements the Palace.

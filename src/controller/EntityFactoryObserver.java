@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.dyn4j.geometry.Vector2;
 
-import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
 import utils.Pair;
