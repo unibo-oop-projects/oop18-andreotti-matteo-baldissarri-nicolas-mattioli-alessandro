@@ -1,5 +1,7 @@
 package model.entities;
 
+import java.util.Optional;
+
 import org.dyn4j.geometry.Rectangle;
 import org.dyn4j.geometry.Vector2;
 
@@ -10,13 +12,16 @@ import org.dyn4j.geometry.Vector2;
 public abstract class AbstractEnvironment implements Environment {
 
     private final Rectangle entityShape;
+    private final Optional<Border> borders;
 
     /**
-     * @param height The height of the entity
-     * @param width  The width of the entity
+     * @param height  The height of the entity
+     * @param width   The width of the entity
+     * @param borders The entity's boundaries
      */
-    public AbstractEnvironment(final double height, final double width) {
+    public AbstractEnvironment(final double height, final double width, final Optional<Border> borders) {
         this.entityShape = new Rectangle(width, height);
+        this.borders = borders;
     }
 
     @Override
