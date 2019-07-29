@@ -5,6 +5,9 @@ import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import org.dyn4j.geometry.Vector2;
+
 import model.entities.EntityPosition;
 import model.entities.Position;
 
@@ -22,13 +25,13 @@ public class PalaceImpl implements Palace {
     /**
      * 
      * Palace builder.
-     * @param p List contains the Position of all Windows.
+     * 
+     * @param positions List contains the Position of all Windows.
      * 
      */
-    public PalaceImpl(final List<List<Position>> p) {
-        this.floors = Stream.generate(() -> new FloorImpl(p.remove(0)))
-                            .limit(VISIBLE_FLOORS)
-                            .collect(Collectors.toList());
+    public PalaceImpl(final List<List<Vector2>> positions) {
+        this.floors = Stream.generate(() -> new FloorImpl(positions.remove(0))).limit(VISIBLE_FLOORS)
+                .collect(Collectors.toList());
     }
 
     /**
@@ -55,14 +58,14 @@ public class PalaceImpl implements Palace {
      * 
      */
     public void addFloor() {
-        List<Position> floorPosition = new ArrayList<>();
+        List<Vector2> floorPosition = new ArrayList<>();
         for (Window w : this.floors.get(VISIBLE_FLOORS - 1).getWindows()) {
-            floorPosition.add(new EntityPosition(w.getPosition().getX(), w.getPosition().getY()));
+            floorPosition.add(new Vector2(w.getPosition().x, w.getPosition().y));
         }
-        double diffPositionY = this.floors.get(0).getWindows().get(0).getPosition().getY() - this.floors.get(1).getWindows().get(0).getPosition().getY();
+        double diffPositionY = this.floors.get(0).getWindows().get(0).getPosition().y
+                - this.floors.get(1).getWindows().get(0).getPosition().y;
         for (int i = 0; i < floorPosition.size(); i++) {
-            floorPosition.set(i,
-                    new EntityPosition(floorPosition.get(i).getX(), floorPosition.get(i).getY() - diffPositionY));
+            floorPosition.set(i, new Vector2(floorPosition.get(i).x, floorPosition.get(i).y - diffPositionY));
         }
         this.floors.add(new FloorImpl(floorPosition));
         this.floors.remove(0);

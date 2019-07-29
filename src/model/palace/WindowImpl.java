@@ -1,5 +1,7 @@
 package model.palace;
 
+import org.dyn4j.geometry.Vector2;
+
 import model.entities.Position;
 
 /**
@@ -11,7 +13,7 @@ public class WindowImpl implements Window {
 
     private StatusOfWindow status = StatusOfWindow.OPEN;
 
-    private Position windowPosition;
+    private Vector2 windowPosition;
 
     /**
      * 
@@ -19,7 +21,7 @@ public class WindowImpl implements Window {
      * @param p The position of a Window.
      * 
      */
-    public WindowImpl(final Position p) {
+    public WindowImpl(final Vector2 p) {
         this.windowPosition = p;
     }
 
@@ -52,7 +54,7 @@ public class WindowImpl implements Window {
      * @return The position of Window.
      * 
      */
-    public Position getPosition() {
+    public Vector2 getPosition() {
         return this.windowPosition;
     }
 }

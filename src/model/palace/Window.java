@@ -1,6 +1,6 @@
 package model.palace;
 
-import model.entities.Position;
+import org.dyn4j.geometry.Vector2;
 
 /**
  * 
@@ -37,5 +37,5 @@ public interface Window {
      * @return The position of Window.
      * 
      */
-    Position getPosition();
+    Vector2 getPosition();
 }
