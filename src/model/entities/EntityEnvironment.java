@@ -14,8 +14,8 @@ public final class EntityEnvironment extends AbstractEnvironment {
      * @param width   The width of the entity
      * @param borders The entity's boundaries
      */
-    public EntityEnvironment(final double height, final double width, final Optional<Border> borders) {
-        super(height, width, borders);
+    public EntityEnvironment(final Vector2 initPos, final double height, final double width, final Optional<Border> borders) {
+        super(initPos, height, width, borders);
     }
 
     @Override
