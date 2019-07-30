@@ -1,9 +1,8 @@
 package model.enemy;
 
-import org.dyn4j.geometry.Vector2;
-
 import model.entities.Environment;
 import model.entities.Movable;
+import model.entities.Position;
 import utils.Pair;
 
 /**
@@ -18,7 +17,7 @@ public interface Enemy extends Movable {
      * @return The Position of Enemy.
      * 
      */
-    Vector2 getPosition();
+    Position getPosition();
 
     /**
      * 
@@ -27,7 +26,7 @@ public interface Enemy extends Movable {
      * @param position The new Enemy Position.
      * 
      */
-    void setPosition(Vector2 position);
+    void setPosition(Position position);
 
     /**
      * 

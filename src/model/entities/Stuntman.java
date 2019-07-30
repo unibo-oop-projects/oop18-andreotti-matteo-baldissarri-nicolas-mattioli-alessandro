@@ -2,8 +2,6 @@ package model.entities;
 
 import java.util.Optional;
 
-import org.dyn4j.geometry.Vector2;
-
 import model.property.Life;
 import model.property.Property;
 import utils.ComputeBorders;
@@ -25,7 +23,7 @@ public final class Stuntman implements Character {
      * @param initPos The initial position of the stuntman
      * @param shift   The displacement size of the stuntman
      */
-    public Stuntman(final Vector2 initPos, final Pair<Double, Double> shift) {
+    public Stuntman(final Position initPos, final Pair<Double, Double> shift) {
         this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
         this.environment = new EntityEnvironment(initPos, this.getHeight(), this.getWidth(),
                 Optional.of(ComputeBorders.computeStuntmanBorder(initPos, shift)));
@@ -84,7 +82,7 @@ public final class Stuntman implements Character {
     }
 
     @Override
-    public Vector2 getPosition() {
+    public Position getPosition() {
         return this.environment.getPosition();
     }
 

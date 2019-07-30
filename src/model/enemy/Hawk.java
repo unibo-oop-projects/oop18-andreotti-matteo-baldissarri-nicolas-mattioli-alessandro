@@ -22,7 +22,7 @@ public final class Hawk extends AbstractEnemy {
      * Update the position of Hawk.
      */
     public void move() {
-        this.getEnvironment().move(this.getPosition().x + SPEED, this.getPosition().y);
+        this.getEnvironment().move(this.getPosition().getX() + SPEED, this.getPosition().getY());
     }
 
     @Override
@@ -34,7 +34,7 @@ public final class Hawk extends AbstractEnemy {
      * Move hawk down when stuntman move up.
      */
     public void moveDown() {
-        this.getEnvironment().move(this.getPosition().x, this.getPosition().y + (this.getSize().getY() / 10));
+        this.getEnvironment().move(this.getPosition().getX(), this.getPosition().getY() + (this.getSize().getY() / 10));
     }
 
     @Override

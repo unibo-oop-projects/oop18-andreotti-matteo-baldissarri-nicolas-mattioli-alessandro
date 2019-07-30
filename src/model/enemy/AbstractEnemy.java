@@ -2,10 +2,9 @@ package model.enemy;
 
 import java.util.Optional;
 
-import org.dyn4j.geometry.Vector2;
-
 import model.entities.EntityEnvironment;
 import model.entities.Environment;
+import model.entities.Position;
 import utils.Pair;
 
 /**
@@ -27,13 +26,13 @@ public abstract class AbstractEnemy implements Enemy {
      */
     public AbstractEnemy(final Pair<Double, Double> size) {
         this.size = size;
-        this.environment = new EntityEnvironment(new Vector2(), size.getY(), size.getX(), Optional.empty());
+        this.environment = new EntityEnvironment(new Position(), size.getY(), size.getX(), Optional.empty());
     }
 
     /**
      * @return The Position of Enemy.
      */
-    public Vector2 getPosition() {
+    public Position getPosition() {
         return this.environment.getPosition();
     }
 
@@ -42,8 +41,8 @@ public abstract class AbstractEnemy implements Enemy {
      * 
      * @param position The new Enemy Position.
      */
-    public void setPosition(final Vector2 position) {
-        this.environment.move(position.x, position.y);
+    public void setPosition(final Position position) {
+        this.environment.move(position.getX(), position.getY());
     }
 
     /**

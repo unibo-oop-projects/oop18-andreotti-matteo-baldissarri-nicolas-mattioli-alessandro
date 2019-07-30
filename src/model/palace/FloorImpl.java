@@ -6,7 +6,7 @@ import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import org.dyn4j.geometry.Vector2;
+import model.entities.Position;
 
 /**
  * 
@@ -22,13 +22,13 @@ public class FloorImpl implements Floor {
     /**
      * 
      * Floor Builder.
+     * 
      * @param positions List contains the position of Windows in this Floor.
      * 
      */
-    public FloorImpl(final List<Vector2> positions) {
-        this.windows = Stream.generate(() -> new WindowImpl(positions.remove(0)))
-                             .limit(WINDOWS_PER_FLOOR)
-                             .collect(Collectors.toList());
+    public FloorImpl(final List<Position> positions) {
+        this.windows = Stream.generate(() -> new WindowImpl(positions.remove(0))).limit(WINDOWS_PER_FLOOR)
+                .collect(Collectors.toList());
     }
 
     /**

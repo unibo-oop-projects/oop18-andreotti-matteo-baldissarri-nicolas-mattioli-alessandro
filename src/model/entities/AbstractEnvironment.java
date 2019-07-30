@@ -3,7 +3,6 @@ package model.entities;
 import java.util.Optional;
 
 import org.dyn4j.geometry.Rectangle;
-import org.dyn4j.geometry.Vector2;
 
 /**
  * This class provides a skeletal implementation of the {@link Environment}
@@ -20,22 +19,22 @@ public abstract class AbstractEnvironment implements Environment {
      * @param width   The width of the entity
      * @param borders The entity's boundaries
      */
-    public AbstractEnvironment(final Vector2 initPos, final double height, final double width,
+    public AbstractEnvironment(final Position initPos, final double height, final double width,
             final Optional<Border> borders) {
         this.entityShape = new Rectangle(width, height);
-        this.entityShape.translate(initPos.x, initPos.y);
+        this.entityShape.translate(initPos.getX(), initPos.getY());
         this.borders = borders;
     }
 
     @Override
-    public abstract boolean canMove(Vector2 position);
+    public abstract boolean canMove(Position position);
 
     /**
      * Move the entity in a new position.
      */
     @Override
     public void move(final double x, final double y) {
-        final Vector2 pos = this.entityShape.getCenter().sum(x, y);
+        final Position pos = (Position) this.entityShape.getCenter().sum(x, y);
         if (this.canMove(pos)) {
             this.entityShape.translate(pos);
         }
@@ -45,8 +44,8 @@ public abstract class AbstractEnvironment implements Environment {
      * @return The entity position
      */
     @Override
-    public Vector2 getPosition() {
-        return this.entityShape.getCenter();
+    public Position getPosition() {
+        return (Position) this.entityShape.getCenter();
     }
 
     /**

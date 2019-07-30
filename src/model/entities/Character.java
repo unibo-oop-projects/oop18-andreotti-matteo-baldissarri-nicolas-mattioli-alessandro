@@ -1,7 +1,5 @@
 package model.entities;
 
-import org.dyn4j.geometry.Vector2;
-
 /**
  * Model the Stuntman.
  */
@@ -33,6 +31,6 @@ public interface Character extends Movable {
     /**
      * @return The {@link Stuntman} environment
      */
-    Vector2 getPosition();
+    Position getPosition();
 
 }

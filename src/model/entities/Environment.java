@@ -2,8 +2,6 @@ package model.entities;
 
 import java.util.Optional;
 
-import org.dyn4j.geometry.Vector2;
-
 /**
  * Models the game environment and the logical representation of the entities.
  */
@@ -12,7 +10,7 @@ public interface Environment {
      * @param position The position to compare
      * @return If the position is within the boundaries
      */
-    boolean canMove(Vector2 position);
+    boolean canMove(Position position);
 
     /**
      * Move the entity in a new position.
@@ -25,7 +23,7 @@ public interface Environment {
     /**
      * @return The entity position
      */
-    Vector2 getPosition();
+    Position getPosition();
 
     /**
      * @return The boundaries of the entity's environment

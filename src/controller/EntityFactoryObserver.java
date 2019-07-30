@@ -2,8 +2,7 @@ package controller;
 
 import java.util.List;
 
-import org.dyn4j.geometry.Vector2;
-
+import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
 import utils.Pair;
@@ -20,7 +19,7 @@ public interface EntityFactoryObserver {
      * @param shift   The displacement size of the Stuntman
      * @return The Stuntman
      */
-    Stuntman createStuntman(Vector2 initPos, Pair<Double, Double> shift);
+    Stuntman createStuntman(Position initPos, Pair<Double, Double> shift);
 
     /**
      * Create the Palace.
@@ -28,6 +27,6 @@ public interface EntityFactoryObserver {
      * @param positions The list of window positions
      * @return The Palace
      */
-    Palace createPalace(List<List<Vector2>> positions);
+    Palace createPalace(List<List<Position>> positions);
 
 }
