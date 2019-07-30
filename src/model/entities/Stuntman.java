@@ -86,4 +86,9 @@ public final class Stuntman implements Character {
         return this.environment.getPosition();
     }
 
+    @Override
+    public Environment getEnvironment() {
+        return this.environment;
+    }
+
 }

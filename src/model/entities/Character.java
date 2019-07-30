@@ -33,4 +33,9 @@ public interface Character extends Movable {
      */
     Position getPosition();
 
+    /**
+     * @return The enemy environment
+     */
+    Environment getEnvironment();
+
 }
