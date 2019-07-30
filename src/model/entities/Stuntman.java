@@ -13,7 +13,7 @@ import utils.Pair;
 public final class Stuntman implements Character {
 
     private static final double RATIO = 0.63;
-    private final EntityEnvironment environment;
+    private final StuntmanEnvironment environment;
     private final Pair<Double, Double> stuntmanshift;
     private final Property life;
 
@@ -25,7 +25,7 @@ public final class Stuntman implements Character {
      */
     public Stuntman(final Position initPos, final Pair<Double, Double> shift) {
         this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
-        this.environment = new EntityEnvironment(initPos, this.getHeight(), this.getWidth(),
+        this.environment = new StuntmanEnvironment(initPos, this.getHeight(), this.getWidth(),
                 Optional.of(ComputeBorders.computeStuntmanBorder(initPos, shift)));
         this.life = new Life();
     }

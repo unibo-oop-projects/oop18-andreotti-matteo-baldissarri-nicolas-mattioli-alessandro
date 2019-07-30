@@ -2,7 +2,7 @@ package model.enemy;
 
 import java.util.Optional;
 
-import model.entities.EntityEnvironment;
+import model.entities.EnemyEnvironment;
 import model.entities.Environment;
 import model.entities.Position;
 import utils.Pair;
@@ -14,10 +14,7 @@ import utils.Pair;
  */
 public abstract class AbstractEnemy implements Enemy {
 
-    /**
-     * The position of Enemy.
-     */
-    private final EntityEnvironment environment;
+    private final EnemyEnvironment environment;
 
     private final Pair<Double, Double> size;
 
@@ -26,7 +23,7 @@ public abstract class AbstractEnemy implements Enemy {
      */
     public AbstractEnemy(final Pair<Double, Double> size) {
         this.size = size;
-        this.environment = new EntityEnvironment(new Position(), size.getY(), size.getX(), Optional.empty());
+        this.environment = new EnemyEnvironment(new Position(), size.getY(), size.getX(), Optional.empty());
     }
 
     /**
