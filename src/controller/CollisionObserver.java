@@ -25,7 +25,7 @@ public interface CollisionObserver {
      * @param stuntman The Stuntman
      * @param vase     The vase with which detect the collision
      */
-    void colliedWithVase(Stuntman stuntman, Enemy vase);
+    void collideWithVase(Stuntman stuntman, Enemy vase);
 
     /**
      * Check if the stuntman collied with a hawk.

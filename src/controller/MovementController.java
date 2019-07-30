@@ -30,16 +30,20 @@ public final class MovementController implements MovementObserver {
             e.printStackTrace();
         }
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
+        this.factory.getVases().forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
+        this.factory.getHawks().forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
     }
 
     @Override
     public void moveVase() {
         this.factory.getVases().forEach(vase -> vase.move());
+        this.factory.getVases().forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
     }
 
     @Override
     public void moveHawk() {
         this.factory.getHawks().forEach(hawk -> hawk.move());
+        this.factory.getHawks().forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
     }
 
 }

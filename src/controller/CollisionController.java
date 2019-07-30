@@ -46,7 +46,7 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void colliedWithVase(final Stuntman stuntman, final Enemy vase) {
+    public void collideWithVase(final Stuntman stuntman, final Enemy vase) {
         this.collideWithEnemies(stuntman, vase);
     }
 
