@@ -16,6 +16,7 @@ public class WindowImpl implements Window {
     /**
      * 
      * Windows builder.
+     * 
      * @param p The position of a Window.
      * 
      */
@@ -45,7 +46,6 @@ public class WindowImpl implements Window {
     public StatusOfWindow getStatus() {
         return this.status;
     }
-
 
     /**
      * 
