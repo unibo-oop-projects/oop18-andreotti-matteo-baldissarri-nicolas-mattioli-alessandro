@@ -3,7 +3,8 @@ package controller;
 import java.util.List;
 import java.util.stream.Collectors;
 
-import model.entities.EntityPosition;
+import org.dyn4j.geometry.Vector2;
+
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Floor;
@@ -25,14 +26,14 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors, final double windowHeight) {
-        final List<Window> windows = floors.stream().map(fl -> fl.getWindows()).flatMap(List::stream)
-                .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE)).collect(Collectors.toList());
-        if (windows.stream()
-                .anyMatch(win -> new EntityPosition(win.getPosition().getX(),
-                        win.getPosition().getY() - windowHeight / 2).equals(stuntman.getPosition())
-                        || new EntityPosition(win.getPosition().getX(), win.getPosition().getY() + windowHeight / 2)
-                                .equals(stuntman.getPosition()))) {
+    public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors) {
+        final List<Vector2> windows = floors.stream()
+                                           .map(fl -> fl.getWindows())
+                                           .flatMap(List::stream)
+                                           .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
+                                           .map(win -> win.getPosition())
+                                           .collect(Collectors.toList());
+        if (windows.stream().anyMatch(pos -> stuntman.getEnvironment().getShape().contains(pos))) {
             while (!stuntman.getLife().isConsummate()) {
                 stuntman.getLife().decrement();
             }

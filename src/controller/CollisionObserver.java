@@ -15,11 +15,10 @@ public interface CollisionObserver {
     /**
      * Check if the stuntman is over a closed window.
      * 
-     * @param stuntman     The Stuntman
-     * @param floors       The floors list of the Palace
-     * @param windowHeight The windows height
+     * @param stuntman The Stuntman
+     * @param floors   The floors list of the Palace
      */
-    void collideWithClosedWindow(Stuntman stuntman, List<Floor> floors, double windowHeight);
+    void collideWithClosedWindow(Stuntman stuntman, List<Floor> floors);
 
     /**
      * Check if the stuntman collides with a vase.

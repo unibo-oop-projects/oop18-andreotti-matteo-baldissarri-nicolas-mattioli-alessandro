@@ -29,9 +29,7 @@ public final class MovementController implements MovementObserver {
         } catch (Exception e) {
             e.printStackTrace();
         }
-        this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors(),
-                this.factory.getPalace().getFloors().get(0).getWindows().get(0).getPosition().getY()
-                        - this.factory.getPalace().getFloors().get(1).getWindows().get(0).getPosition().getY());
+        this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
     }
 
     @Override
