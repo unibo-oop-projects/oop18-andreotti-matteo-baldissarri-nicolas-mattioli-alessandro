@@ -56,4 +56,12 @@ public abstract class AbstractEnvironment implements Environment {
         return this.borders;
     }
 
+    /**
+     * @return The shape of the entity
+     */
+    @Override
+    public Rectangle getShape() {
+        return this.entityShape;
+    }
+
 }

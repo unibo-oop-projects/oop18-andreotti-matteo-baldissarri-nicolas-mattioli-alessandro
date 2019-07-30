@@ -2,6 +2,8 @@ package model.entities;
 
 import java.util.Optional;
 
+import org.dyn4j.geometry.Rectangle;
+
 /**
  * Models the game environment and the logical representation of the entities.
  */
@@ -29,5 +31,10 @@ public interface Environment {
      * @return The boundaries of the entity's environment
      */
     Optional<Border> getBorders();
+
+    /**
+     * @return The shape of the entity
+     */
+    Rectangle getShape();
 
 }
