@@ -3,13 +3,17 @@ package controller;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import org.dyn4j.collision.Collidable;
+import org.dyn4j.collision.broadphase.BroadphaseDetector;
+import org.dyn4j.collision.broadphase.Sap;
+import org.dyn4j.dynamics.Body;
+import org.dyn4j.dynamics.BodyFixture;
 import org.dyn4j.geometry.Vector2;
 
-import model.entities.Position;
+import model.enemy.Enemy;
 import model.entities.Stuntman;
 import model.palace.Floor;
 import model.palace.Window;
-import utils.Pair;
 
 /**
  * Manage the collisions between entities.
@@ -28,11 +32,11 @@ public final class CollisionController implements CollisionObserver {
     @Override
     public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors) {
         final List<Vector2> windows = floors.stream()
-                                           .map(fl -> fl.getWindows())
-                                           .flatMap(List::stream)
-                                           .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
-                                           .map(win -> win.getPosition())
-                                           .collect(Collectors.toList());
+                                            .map(fl -> fl.getWindows())
+                                            .flatMap(List::stream)
+                                            .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
+                                            .map(win -> win.getPosition())
+                                            .collect(Collectors.toList());
         if (windows.stream().anyMatch(pos -> stuntman.getEnvironment().getShape().contains(pos))) {
             while (!stuntman.getLife().isConsummate()) {
                 stuntman.getLife().decrement();
@@ -42,39 +46,32 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void colliedWithVase(final Position stuntmanPos, final Position vasePos,
-            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> vaseDim) {
-        this.collideWithEnemies(stuntmanPos, vasePos, stuntmanDim, vaseDim);
+    public void colliedWithVase(final Stuntman stuntman, final Enemy vase) {
+        this.collideWithEnemies(stuntman, vase);
     }
 
     @Override
-    public void collideWithHawk(final Position stuntmanPos, final Position hawkPos,
-            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> hawkDim) {
-        this.collideWithEnemies(stuntmanPos, hawkPos, stuntmanDim, hawkDim);
+    public void collideWithHawk(final Stuntman stuntman, final Enemy hawk) {
+        this.collideWithEnemies(stuntman, hawk);
     }
 
     /**
      * Check if the stuntman collied with a enemy.
      * 
-     * @param stuntmanPos The stuntman's position
-     * @param enemyPos    The position of the enemy
-     * @param stuntmanDim The stuntman's dimension
-     * @param enemyDim    The dimension of the enemy
+     * @param stuntman The stuntman
+     * @param enemy    The enemy with which detect the collision
      */
-    private void collideWithEnemies(final Position stuntmanPos, final Position enemyPos,
-            final Pair<Double, Double> stuntmanDim, final Pair<Double, Double> enemyDim) {
-        if ((enemyPos.getY() + enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2
-                && enemyPos.getY() + enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
-                || enemyPos.getY() - enemyDim.getY() / 2 <= stuntmanPos.getY() + stuntmanDim.getY() / 2
-                        && enemyPos.getY() - enemyDim.getY() / 2 >= stuntmanPos.getY() - stuntmanDim.getY() / 2)
-                && enemyPos.getX() + enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
-                && enemyPos.getX() + enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2
-                || enemyPos.getX() - enemyDim.getX() / 2 >= stuntmanPos.getX() - stuntmanDim.getX() / 2
-                        && enemyPos.getX() - enemyDim.getX() / 2 <= stuntmanPos.getX() + stuntmanDim.getX() / 2) {
-//            this.stuntman.getLife().decrement();
-//            if (this.stuntman.getLife().isConsummate()) {
-//                 GameController.lost()
-//            }
+    private void collideWithEnemies(final Stuntman stuntman, final Enemy enemy) {
+        final Collidable<BodyFixture> s = new Body();
+        s.addFixture(stuntman.getEnvironment().getShape());
+        final Collidable<BodyFixture> e = new Body();
+        e.addFixture(enemy.getEnvironment().getShape());
+        final BroadphaseDetector<Collidable<BodyFixture>, BodyFixture> bp = new Sap<>();
+        if (bp.detect(s, e)) {
+            stuntman.getLife().decrement();
+            if (stuntman.getLife().isConsummate()) {
+                this.main.gameOver();
+            }
         }
     }
 

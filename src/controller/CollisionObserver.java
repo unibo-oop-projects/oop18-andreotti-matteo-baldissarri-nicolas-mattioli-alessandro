@@ -2,10 +2,9 @@ package controller;
 
 import java.util.List;
 
-import model.entities.Position;
+import model.enemy.Enemy;
 import model.entities.Stuntman;
 import model.palace.Floor;
-import utils.Pair;
 
 /**
  * Manages the collisions.
@@ -23,23 +22,17 @@ public interface CollisionObserver {
     /**
      * Check if the stuntman collides with a vase.
      * 
-     * @param stuntmanPos The stuntman's position
-     * @param vasePos     The vase's position
-     * @param stuntmanDim The stuntman's dimension
-     * @param vaseDim     The vase's dimension
+     * @param stuntman The Stuntman
+     * @param vase     The vase with which detect the collision
      */
-    void colliedWithVase(Position stuntmanPos, Position vasePos, Pair<Double, Double> stuntmanDim,
-            Pair<Double, Double> vaseDim);
+    void colliedWithVase(Stuntman stuntman, Enemy vase);
 
     /**
      * Check if the stuntman collied with a hawk.
      * 
-     * @param stuntmanPos The stuntman's position
-     * @param hawkPos     The hawk's position
-     * @param stuntmanDim The stuntman's dimension
-     * @param hawkDim     The hawk's dimension
+     * @param stuntman The Stuntman
+     * @param hawk     The hawk with which detect the collision
      */
-    void collideWithHawk(Position stuntmanPos, Position hawkPos, Pair<Double, Double> stuntmanDim,
-            Pair<Double, Double> hawkDim);
+    void collideWithHawk(Stuntman stuntman, Enemy hawk);
 
 }
