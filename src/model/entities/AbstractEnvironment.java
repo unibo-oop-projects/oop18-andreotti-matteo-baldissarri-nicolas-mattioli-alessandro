@@ -45,7 +45,7 @@ public abstract class AbstractEnvironment implements Environment {
      */
     @Override
     public Position getPosition() {
-        return (Position) this.entityShape.getCenter();
+        return new Position(this.entityShape.getCenter().x, this.entityShape.getCenter().y);
     }
 
     /**
