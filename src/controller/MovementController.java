@@ -36,14 +36,12 @@ public final class MovementController implements MovementObserver {
 
     @Override
     public void moveVase() {
-        // TODO Auto-generated method stub
-
+        this.factory.getVases().forEach(vase -> vase.move());
     }
 
     @Override
     public void moveHawk() {
-        // TODO Auto-generated method stub
-
+        this.factory.getHawks().forEach(hawk -> hawk.move());
     }
 
 }
