@@ -35,9 +35,9 @@ public final class MovementController implements MovementObserver {
     }
 
     @Override
-    public void moveVase() {
-        this.factory.getVases().forEach(vase -> vase.move());
-        this.factory.getVases().forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
+    public void moveVase(final int index) {
+        this.factory.getVases().get(index).move();
+        this.collision.collideWithVase(this.factory.getStuntman(), this.factory.getVases().get(index));
     }
 
     @Override

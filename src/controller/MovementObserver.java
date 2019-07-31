@@ -16,8 +16,10 @@ public interface MovementObserver {
 
     /**
      * Move the vase.
+     * 
+     * @param index Which vase must move
      */
-    void moveVase();
+    void moveVase(int index);
 
     /**
      * Move the hawk.
