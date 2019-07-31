@@ -30,7 +30,7 @@ public class EnemyTest {
     }
 
     /**
-     * Move vase in other directions.
+     * Move vase in directions not allowed.
      */
     @org.junit.Test(expected = UnsupportedOperationException.class)
     public void testNotMoveVase() {
@@ -50,4 +50,12 @@ public class EnemyTest {
         assertNotEquals(this.hawk.getPosition(), pos);
     }
 
+    /**
+     * Move hawk in directions not allowed.
+     */
+    @org.junit.Test(expected = UnsupportedOperationException.class)
+    public void testNotMoveHawk() {
+        this.hawk.moveUp();
+        this.vase.moveLeft();
+    }
 }
