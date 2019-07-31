@@ -25,6 +25,11 @@ public final class ScoreImpl implements Score {
     }
 
     @Override
+    public void increaseScore(final int bonus) {
+        this.score += bonus;
+    }
+
+    @Override
     public void resetMoltiplicator() {
         this.moltiplicator = FLOORSCORE;
     }

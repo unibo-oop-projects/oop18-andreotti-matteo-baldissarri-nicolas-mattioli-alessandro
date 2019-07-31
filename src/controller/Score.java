@@ -20,6 +20,13 @@ public interface Score {
     int getScore();
 
     /**
+     * Increments the score when there is a bonus.
+     * 
+     * @param bonus The value of the score's bonus.
+     */
+    void increaseScore(int bonus);
+
+    /**
      * Change moltiplicator value to his minimum.
      * 
      */
