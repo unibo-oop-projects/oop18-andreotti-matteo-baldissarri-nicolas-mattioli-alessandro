@@ -1,37 +1,45 @@
 package controller;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * Class for saving the score.
+ *
+ */
 public class FileHandler {
-    private File file = new File(System.getProperty("user.home") + File.separator + "CClimber-ScoreBoard.txt");
+    private File file = new File("CClimber-ScoreBoard.txt");
     private String scoreSet;
-    private FileOutputStream fOut;
     private FileInputStream fIn;
     private byte[] fileContent;
+    private FileOutputStream fOut;
 
     /**
-     * Constructor
+     * Constructor.
      * 
-     * @throws FileNotFoundException
+     * @throws IOException if unable to save.
      */
-    public FileHandler() throws FileNotFoundException {
-        fOut = new FileOutputStream(file);
+    public FileHandler() throws IOException {
         fIn = new FileInputStream(file);
+        fOut = new FileOutputStream(file, true);
+
     }
 
     /**
      * Write the list into the file.
      * 
-     * @param nome
-     * @param score
-     * @throws IOException
+     * @param nome  the name of player.
+     * @param score the score of player.
+     * @throws IOException if not able to save.
      */
     public void write(final String nome, final int score) throws IOException {
-        scoreSet = nome + " " + score;
+        scoreSet = nome + "," + score + "\n";
         fileContent = scoreSet.getBytes();
         fOut.write(fileContent);
     }
@@ -39,22 +47,28 @@ public class FileHandler {
     /**
      * Read the list from the file.
      * 
-     * @return
-     * @throws IOException
+     * @return the content of the file.
+     * @throws IOException if not able to save.
      */
-    public byte[] read() throws IOException {
-        fileContent = new byte[fIn.available()];
-        fIn.read(fileContent);
-        return fileContent;
+    public List<String> read() throws IOException {
+        List<String> scores = new ArrayList<>();
+        // Open the file
+        BufferedReader br = new BufferedReader(new InputStreamReader(fIn));
+        String strLine;
+        // Read File Line By Line
+        while ((strLine = br.readLine()) != null) {
+            // Print the content on the console
+            scores.add(strLine);
+        }
+        return scores;
     }
 
     /**
-     * Close the linker to the file.
+     * Close the data stream.
      * 
-     * @throws IOException
+     * @throws IOException if unable to save.
      */
     public void close() throws IOException {
-        fOut.close();
         fIn.close();
     }
 }
