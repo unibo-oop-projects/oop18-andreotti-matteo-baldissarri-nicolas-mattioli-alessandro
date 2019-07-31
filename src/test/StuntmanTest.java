@@ -28,4 +28,12 @@ public class StuntmanTest {
         assertEquals(this.stuntman.getPosition(), new Position(X_POS - SHIFT, Y_POS + SHIFT));
     }
 
+    /**
+     * Test move down stuntman.
+     */
+    @org.junit.Test(expected = UnsupportedOperationException.class)
+    public void testMoveDown() {
+        this.stuntman.moveDown();
+    }
+
 }
