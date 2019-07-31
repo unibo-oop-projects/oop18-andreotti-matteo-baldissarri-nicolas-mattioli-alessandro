@@ -2,9 +2,8 @@ package utils;
 
 import java.util.Optional;
 
-import org.dyn4j.geometry.Vector2;
-
 import model.entities.Border;
+import model.entities.Position;
 
 /**
  * Calculate entity boundaries.
@@ -26,11 +25,11 @@ public final class ComputeBorders {
      * @param dim The windows dimension
      * @return The border of the stuntman
      */
-    public static Border computeStuntmanBorder(final Vector2 position, final Pair<Double, Double> dim) {
-        return new Border(Optional.of(position.x - dim.getY() * SIGHT_FLOOR + dim.getY()),
-                          Optional.of(position.y + dim.getY() / 2),
-                          Optional.of(position.x - dim.getX() * WINDOW_LEFT_OF_STUNTMAN - dim.getX() / 2),
-                          Optional.of(position.x + dim.getX() * WINDOW_RIGHT_OF_STUNTMAN + dim.getX() / 2));
+    public static Border computeStuntmanBorder(final Position position, final Pair<Double, Double> dim) {
+        return new Border(Optional.empty(),
+                          Optional.of(position.getY() + dim.getY() / 2),
+                          Optional.of(position.getX() - dim.getX() * WINDOW_LEFT_OF_STUNTMAN - dim.getX() / 2),
+                          Optional.of(position.getX() + dim.getX() * WINDOW_RIGHT_OF_STUNTMAN + dim.getX() / 2));
     }
 
 }
