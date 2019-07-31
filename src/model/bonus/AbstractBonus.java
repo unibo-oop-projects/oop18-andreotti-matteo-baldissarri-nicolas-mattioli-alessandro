@@ -1,6 +1,5 @@
 package model.bonus;
 
-import model.entities.EntityPosition;
 import model.entities.Position;
 import utils.Pair;
 
@@ -47,10 +46,11 @@ public abstract class AbstractBonus {
     /**
      * 
      * Set the new bonus position.
+     * 
      * @param position The new Bonus Position.
      * 
      */
-    public void setPosition(final EntityPosition position) {
+    public void setPosition(final Position position) {
         this.position = position;
     }
 
