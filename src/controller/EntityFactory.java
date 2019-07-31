@@ -3,8 +3,10 @@ package controller;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
-import model.entities.EntityPosition;
+import model.enemy.Enemy;
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
@@ -25,6 +27,8 @@ public final class EntityFactory {
     private final EntityFactoryObserver factoryObserver;
     private Stuntman stuntman;
     private Palace palace;
+    private List<Enemy> hawks = new ArrayList<>();
+    private List<Enemy> vases = new ArrayList<>();
 
     /**
      * Instantiate the factory controller and the entities.
@@ -32,6 +36,8 @@ public final class EntityFactory {
     public EntityFactory() {
         this.factoryObserver = new EntityFactoryController();
         this.palace();
+        this.hawk();
+        this.vase();
         this.stuntman();
     }
 
@@ -47,7 +53,7 @@ public final class EntityFactory {
      */
     public void stuntman() {
         this.stuntman = this.factoryObserver.createStuntman(
-                new EntityPosition(
+                new Position(
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
                                 .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
                         this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
@@ -65,7 +71,7 @@ public final class EntityFactory {
         List<Position> tmp = new ArrayList<Position>();
         for (int i = 0; i <= SIGHT_FLOOR; i++) {
             for (int j = 0; j < WINDOWS_PER_FLOOR; j++) {
-                tmp.add(new EntityPosition(
+                tmp.add(new Position(
                         Toolkit.getDefaultToolkit().getScreenSize().getWidth() * SCREEN_X_RATIO + j * WINDOWS_WIDTH
                                 + WINDOWS_WIDTH / 2,
                         Toolkit.getDefaultToolkit().getScreenSize().getHeight() - i * WINDOWS_HEIGHT
@@ -85,10 +91,42 @@ public final class EntityFactory {
     }
 
     /**
-     * @return The Stuntman
+     * Initialize the Hawk.
+     */
+    public void hawk() {
+        hawks.addAll(Stream
+                .generate(
+                        () -> this.factoryObserver.createHawk(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+                .limit(2).collect(Collectors.toList()));
+    }
+
+    /**
+     * Initialize the Vase.
+     */
+    public void vase() {
+        vases.add(this.factoryObserver.createVase(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT / 2)));
+        vases.add(this.factoryObserver.createVase(new Pair<Double, Double>(WINDOWS_WIDTH * 2, WINDOWS_HEIGHT / 2)));
+    }
+
+    /**
+     * @return The Stuntman.
      */
     public Stuntman getStuntman() {
         return this.stuntman;
+    }
+
+    /**
+     * @return The list of Hawks.
+     */
+    public List<Enemy> getHawks() {
+        return this.hawks;
+    }
+
+    /**
+     * @return The list of Vases.
+     */
+    public List<Enemy> getVases() {
+        return this.vases;
     }
 
 }

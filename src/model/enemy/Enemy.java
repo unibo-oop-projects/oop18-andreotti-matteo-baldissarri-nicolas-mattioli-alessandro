@@ -1,6 +1,7 @@
 package model.enemy;
 
-import model.entities.EntityPosition;
+import model.entities.Environment;
+import model.entities.Movable;
 import model.entities.Position;
 import utils.Pair;
 
@@ -9,7 +10,7 @@ import utils.Pair;
  * Interface of Abstract Enemy class.
  *
  */
-public interface Enemy {
+public interface Enemy extends Movable {
 
     /**
      * 
@@ -21,10 +22,11 @@ public interface Enemy {
     /**
      * 
      * Set the new enemy position.
+     * 
      * @param position The new Enemy Position.
      * 
      */
-    void setPosition(EntityPosition position);
+    void setPosition(Position position);
 
     /**
      * 
@@ -38,5 +40,10 @@ public interface Enemy {
      * 
      */
     void move();
+
+    /**
+     * @return The enemy environment
+     */
+    Environment getEnvironment();
 
 }

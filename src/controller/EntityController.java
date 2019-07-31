@@ -1,5 +1,8 @@
 package controller;
 
+import java.util.List;
+
+import model.enemy.Enemy;
 import model.palace.Palace;
 
 /**
@@ -20,13 +23,16 @@ public interface EntityController {
 
     /**
      * Spawn a Hawk that crosses the map.
+     * @param hawks The list of Hawk.
      */
-    void spawnHawk();
+    void spawnHawk(List<Enemy> hawks);
 
     /**
      * Spawn a Jar that crosses the map.
+     * @param palace The palace on witch spawn the vase.
+     * @param vases The list of Vase.
      */
-    void spawnJar();
+    void spawnVase(Palace palace, List<Enemy> vases);
 
     /**
      * Spawn a Bonus at a random point on the map.

@@ -1,35 +1,37 @@
 package model.entities;
 
+import org.dyn4j.geometry.Vector2;
+
 /**
- * Define entities position.
+ * Defines entities position.
  */
-public interface Position {
+public class Position extends Vector2 {
+
+    /**
+     * @param x The x-axis
+     * @param y The y-axis
+     */
+    public Position(final double x, final double y) {
+        super(x, y);
+    }
+
+    /**
+     * Empty constructor.
+     */
+    public Position() {
+    }
 
     /**
      * @return The horizontal position
      */
-    double getX();
+    public double getX() {
+        return this.x;
+    }
 
     /**
      * @return The vertical position
      */
-    double getY();
-
-    /**
-     * Change entity's position.
-     * 
-     * @param pos The new position
-     * @return The entity's new position
-     */
-    Position changePosition(Position pos);
-
-    /**
-     * Change entity's position.
-     * 
-     * @param x The new horizontal position
-     * @param y The new vertical position
-     * @return The entity's new position
-     */
-    Position changePosition(double x, double y);
-
+    public double getY() {
+        return this.y;
+    }
 }
