@@ -23,7 +23,9 @@ public interface MovementObserver {
 
     /**
      * Move the hawk.
+     * 
+     * @param index Which hawk must move
      */
-    void moveHawk();
+    void moveHawk(int index);
 
 }

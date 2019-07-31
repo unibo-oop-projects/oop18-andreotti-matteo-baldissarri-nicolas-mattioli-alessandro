@@ -41,9 +41,9 @@ public final class MovementController implements MovementObserver {
     }
 
     @Override
-    public void moveHawk() {
-        this.factory.getHawks().forEach(hawk -> hawk.move());
-        this.factory.getHawks().forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
+    public void moveHawk(final int index) {
+        this.factory.getHawks().get(index).move();
+        this.collision.collideWithHawk(this.factory.getStuntman(), this.factory.getHawks().get(index));
     }
 
 }
