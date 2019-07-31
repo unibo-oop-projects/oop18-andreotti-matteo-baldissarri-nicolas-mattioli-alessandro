@@ -1,5 +1,7 @@
 package test;
 
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import model.entities.Position;
@@ -34,6 +36,26 @@ public class StuntmanTest {
     @org.junit.Test(expected = UnsupportedOperationException.class)
     public void testMoveDown() {
         this.stuntman.moveDown();
+    }
+
+    /**
+     * Test stuntman life.
+     */
+    @org.junit.Test
+    public void testStuntmanLife() {
+        assertEquals(this.stuntman.getLife().getValue(), 3);
+        assertTrue(this.stuntman.getLife().isMaximum());
+        assertFalse(this.stuntman.getLife().isConsummate());
+        this.stuntman.getLife().decrement();
+        this.stuntman.getLife().decrement();
+        this.stuntman.getLife().decrement();
+        assertEquals(this.stuntman.getLife().getValue(), 0);
+        assertTrue(this.stuntman.getLife().isConsummate());
+        for (int i = 0; i < 10; i++) {
+            this.stuntman.getLife().increment();
+        }
+        assertTrue(this.stuntman.getLife().isMaximum());
+        assertEquals(this.stuntman.getLife().getValue(), 3);
     }
 
 }
