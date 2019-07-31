@@ -11,6 +11,7 @@ import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.BodyFixture;
 
 import model.enemy.Enemy;
+import model.enemy.Hawk;
 import model.enemy.Vase;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -28,6 +29,7 @@ public class CollisionTest {
 
     private final Stuntman stuntman = new Stuntman(new Position(X_POS, Y_POS), new Pair<>(SHIFT, SHIFT));
     private final Enemy vase = new Vase(new Pair<>(DIM, DIM));
+    private final Enemy hawk = new Hawk(new Pair<>(DIM, DIM));
     private final Collidable<BodyFixture> stunt = new Body();
     private final Collidable<BodyFixture> env = new Body();
     private final BroadphaseDetector<Collidable<BodyFixture>, BodyFixture> bp = new Sap<>();
@@ -48,5 +50,21 @@ public class CollisionTest {
         assertTrue(bp.detect(stunt, env));
         assertEquals(this.stuntman.getEnvironment().getShape().getVertices()[3].y,
                 this.vase.getEnvironment().getShape().getVertices()[0].y);
+    }
+
+    /**
+     * Test collision with hawk.
+     */
+    @org.junit.Test
+    public void testWithHawk() {
+        this.hawk.setPosition(
+                new Position(this.stuntman.getPosition().getX() - SHIFT, this.stuntman.getPosition().getY()));
+        stunt.addFixture(this.stuntman.getEnvironment().getShape());
+        env.addFixture(this.hawk.getEnvironment().getShape());
+        assertFalse(bp.detect(stunt, env));
+        this.hawk.move();
+        this.hawk.move();
+        this.hawk.move();
+        assertTrue(bp.detect(stunt, env));
     }
 }
