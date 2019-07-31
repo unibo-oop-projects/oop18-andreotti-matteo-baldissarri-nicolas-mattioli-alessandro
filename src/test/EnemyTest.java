@@ -27,4 +27,13 @@ public class EnemyTest {
         assertNotEquals(this.vase.getPosition(), pos);
     }
 
+    /**
+     * Move vase in other directions.
+     */
+    @org.junit.Test(expected = UnsupportedOperationException.class)
+    public void testNotMoveVase() {
+        this.vase.moveRight();
+        this.vase.moveLeft();
+    }
+
 }
