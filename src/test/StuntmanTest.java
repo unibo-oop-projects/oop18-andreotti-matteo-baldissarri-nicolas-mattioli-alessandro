@@ -58,4 +58,18 @@ public class StuntmanTest {
         assertEquals(this.stuntman.getLife().getValue(), 3);
     }
 
+    /**
+     * Test the stuntman's borders.
+     */
+    @org.junit.Test
+    public void testBorder() {
+        this.stuntman.moveUp();
+        this.stuntman.moveUp();
+        for (int i = 0; i < 100; i++) {
+            this.stuntman.moveLeft();
+        }
+        final Position pos = new Position(this.stuntman.getPosition().getX(), this.stuntman.getPosition().getY());
+        this.stuntman.moveLeft();
+        assertEquals(pos, this.stuntman.getPosition());
+    }
 }
