@@ -24,9 +24,9 @@ public final class StuntmanEnvironment extends AbstractEnvironment {
             return true;
         }
         return (!this.getBorders().get().getTop().isPresent()
-                || position.getY() >= this.getBorders().get().getTop().get())
+                || position.getY() <= this.getBorders().get().getTop().get())
                 && (!this.getBorders().get().getBottom().isPresent()
-                        || position.getY() <= this.getBorders().get().getBottom().get())
+                        || position.getY() >= this.getBorders().get().getBottom().get())
                 && (!this.getBorders().get().getLeft().isPresent()
                         || position.getX() >= this.getBorders().get().getLeft().get())
                 && (!this.getBorders().get().getRight().isPresent()

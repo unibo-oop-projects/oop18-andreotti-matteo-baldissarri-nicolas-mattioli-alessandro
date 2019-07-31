@@ -3,6 +3,7 @@ package model.entities;
 import java.util.Optional;
 
 import org.dyn4j.geometry.Rectangle;
+import org.dyn4j.geometry.Vector2;
 
 /**
  * This class provides a skeletal implementation of the {@link Environment}
@@ -34,9 +35,10 @@ public abstract class AbstractEnvironment implements Environment {
      */
     @Override
     public void move(final double x, final double y) {
-        final Position pos = (Position) this.entityShape.getCenter().sum(x, y);
+        final Vector2 v = this.entityShape.getCenter().sum(x, y);
+        final Position pos = new Position(v.x, v.y);
         if (this.canMove(pos)) {
-            this.entityShape.translate(pos);
+            this.entityShape.translate(x, y);
         }
     }
 

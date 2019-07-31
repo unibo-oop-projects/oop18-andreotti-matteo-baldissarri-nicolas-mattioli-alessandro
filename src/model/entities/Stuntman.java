@@ -32,7 +32,7 @@ public final class Stuntman implements Character {
 
     @Override
     public void moveUp() {
-        this.move(0, -this.stuntmanshift.getY());
+        this.move(0, this.stuntmanshift.getY());
     }
 
     @Override
