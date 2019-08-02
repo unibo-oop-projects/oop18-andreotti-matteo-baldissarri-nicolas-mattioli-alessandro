@@ -6,6 +6,8 @@ import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import model.bonus.LifeBonus;
+import model.bonus.ScoreBonus;
 import model.enemy.Enemy;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -29,6 +31,8 @@ public final class EntityFactory {
     private Palace palace;
     private List<Enemy> hawks = new ArrayList<>();
     private List<Enemy> vases = new ArrayList<>();
+    private List<LifeBonus> lifeBonus = new ArrayList<>();
+    private List<ScoreBonus> scoreBonus = new ArrayList<>();
 
     /**
      * Instantiate the factory controller and the entities.
@@ -129,4 +133,35 @@ public final class EntityFactory {
         return this.vases;
     }
 
+    /**
+     * Initialize the LifeBonus.
+     */
+    public void lifeBonus() {
+        lifeBonus.addAll(Stream.generate(
+                () -> this.factoryObserver.createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+                .limit(2).collect(Collectors.toList()));
+    }
+
+    /**
+     * Initialize the ScoreBonus.
+     */
+    public void scoreBonus() {
+        scoreBonus.addAll(Stream.generate(
+                () -> this.factoryObserver.createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+                .limit(2).collect(Collectors.toList()));
+    }
+
+    /**
+     * @return The list of LifeBonus.
+     */
+    public List<LifeBonus> getLifeBonus() {
+        return this.lifeBonus;
+    }
+
+    /**
+     * @return The list of ScoreBonus.
+     */
+    public List<ScoreBonus> getScoreBonus() {
+        return this.scoreBonus;
+    }
 }
