@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import model.bonus.LifeBonus;
+import model.bonus.ScoreBonus;
 import model.enemy.Hawk;
 import model.enemy.Vase;
 import model.entities.Position;
@@ -46,5 +48,21 @@ public interface EntityFactoryObserver {
      * @return The Vase
      */
     Vase createVase(Pair<Double, Double> dimension);
+
+    /**
+     * Create the LifeBonus.
+     * 
+     * @param size The size of the LifeBonus.
+     * @return The LifeBonus
+     */
+    LifeBonus createLifeBonus(Pair<Double, Double> size);
+
+    /**
+     * Create the ScoreBonus.
+     * 
+     * @param size The size of the ScoreBonus.
+     * @return The ScoreBonus
+     */
+    ScoreBonus createScoreBonus(Pair<Double, Double> size);
 
 }

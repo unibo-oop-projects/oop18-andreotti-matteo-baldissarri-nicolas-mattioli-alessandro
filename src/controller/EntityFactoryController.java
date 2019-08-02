@@ -2,6 +2,8 @@ package controller;
 
 import java.util.List;
 
+import model.bonus.LifeBonus;
+import model.bonus.ScoreBonus;
 import model.enemy.Hawk;
 import model.enemy.Vase;
 import model.entities.Position;
@@ -35,4 +37,13 @@ public final class EntityFactoryController implements EntityFactoryObserver {
         return new Vase(dimension);
     }
 
+    @Override
+    public LifeBonus createLifeBonus(final Pair<Double, Double> size) {
+        return new LifeBonus(size);
+    }
+
+    @Override
+    public ScoreBonus createScoreBonus(final Pair<Double, Double> size) {
+        return new ScoreBonus(size);
+    }
 }
