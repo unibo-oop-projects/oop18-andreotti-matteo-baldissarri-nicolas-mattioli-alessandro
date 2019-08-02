@@ -43,6 +43,8 @@ public final class EntityFactory {
         this.hawk();
         this.vase();
         this.stuntman();
+        this.lifeBonus();
+        this.scoreBonus();
     }
 
     /**
@@ -137,8 +139,9 @@ public final class EntityFactory {
      * Initialize the LifeBonus.
      */
     public void lifeBonus() {
-        lifeBonus.addAll(Stream.generate(
-                () -> this.factoryObserver.createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+        lifeBonus.addAll(Stream
+                .generate(() -> this.factoryObserver
+                        .createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2)))
                 .limit(2).collect(Collectors.toList()));
     }
 
@@ -146,8 +149,9 @@ public final class EntityFactory {
      * Initialize the ScoreBonus.
      */
     public void scoreBonus() {
-        scoreBonus.addAll(Stream.generate(
-                () -> this.factoryObserver.createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+        scoreBonus.addAll(Stream
+                .generate(() -> this.factoryObserver
+                        .createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2)))
                 .limit(2).collect(Collectors.toList()));
     }
 
