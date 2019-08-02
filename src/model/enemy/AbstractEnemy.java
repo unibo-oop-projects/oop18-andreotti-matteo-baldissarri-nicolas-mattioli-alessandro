@@ -16,6 +16,8 @@ public abstract class AbstractEnemy implements Enemy {
 
     private final EnemyEnvironment environment;
 
+    private boolean spawned = false;
+
     private final Pair<Double, Double> size;
 
     /**
@@ -55,6 +57,23 @@ public abstract class AbstractEnemy implements Enemy {
     @Override
     public Environment getEnvironment() {
         return this.environment;
+    }
+
+    /** 
+     * @return True if the Enemy is in game, otherwise False.
+     */
+    public boolean isInGame() {
+           return this.spawned;
+    }
+
+    /**
+     * 
+     * Set True if the Enemy is in game, otherwise false.
+     * @param state The new State of Enemy.
+     * 
+     */
+    public void setInGame(final boolean state) {
+        this.spawned = state;
     }
 
 }

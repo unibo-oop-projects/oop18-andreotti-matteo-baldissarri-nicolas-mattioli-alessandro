@@ -46,4 +46,17 @@ public interface Enemy extends Movable {
      */
     Environment getEnvironment();
 
+    /**
+     * @return True if the Enemy is in game, otherwise False.
+     */
+    boolean isInGame();
+
+    /**
+     * 
+     * Set True if the Enemy is in game, otherwise false.
+     * 
+     * @param state The new State of Enemy.
+     * 
+     */
+    void setInGame(boolean state);
 }
