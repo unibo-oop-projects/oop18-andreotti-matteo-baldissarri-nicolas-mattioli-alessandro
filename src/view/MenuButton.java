@@ -1,5 +1,7 @@
 package view;
 
+import java.awt.Toolkit;
+
 import javafx.scene.control.Button;
 
 /**
@@ -9,27 +11,17 @@ import javafx.scene.control.Button;
  */
 public class MenuButton extends Button {
 
-    private static final double FONT_SIZE = 0.025;
-    private static final double BUTTON_DIM = 10;
+    private static final double FONT_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.025;
+    private static final double BUTTON_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 4;
 
     /**
      * 
-     * @param name Button's content
+     * @param text text of the button
      */
-    public MenuButton(final String name) {
+    public MenuButton(final String text) {
         super();
-        this.setText(name);
-        this.setId("menu-buttons");
-        this.setMaxWidth(ViewImpl.getMainStage().getWidth() / 4);
-        this.setMaxHeight(ViewImpl.getMainStage().getHeight() / 4);
-        this.setStyle(String.format("-fx-font-size: %dpx;", (int) ((ViewImpl.getMainStage().getWidth() * FONT_SIZE))));
-    }
-
-    /**
-     * 
-     * @return dimension of the button.
-     */
-    public double getButtonDim() {
-        return BUTTON_DIM;
+        this.setText(text);
+        this.setMaxWidth(BUTTON_WIDTH);
+        this.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));
     }
 }
