@@ -19,7 +19,6 @@ public final class ViewImpl implements View {
 
     private final Stage stage = new Stage();
     private final Scene scene = new Scene(new Pane());
-    private final KeyboardInput input = new KeyboardInput(scene);
     private Optional<MainController> controller = Optional.empty();
 
 
@@ -49,7 +48,6 @@ public final class ViewImpl implements View {
 
     @Override
     public void setController(final MainController controller) {
-        input.setController(controller);
         this.controller = Optional.of(controller);
     }
 }

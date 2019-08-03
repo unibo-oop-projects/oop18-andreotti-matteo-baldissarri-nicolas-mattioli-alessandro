@@ -16,9 +16,10 @@ public final class MainControllerImpl implements MainController {
     private final AudioPlayer player = new AudioPlayer();
 
     /**
-     * 
+     * Constructor.
      */
     public MainControllerImpl() {
+        new KeyboardInput(view.getScene(), this);
         view.setController(this);
         menu();
     }
