@@ -3,6 +3,7 @@ package controller;
 import java.util.Optional;
 
 import view.AudioPlayer;
+import view.GameOverView;
 import view.Sound;
 import view.View;
 import view.ViewImpl;
@@ -16,18 +17,20 @@ public final class MainControllerImpl implements MainController {
 
     private final View view = new ViewImpl();
     private final AudioPlayer player = new AudioPlayer();
+    private final KeyboardInput input;
+    private Optional<GameControllerImpl> activeGameEngine = Optional.empty();
 
     /**
-     * Constructor.
+     * 
      */
     public MainControllerImpl() {
-        new KeyboardInput(view.getScene(), this);
-        view.setController(this);
+        input = new KeyboardInput(view.getScene(), this);
         menu();
     }
 
     @Override
     public void menu() {
+        activeGameEngine = Optional.empty();
         player.playMusic(Sound.MENUTRACK.getPath());
         GameState.getGameState().setState(StateList.MENU);
         new MenuControllerImpl(view, this, player);
@@ -37,27 +40,34 @@ public final class MainControllerImpl implements MainController {
     public void newGame() {
         player.playMusic(Sound.GAMETRACK.getPath());
         GameState.getGameState().setState(StateList.INGAME);
+        activeGameEngine = Optional.of(new GameControllerImpl(view, input, this));
     }
 
     @Override
     public void pause() {
         player.pauseMusic();
         GameState.getGameState().setState(StateList.PAUSE);
+        activeGameEngine.get().stop();
     }
 
     @Override
     public void continueGame() {
         player.resumeMusic();
         GameState.getGameState().setState(StateList.INGAME);
+        activeGameEngine.get().start();
+
     }
 
     @Override
     public void gameOver() {
+        activeGameEngine = Optional.empty();
         GameState.getGameState().setState(StateList.GAMEOVER);
+        new GameOverView(view);
     }
 
     @Override
     public void exit() {
+        activeGameEngine = Optional.empty();
         System.exit(0);
     }
 }
