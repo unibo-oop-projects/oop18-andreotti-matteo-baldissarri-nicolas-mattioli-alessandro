@@ -44,5 +44,46 @@ public class GameView extends Pane {
      * @param factory all entities.
      */
     public void update(final EntityFactory factory) {
+        gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        hud.drawLife(factoryView.getHeart(), factory.getStuntman().getLife().getValue());
+        if (translateY < this.getHeight()) {
+            gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, translateY);
+        }
+        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() - translateY));
+        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() * 2 - translateY));
+        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() * 3 - translateY));
+        if (translateY >= this.getHeight() * 2) {
+            translateY = this.getHeight();
+        }
+        for (int i = 0; i < factory.getPalace().getFloors().size(); i++) {
+            for (int j = 0; j < factory.getPalace().getFloors().get(0).getWindows().size(); j++) {
+                gc.drawImage(
+                        factoryView.getWindow().getSprites()
+                                .get(Arrays.asList(StatusOfWindow.values()).indexOf(
+                                        factory.getPalace().getFloors().get(i).getWindows().get(j).getStatus())),
+                        factory.getPalace().getFloors().get(i).getWindows().get(j).getPosition().getX()
+                                - (factoryView.getWindow().getDimension().getWidth() / 2),
+                        factory.getPalace().getFloors().get(i).getWindows().get(j).getPosition().getY()
+                                - (factoryView.getWindow().getDimension().getHeight() / 2) + translateEntityY);
+            }
+        }
+        gc.drawImage(factoryView.getStuntman().getSprites().get(0),
+                factory.getStuntman().getPosition().getX() - (factoryView.getStuntman().getDimension().getWidth() / 2),
+                this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
+        /**
+        if() {
+        gc.drawImage(factoryView.getHawk().getSprites().get(0), factory.getHawk().get(0).getPosition().getX(),
+                factory.getHawk().getPosition().getHeight());
+        }
+        if(!(factory.getVase().isEmpty())) {
+        gc.drawImage(factoryView.getVase().getSprites().get(0), factory.getVase().get(0).getPosition().getX(),
+                factory.getVase().getPosition().getHeight());
+        }
+        */
+        if ((int) (this.getHeight() - factoryView.getWindow().getDimension().getHeight()
+                - translateEntityY) != (int) factory.getStuntman().getPosition().getY()) {
+            translateY += factoryView.getWindow().getDimension().getHeight() / 120;
+            translateEntityY += factoryView.getWindow().getDimension().getHeight() / 120;
+        }
     }
 }
