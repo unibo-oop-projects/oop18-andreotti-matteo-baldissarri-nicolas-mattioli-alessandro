@@ -22,7 +22,7 @@ public final class Vase extends AbstractEnemy {
      * Update the position of Hawk.
      */
     public void move() {
-        this.getEnvironment().move(this.getPosition().getX(), this.getPosition().getY() + SPEED);
+        this.getEnvironment().move(0, -SPEED);
     }
 
     @Override

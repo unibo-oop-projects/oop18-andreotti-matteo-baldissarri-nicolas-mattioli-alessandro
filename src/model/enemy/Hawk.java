@@ -22,7 +22,7 @@ public final class Hawk extends AbstractEnemy {
      * Update the position of Hawk.
      */
     public void move() {
-        this.getEnvironment().move(this.getPosition().getX() + SPEED, this.getPosition().getY());
+        this.getEnvironment().move(SPEED, 0);
     }
 
     @Override
