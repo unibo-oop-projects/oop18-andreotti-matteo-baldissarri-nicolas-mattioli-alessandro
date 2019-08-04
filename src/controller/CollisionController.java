@@ -46,22 +46,7 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void collideWithVase(final Stuntman stuntman, final Enemy vase) {
-        this.collideWithEnemies(stuntman, vase);
-    }
-
-    @Override
-    public void collideWithHawk(final Stuntman stuntman, final Enemy hawk) {
-        this.collideWithEnemies(stuntman, hawk);
-    }
-
-    /**
-     * Check if the stuntman collied with a enemy.
-     * 
-     * @param stuntman The stuntman
-     * @param enemy    The enemy with which detect the collision
-     */
-    private void collideWithEnemies(final Stuntman stuntman, final Enemy enemy) {
+    public void collideWithEnemy(final Stuntman stuntman, final Enemy enemy) {
         final Collidable<BodyFixture> collStuntman = new Body();
         collStuntman.addFixture(stuntman.getEnvironment().getShape());
         final Collidable<BodyFixture> collEnemy = new Body();

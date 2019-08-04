@@ -1,5 +1,9 @@
 package controller;
 
+import java.util.List;
+
+import model.enemy.Enemy;
+import model.entities.Stuntman;
 import utils.Direction;
 
 /**
@@ -31,14 +35,8 @@ public final class MovementController implements MovementObserver {
             e.printStackTrace();
         }
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
-        this.factory.getVases()
-                    .stream()
-                    .filter(vase -> vase.isInGame())
-                    .forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
-        this.factory.getHawks()
-                    .stream()
-                    .filter(hawk -> hawk.isInGame())
-                    .forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
+        this.collision(this.factory.getStuntman(), this.factory.getVases());
+        this.collision(this.factory.getStuntman(), this.factory.getHawks());
     }
 
     @Override
@@ -46,8 +44,8 @@ public final class MovementController implements MovementObserver {
         this.factory.getVases()
                     .stream()
                     .filter(vase -> vase.isInGame())
-                    .peek(vase -> vase.move())
-                    .forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
+                    .forEach(vase -> vase.move());
+        this.collision(this.factory.getStuntman(), this.factory.getVases());
     }
 
     @Override
@@ -55,8 +53,14 @@ public final class MovementController implements MovementObserver {
         this.factory.getHawks()
                     .stream()
                     .filter(hawk -> hawk.isInGame())
-                    .peek(hawk -> hawk.move())
-                    .forEach(hawk -> this.collision.collideWithHawk(this.factory.getStuntman(), hawk));
+                    .forEach(hawk -> hawk.move());
+        this.collision(this.factory.getStuntman(), this.factory.getHawks());
+    }
+
+    private void collision(final Stuntman stuntman, final List<Enemy> enemies) {
+        enemies.stream()
+               .filter(enemy -> enemy.isInGame())
+               .forEach(enemy -> this.collision.collideWithEnemy(this.factory.getStuntman(), enemy));
     }
 
 }
