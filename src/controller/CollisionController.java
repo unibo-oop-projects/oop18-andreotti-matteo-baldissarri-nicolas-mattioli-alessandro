@@ -62,13 +62,14 @@ public final class CollisionController implements CollisionObserver {
      * @param enemy    The enemy with which detect the collision
      */
     private void collideWithEnemies(final Stuntman stuntman, final Enemy enemy) {
-        final Collidable<BodyFixture> s = new Body();
-        s.addFixture(stuntman.getEnvironment().getShape());
-        final Collidable<BodyFixture> e = new Body();
-        e.addFixture(enemy.getEnvironment().getShape());
+        final Collidable<BodyFixture> collStuntman = new Body();
+        collStuntman.addFixture(stuntman.getEnvironment().getShape());
+        final Collidable<BodyFixture> collEnemy = new Body();
+        collEnemy.addFixture(enemy.getEnvironment().getShape());
         final BroadphaseDetector<Collidable<BodyFixture>, BodyFixture> bp = new Sap<>();
-        if (bp.detect(s, e)) {
+        if (bp.detect(collStuntman, collEnemy)) {
             stuntman.getLife().decrement();
+            enemy.setInGame(false);
             if (stuntman.getLife().isConsummate()) {
                 this.main.gameOver();
             }

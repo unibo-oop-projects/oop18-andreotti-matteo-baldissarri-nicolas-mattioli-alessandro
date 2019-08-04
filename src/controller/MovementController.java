@@ -22,28 +22,41 @@ public final class MovementController implements MovementObserver {
     @Override
     public void moveStuntman(final Direction direction) {
         try {
-            this.factory.getStuntman().getClass()
-                    .getMethod("move" + direction.toString().substring(0, 1)
+            this.factory.getStuntman()
+                        .getClass()
+                        .getMethod("move" + direction.toString().substring(0, 1)
                             + direction.toString().substring(1, direction.toString().length()).toLowerCase())
-                    .invoke(this.factory.getStuntman());
+                        .invoke(this.factory.getStuntman());
         } catch (Exception e) {
             e.printStackTrace();
         }
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
-        this.factory.getVases().forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
-        this.factory.getHawks().forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
+        this.factory.getVases()
+                    .stream()
+                    .filter(vase -> vase.isInGame())
+                    .forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
+        this.factory.getHawks()
+                    .stream()
+                    .filter(hawk -> hawk.isInGame())
+                    .forEach(hawk -> this.collision.collideWithVase(this.factory.getStuntman(), hawk));
     }
 
     @Override
-    public void moveVase(final int index) {
-        this.factory.getVases().get(index).move();
-        this.collision.collideWithVase(this.factory.getStuntman(), this.factory.getVases().get(index));
+    public void moveVase() {
+        this.factory.getVases()
+                    .stream()
+                    .filter(vase -> vase.isInGame())
+                    .peek(vase -> vase.move())
+                    .forEach(vase -> this.collision.collideWithVase(this.factory.getStuntman(), vase));
     }
 
     @Override
-    public void moveHawk(final int index) {
-        this.factory.getHawks().get(index).move();
-        this.collision.collideWithHawk(this.factory.getStuntman(), this.factory.getHawks().get(index));
+    public void moveHawk() {
+        this.factory.getHawks()
+                    .stream()
+                    .filter(hawk -> hawk.isInGame())
+                    .peek(hawk -> hawk.move())
+                    .forEach(hawk -> this.collision.collideWithHawk(this.factory.getStuntman(), hawk));
     }
 
 }
