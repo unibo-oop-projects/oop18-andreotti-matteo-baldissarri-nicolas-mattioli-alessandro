@@ -70,16 +70,14 @@ public class GameView extends Pane {
         gc.drawImage(factoryView.getStuntman().getSprites().get(0),
                 factory.getStuntman().getPosition().getX() - (factoryView.getStuntman().getDimension().getWidth() / 2),
                 this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
-        /**
-        if() {
-        gc.drawImage(factoryView.getHawk().getSprites().get(0), factory.getHawk().get(0).getPosition().getX(),
-                factory.getHawk().getPosition().getHeight());
+        if(!(factory.getHawks().isEmpty())) {
+        gc.drawImage(factoryView.getHawk().getSprites().get(0), factory.getHawks().get(0).getPosition().getX(),
+                factory.getHawks().get(0).getPosition().getY());
         }
-        if(!(factory.getVase().isEmpty())) {
-        gc.drawImage(factoryView.getVase().getSprites().get(0), factory.getVase().get(0).getPosition().getX(),
-                factory.getVase().getPosition().getHeight());
+        if(!(factory.getVases().isEmpty())) {
+        gc.drawImage(factoryView.getVase().getSprites().get(0), factory.getVases().get(0).getPosition().getX(),
+                factory.getVases().get(0).getPosition().getY());
         }
-        */
         if ((int) (this.getHeight() - factoryView.getWindow().getDimension().getHeight()
                 - translateEntityY) != (int) factory.getStuntman().getPosition().getY()) {
             translateY += factoryView.getWindow().getDimension().getHeight() / 120;

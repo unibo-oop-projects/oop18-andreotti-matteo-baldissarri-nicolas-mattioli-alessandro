@@ -36,8 +36,8 @@ public final class GameControllerImpl implements GameController {
                 if (now - lastUpdate >= NANOSECOND_PER_FRAME) {
                     gameView.update(factory);
                     entityController.switchPalaceStatus(factory.getPalace());
-                    // entityController.spawnHawk(factory.getHawk());
-                    // entityController.spawnVase(factory.getVase());
+                    entityController.spawnHawk(factory.getHawks());
+                    entityController.spawnVase(factory.getPalace(), factory.getVases());
                     lastUpdate = now;
                 }
             }
