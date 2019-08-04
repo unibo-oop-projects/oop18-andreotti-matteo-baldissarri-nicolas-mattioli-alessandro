@@ -20,19 +20,11 @@ public interface CollisionObserver {
     void collideWithClosedWindow(Stuntman stuntman, List<Floor> floors);
 
     /**
-     * Check if the stuntman collides with a vase.
+     * Check if the stuntman collides with an enemy.
      * 
      * @param stuntman The Stuntman
      * @param enemy     The enemy with which detect the collision
      */
     void collideWithEnemy(Stuntman stuntman, Enemy enemy);
-
-//    /**
-//     * Check if the stuntman collied with a hawk.
-//     * 
-//     * @param stuntman The Stuntman
-//     * @param hawk     The hawk with which detect the collision
-//     */
-//    void collideWithHawk(Stuntman stuntman, Enemy hawk);
 
 }
