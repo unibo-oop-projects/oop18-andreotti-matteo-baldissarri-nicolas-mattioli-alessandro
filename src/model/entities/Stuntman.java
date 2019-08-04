@@ -1,10 +1,7 @@
 package model.entities;
 
-import java.util.Optional;
-
 import model.property.Life;
 import model.property.Property;
-import utils.ComputeBorders;
 import utils.Pair;
 
 /**
@@ -25,8 +22,7 @@ public final class Stuntman implements Character {
      */
     public Stuntman(final Position initPos, final Pair<Double, Double> shift) {
         this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
-        this.environment = new StuntmanEnvironment(initPos, this.getHeight(), this.getWidth(),
-                Optional.of(ComputeBorders.computeStuntmanBorder(initPos, shift)));
+        this.environment = new StuntmanEnvironment(initPos, this.getHeight(), this.getWidth(), shift);
         this.life = new Life();
     }
 
