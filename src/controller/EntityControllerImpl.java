@@ -27,7 +27,6 @@ public class EntityControllerImpl implements EntityController {
     private static final int VISIBLE_FLOOR = 11;
     private static final int SPAWN_RANGE = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static final int SECONDS = 90;
     private int loop = 0;
     private boolean isHawkCallable = false;
@@ -134,11 +133,8 @@ public class EntityControllerImpl implements EntityController {
         Iterator<Enemy> it = e.iterator();
         while (it.hasNext()) {
             Enemy enemy = it.next();
-            if (enemy.getPosition() != null) {
+            if (enemy.isInGame()) {
                 enemy.move();
-                if (enemy.getPosition().getX() > SCREEN_WIDTH) {
-                    enemy.setPosition(null);
-                }
             }
         }
     }

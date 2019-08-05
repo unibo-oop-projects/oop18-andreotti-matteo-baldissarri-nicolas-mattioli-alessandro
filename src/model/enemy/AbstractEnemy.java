@@ -41,7 +41,7 @@ public abstract class AbstractEnemy implements Enemy {
      * @param position The new Enemy Position.
      */
     public void setPosition(final Position position) {
-        this.environment.move(position.getX(), position.getY());
+        this.getEnvironment().setPosition(position);
     }
 
     /**

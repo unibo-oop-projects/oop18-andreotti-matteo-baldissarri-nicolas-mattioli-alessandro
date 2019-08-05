@@ -1,5 +1,7 @@
 package model.enemy;
 
+import java.awt.Toolkit;
+
 import utils.Pair;
 
 /**
@@ -8,6 +10,7 @@ import utils.Pair;
 public final class Hawk extends AbstractEnemy {
 
     private static final int SPEED = 2;
+    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
 
     /**
      * Hawk builder.
@@ -22,7 +25,13 @@ public final class Hawk extends AbstractEnemy {
      * Update the position of Hawk.
      */
     public void move() {
-        this.getEnvironment().move(SPEED, 0);
+        if (this.getEnvironment().getShape().getVertices()[0].x >= SCREEN_WIDTH
+                || this.getEnvironment().getShape().getVertices()[1].y < 0) {
+            this.setInGame(false);
+        } else {
+            this.getEnvironment().move(SPEED, 0);
+        }
+
     }
 
     @Override
