@@ -87,10 +87,11 @@ public class EntityControllerImpl implements EntityController {
                 Iterator<Enemy> it = hawks.iterator();
                 while (it.hasNext() && !isHawkNullPosition) {
                     Enemy tmp = it.next();
-                    if (tmp.getPosition() == null) {
+                    if (!tmp.isInGame()) {
                         int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR)
                                 * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
                         tmp.setPosition(new Position(-tmp.getSize().getX(), casualSpan));
+                        tmp.setInGame(true);
                         isHawkNullPosition = true;
                     }
                 }
