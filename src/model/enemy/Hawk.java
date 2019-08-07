@@ -17,7 +17,7 @@ public final class Hawk extends AbstractEnemy {
      * Hawk builder.
      * 
      * @param dimension   The dimension of Hawk.
-     * @param environment The enemy's environment
+     * @param environment The hawk's environment
      */
     public Hawk(final Pair<Double, Double> dimension, final Environment environment) {
         super(dimension, environment);
