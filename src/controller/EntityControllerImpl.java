@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Random;
 
 import model.enemy.Enemy;
+import model.enemy.Hawk;
+import model.enemy.Vase;
 import model.entities.Position;
 import model.palace.Floor;
 import model.palace.Palace;
@@ -90,7 +92,7 @@ public class EntityControllerImpl implements EntityController {
                     if (!tmp.isInGame()) {
                         int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR)
                                 * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
-                        tmp.setPosition(new Position(-tmp.getSize().getX(), casualSpan));
+                        tmp.setPosition(new Position(-tmp.getWidth(), casualSpan));
                         tmp.setInGame(true);
                         isHawkNullPosition = true;
                     }
@@ -117,14 +119,12 @@ public class EntityControllerImpl implements EntityController {
             if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && vases.get(0).getPosition() == null) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(0)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(0).getSize().getY()));
+                vases.get(0).setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(0).getHeight()));
             }
             if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && vases.get(1).getPosition() == null) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(1)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(1).getSize().getY()));
+                vases.get(1).setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(1).getHeight()));
             }
         }
         updateEnemy(vases);
@@ -135,7 +135,11 @@ public class EntityControllerImpl implements EntityController {
         while (it.hasNext()) {
             Enemy enemy = it.next();
             if (enemy.isInGame()) {
-                enemy.move();
+                if (enemy instanceof Hawk) {
+                    enemy.moveRight();
+                } else if (enemy instanceof Vase) {
+                    enemy.moveDown();
+                }
             }
         }
     }
