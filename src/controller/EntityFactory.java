@@ -3,10 +3,12 @@ package controller;
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import model.enemy.Enemy;
+import model.entities.EnemyEnvironment;
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.entities.StuntmanEnvironment;
@@ -98,8 +100,8 @@ public final class EntityFactory {
      */
     public void hawk() {
         hawks.addAll(Stream
-                .generate(
-                        () -> this.factoryObserver.createHawk(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT)))
+                .generate(() -> this.factoryObserver.createHawk(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT),
+                        new EnemyEnvironment(new Position(), WINDOWS_HEIGHT, WINDOWS_WIDTH, Optional.empty())))
                 .limit(2).collect(Collectors.toList()));
     }
 

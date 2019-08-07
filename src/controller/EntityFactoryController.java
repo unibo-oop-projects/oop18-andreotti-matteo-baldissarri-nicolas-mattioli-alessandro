@@ -28,8 +28,8 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public Hawk createHawk(final Pair<Double, Double> dimension) {
-        return new Hawk(dimension);
+    public Hawk createHawk(final Pair<Double, Double> dimension, final Environment environment) {
+        return new Hawk(dimension, environment);
     }
 
     @Override

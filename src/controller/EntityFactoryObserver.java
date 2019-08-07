@@ -37,9 +37,10 @@ public interface EntityFactoryObserver {
      * Create the Hawk.
      * 
      * @param dimension The dimension of Hawk.
+     * @param environment The hawk's environment
      * @return The Hawk
      */
-    Hawk createHawk(Pair<Double, Double> dimension);
+    Hawk createHawk(Pair<Double, Double> dimension, Environment environment);
 
     /**
      * Create the Vase.
