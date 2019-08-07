@@ -25,4 +25,14 @@ public interface Entity {
      */
     void moveRight();
 
+    /**
+     * @return The height of the entity
+     */
+    double getHeight();
+
+    /**
+     * @return The width of the entity
+     */
+    double getWidth();
+
 }
