@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.enemy.Hawk;
 import model.enemy.Vase;
+import model.entities.Environment;
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
@@ -17,11 +18,12 @@ public interface EntityFactoryObserver {
     /**
      * Create the Climber.
      * 
-     * @param initPos The initial position of the Stuntman on the game map
-     * @param shift   The displacement size of the Stuntman
+     * @param initPos     The initial position of the Stuntman on the game map
+     * @param shift       The displacement size of the Stuntman
+     * @param environment The stuntman's environment
      * @return The Stuntman
      */
-    Stuntman createStuntman(Position initPos, Pair<Double, Double> shift);
+    Stuntman createStuntman(Position initPos, Pair<Double, Double> shift, Environment environment);
 
     /**
      * Create the Palace.

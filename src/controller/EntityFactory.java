@@ -9,6 +9,7 @@ import java.util.stream.Stream;
 import model.enemy.Enemy;
 import model.entities.Position;
 import model.entities.Stuntman;
+import model.entities.StuntmanEnvironment;
 import model.palace.Palace;
 import utils.Pair;
 
@@ -17,6 +18,7 @@ import utils.Pair;
  */
 public final class EntityFactory {
 
+    private static final double STUNTMAN_SIZE_RATIO = 0.63;
     private static final int INIT_FLOOR_STUNTMAN_LOCATED = 1;
     private static final int INIT_WINDOW_STUNTMAN_LOCATED = 3;
     private static final int SIGHT_FLOOR = 12;
@@ -52,13 +54,14 @@ public final class EntityFactory {
      * Initialize the Stuntman.
      */
     public void stuntman() {
-        this.stuntman = this.factoryObserver.createStuntman(
-                new Position(
-                        this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
-                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getX(),
-                        this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows()
-                                .get(INIT_WINDOW_STUNTMAN_LOCATED).getPosition().getY() + WINDOWS_HEIGHT / 2),
-                new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT));
+        final Position initPos = new Position(
+                this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows().get(INIT_WINDOW_STUNTMAN_LOCATED)
+                        .getPosition().getX(),
+                this.palace.getFloors().get(INIT_FLOOR_STUNTMAN_LOCATED).getWindows().get(INIT_WINDOW_STUNTMAN_LOCATED)
+                        .getPosition().getY() + WINDOWS_HEIGHT / 2);
+        final Pair<Double, Double> shift = new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT);
+        this.stuntman = this.factoryObserver.createStuntman(initPos, shift,
+                new StuntmanEnvironment(initPos, shift.getY() * 2, shift.getX() * STUNTMAN_SIZE_RATIO, shift));
     }
 
     /**
