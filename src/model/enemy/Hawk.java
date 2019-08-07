@@ -2,6 +2,7 @@ package model.enemy;
 
 import java.awt.Toolkit;
 
+import model.entities.Environment;
 import utils.Pair;
 
 /**
@@ -15,23 +16,11 @@ public final class Hawk extends AbstractEnemy {
     /**
      * Hawk builder.
      * 
-     * @param dimension The dimension of Hawk.
+     * @param dimension   The dimension of Hawk.
+     * @param environment The enemy's environment
      */
-    public Hawk(final Pair<Double, Double> dimension) {
-        super(dimension);
-    }
-
-    /**
-     * Update the position of Hawk.
-     */
-    public void move() {
-        if (this.getEnvironment().getShape().getVertices()[0].x >= SCREEN_WIDTH
-                || this.getEnvironment().getShape().getVertices()[1].y < 0) {
-            this.setInGame(false);
-        } else {
-            this.getEnvironment().move(SPEED, 0);
-        }
-
+    public Hawk(final Pair<Double, Double> dimension, final Environment environment) {
+        super(dimension, environment);
     }
 
     @Override
@@ -43,7 +32,7 @@ public final class Hawk extends AbstractEnemy {
      * Move hawk down when stuntman move up.
      */
     public void moveDown() {
-        this.getEnvironment().move(this.getPosition().getX(), this.getPosition().getY() + (this.getSize().getY() / 10));
+        this.move(0, this.getHeight() / 10);
     }
 
     @Override
@@ -53,6 +42,16 @@ public final class Hawk extends AbstractEnemy {
 
     @Override
     public void moveRight() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Hawk");
+        this.move(SPEED, 0);
     }
+
+    @Override
+    public boolean checkInGame() {
+        if (this.getEnvironment().getShape().getVertices()[0].x >= SCREEN_WIDTH) {
+            this.setInGame(false);
+            return false;
+        }
+        return true;
+    }
+
 }
