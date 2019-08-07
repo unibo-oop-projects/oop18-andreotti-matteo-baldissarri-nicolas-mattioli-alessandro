@@ -16,8 +16,8 @@ public final class Stuntman extends AbstractEntity implements Character {
     /**
      * Defines the stuntman based on the game map.
      * 
-     * @param initPos    The initial position of the stuntman
-     * @param shift      The displacement size of the stuntman
+     * @param initPos The initial position of the stuntman
+     * @param shift   The displacement size of the stuntman
      * @param environmet The stuntman's environment
      */
     public Stuntman(final Position initPos, final Pair<Double, Double> shift, final Environment environmet) {
@@ -67,6 +67,13 @@ public final class Stuntman extends AbstractEntity implements Character {
     @Override
     public double getWidth() {
         return this.stuntmanshift.getX() * RATIO;
+    }
+
+    /**
+     * @return The Stuntman's life
+     */
+    public Property getLife() {
+        return this.life;
     }
 
 }
