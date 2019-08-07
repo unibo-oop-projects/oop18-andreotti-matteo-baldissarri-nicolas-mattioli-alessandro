@@ -35,4 +35,14 @@ public interface Entity {
      */
     double getWidth();
 
+    /**
+     * @return The entity's position in the environment
+     */
+    Position getPosition();
+
+    /**
+     * @return The entity's environment
+     */
+    Environment getEnvironment();
+
 }
