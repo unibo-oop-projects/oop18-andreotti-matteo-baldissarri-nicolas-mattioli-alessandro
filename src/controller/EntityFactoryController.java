@@ -33,8 +33,8 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public Vase createVase(final Pair<Double, Double> dimension) {
-        return new Vase(dimension);
+    public Vase createVase(final Pair<Double, Double> dimension, final Environment environment) {
+        return new Vase(dimension, environment);
     }
 
 }
