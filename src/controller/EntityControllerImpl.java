@@ -110,21 +110,25 @@ public class EntityControllerImpl implements EntityController {
      * 
      */
     public void spawnVase(final Palace palace, final List<Enemy> vases) {
+        double x = (palace.getFloors().get(0).getWindows().get(1).getPosition().getX()
+                - palace.getFloors().get(0).getWindows().get(0).getPosition().getX());
         Random r = new Random();
         Window window;
         if (loop % SECONDS == 0 || isVaseCallable) {
             isVaseCallable = true;
-            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && vases.get(0).getPosition() == null) {
+            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && !vases.get(0).isInGame()) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(0)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(0).getSize().getY()));
+                vases.get(0).setPosition(new Position(window.getPosition().getX() - (vases.get(0).getSize().getX() / 2),
+                        -vases.get(0).getSize().getY()));
+                vases.get(0).setInGame(true);
             }
-            if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && vases.get(1).getPosition() == null) {
+            if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && !vases.get(1).isInGame()) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(1)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(1).getSize().getY()));
+                vases.get(1).setPosition(
+                        new Position(window.getPosition().getX() - (x / 2), -vases.get(1).getSize().getY()));
+                vases.get(1).setInGame(true);
             }
         }
         updateEnemy(vases);

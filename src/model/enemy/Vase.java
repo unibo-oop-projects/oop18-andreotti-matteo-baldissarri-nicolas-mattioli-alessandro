@@ -1,5 +1,7 @@
 package model.enemy;
 
+import java.awt.Toolkit;
+
 import utils.Pair;
 
 /**
@@ -8,6 +10,7 @@ import utils.Pair;
 public final class Vase extends AbstractEnemy {
 
     private static final int SPEED = 5;
+    private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
 
     /**
      * Vase builder.
@@ -22,7 +25,11 @@ public final class Vase extends AbstractEnemy {
      * Update the position of Hawk.
      */
     public void move() {
-        this.getEnvironment().move(0, -SPEED);
+        if (this.getEnvironment().getShape().getVertices()[3].y >= SCREEN_HEIGHT) {
+            this.setInGame(false);
+        } else {
+            this.getEnvironment().move(0, SPEED);
+        }
     }
 
     @Override
