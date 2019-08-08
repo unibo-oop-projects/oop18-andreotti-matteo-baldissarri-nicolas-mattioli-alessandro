@@ -44,7 +44,7 @@ public final class MovementController implements MovementObserver {
         this.factory.getVases()
                     .stream()
                     .filter(vase -> vase.isInGame())
-                    .forEach(vase -> vase.move());
+                    .forEach(vase -> vase.moveDown());
         this.collision(this.factory.getStuntman(), this.factory.getVases());
     }
 
@@ -53,7 +53,7 @@ public final class MovementController implements MovementObserver {
         this.factory.getHawks()
                     .stream()
                     .filter(hawk -> hawk.isInGame())
-                    .forEach(hawk -> hawk.move());
+                    .forEach(hawk -> hawk.moveRight());
         this.collision(this.factory.getStuntman(), this.factory.getHawks());
     }
 

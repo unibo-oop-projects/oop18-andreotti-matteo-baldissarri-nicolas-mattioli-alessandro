@@ -2,6 +2,7 @@ package model.enemy;
 
 import java.awt.Toolkit;
 
+import model.entities.Environment;
 import utils.Pair;
 
 /**
@@ -15,21 +16,11 @@ public final class Vase extends AbstractEnemy {
     /**
      * Vase builder.
      * 
-     * @param dimension The dimension of vase.
+     * @param dimension   The dimension of vase.
+     * @param environment The vase's environment
      */
-    public Vase(final Pair<Double, Double> dimension) {
-        super(dimension);
-    }
-
-    /**
-     * Update the position of Hawk.
-     */
-    public void move() {
-        if (this.getEnvironment().getShape().getVertices()[3].y >= SCREEN_HEIGHT) {
-            this.setInGame(false);
-        } else {
-            this.getEnvironment().move(0, SPEED);
-        }
+    public Vase(final Pair<Double, Double> dimension, final Environment environment) {
+        super(dimension, environment);
     }
 
     @Override
@@ -39,7 +30,7 @@ public final class Vase extends AbstractEnemy {
 
     @Override
     public void moveDown() {
-        throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+        this.move(0, -SPEED);
     }
 
     @Override
@@ -50,5 +41,14 @@ public final class Vase extends AbstractEnemy {
     @Override
     public void moveRight() {
         throw new UnsupportedOperationException("Invalid operation for movemnt of Vase");
+    }
+
+    @Override
+    public boolean checkInGame() {
+        if (this.getEnvironment().getShape().getVertices()[3].y >= SCREEN_HEIGHT) {
+            this.setInGame(false);
+            return false;
+        }
+        return true;
     }
 }
