@@ -11,6 +11,11 @@ import model.entities.Position;
 public interface Enemy extends Entity {
 
     /**
+     * Let the enemy come down when the stuntman rises.
+     */
+    void shiftDown();
+
+    /**
      * 
      * Set the new enemy position.
      * 

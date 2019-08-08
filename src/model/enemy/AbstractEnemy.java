@@ -35,6 +35,14 @@ public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
     }
 
     /**
+     * Let the enemy come down when the stuntman rises.
+     */
+    @Override
+    public void shiftDown() {
+        this.getEnvironment().move(0, this.getHeight());
+    }
+
+    /**
      * Check if the enemy is in game, otherwise set spawned to false.
      * 
      * @return If the enemy is in game
