@@ -18,7 +18,7 @@ public final class StuntmanEnvironment extends AbstractEnvironment {
     public StuntmanEnvironment(final Position initPos, final double height, final double width,
             final Pair<Double, Double> windowSize) {
         super(initPos, height, width,
-                Optional.ofNullable(ComputeBorders.computeStuntmanBorder(initPos, new Pair<>(height, width))));
+                Optional.ofNullable(ComputeBorders.computeStuntmanBorder(initPos, windowSize)));
     }
 
     @Override
@@ -29,7 +29,7 @@ public final class StuntmanEnvironment extends AbstractEnvironment {
         return (!this.getBorders().get().getTop().isPresent()
                 || position.getY() <= this.getBorders().get().getTop().get())
                 && (!this.getBorders().get().getBottom().isPresent()
-                        || position.getY() >= this.getBorders().get().getBottom().get())
+                        || position.getY() <= this.getBorders().get().getBottom().get())
                 && (!this.getBorders().get().getLeft().isPresent()
                         || position.getX() >= this.getBorders().get().getLeft().get())
                 && (!this.getBorders().get().getRight().isPresent()
