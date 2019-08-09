@@ -18,6 +18,14 @@ public interface Palace {
 
     /**
      * 
+     * @return A random Floor of this Palace.
+     * @param minFloor The minimum floor to start random.
+     * 
+     */
+    Floor getRandomFloor(int minFloor);
+
+    /**
+     * 
      * @return the list of all the floors of this Palace.
      * 
      */

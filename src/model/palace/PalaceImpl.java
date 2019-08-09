@@ -1,12 +1,11 @@
 package model.palace;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-
 import model.entities.Position;
+import model.palace.Window.StatusOfWindow;
 
 /**
  * 
@@ -15,7 +14,10 @@ import model.entities.Position;
  */
 public class PalaceImpl implements Palace {
 
-    private static final int VISIBLE_FLOORS = 12;
+    private static final int VISIBLE_FLOORS = 11;
+    private static final int INVISIBLE_FLOOR = 12;
+    private static final int WINDOWS_PER_FLOOR = 6;
+    private static final int MAX_WINDOWS_NOT_DEFAULT_STATUS = 2;
 
     private List<Floor> floors;
 
@@ -23,12 +25,13 @@ public class PalaceImpl implements Palace {
      * 
      * Palace builder.
      * 
-     * @param positions List contains the Position of all Windows.
+     * @param p List contains the Position of all Windows.
      * 
      */
-    public PalaceImpl(final List<List<Position>> positions) {
-        this.floors = Stream.generate(() -> new FloorImpl(positions.remove(0))).limit(VISIBLE_FLOORS)
-                .collect(Collectors.toList());
+    public PalaceImpl(final List<List<Position>> p) {
+        this.floors = Stream.generate(() -> new FloorImpl(p.remove(0)))
+                            .limit(VISIBLE_FLOORS + 1)
+                            .collect(Collectors.toList());
     }
 
     /**
@@ -37,7 +40,17 @@ public class PalaceImpl implements Palace {
      * 
      */
     public Floor getRandomFloor() {
-        return this.floors.get(new Random().nextInt(VISIBLE_FLOORS));
+        return this.floors.get(new Random().nextInt(VISIBLE_FLOORS + 1));
+    }
+
+    /**
+     * 
+     * @return A random Floor of this Palace.
+     * @param minFloor The minimum floor to start random.
+     * 
+     */
+    public Floor getRandomFloor(final int minFloor) {
+        return this.floors.get(new Random().nextInt(VISIBLE_FLOORS + 1 - minFloor) + minFloor);
     }
 
     /**
@@ -55,17 +68,20 @@ public class PalaceImpl implements Palace {
      * 
      */
     public void addFloor() {
-        List<Position> floorPosition = new ArrayList<>();
-        for (Window w : this.floors.get(VISIBLE_FLOORS - 1).getWindows()) {
-            floorPosition.add(new Position(w.getPosition().getX(), w.getPosition().getY()));
+        int count = 0;
+        for (int i = 0; i < WINDOWS_PER_FLOOR; i++) {
+            floors.get(INVISIBLE_FLOOR - 1).getWindows().get(i).setStatus(WindowImpl.getRandomStatus());
+            if (floors.get(INVISIBLE_FLOOR - 1).getWindows().get(i).getStatus() == StatusOfWindow.CLOSE) {
+                count++;
+                if (count > MAX_WINDOWS_NOT_DEFAULT_STATUS) {
+                    floors.get(INVISIBLE_FLOOR - 1).getWindows().get(i).changeStatus();
+                }
+            }
         }
-        double diffPositionY = this.floors.get(0).getWindows().get(0).getPosition().getY()
-                - this.floors.get(1).getWindows().get(0).getPosition().getY();
-        for (int i = 0; i < floorPosition.size(); i++) {
-            floorPosition.set(i,
-                    new Position(floorPosition.get(i).getX(), floorPosition.get(i).getY() - diffPositionY));
+        for (int i = 0; i < floors.size() - 1; i++) {
+            for (int k = 0; k < WINDOWS_PER_FLOOR; k++) {
+                floors.get(i).getWindows().get(k).setStatus(floors.get(i + 1).getWindows().get(k).getStatus());
+            }
         }
-        this.floors.add(new FloorImpl(floorPosition));
-        this.floors.remove(0);
     }
 }

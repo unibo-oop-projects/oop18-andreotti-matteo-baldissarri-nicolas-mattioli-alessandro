@@ -18,6 +18,14 @@ public interface Floor {
 
     /**
      * 
+     * @return A random Window.
+     * @param maxWindow The maximum window to end random.
+     * 
+     */
+    Window getRandomWindow(int maxWindow);
+
+    /**
+     * 
      * @return All the windows of this Floor.
      * 
      */

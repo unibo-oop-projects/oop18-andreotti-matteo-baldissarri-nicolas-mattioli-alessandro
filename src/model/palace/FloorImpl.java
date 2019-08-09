@@ -42,6 +42,16 @@ public class FloorImpl implements Floor {
 
     /**
      * 
+     * @return A random Window.
+     * @param maxWindow The maximum window to end random.
+     * 
+     */
+    public Window getRandomWindow(final int maxWindow) {
+        return this.windows.get(new Random().nextInt(WINDOWS_PER_FLOOR - (WINDOWS_PER_FLOOR - maxWindow)));
+    }
+
+    /**
+     * 
      * @return All the windows of this Floor.
      * 
      */
