@@ -12,18 +12,25 @@ public final class Stuntman extends AbstractEntity implements Character {
     private static final double RATIO = 0.63;
     private final Pair<Double, Double> stuntmanshift;
     private final Property life;
+    private boolean climbing;
 
     /**
      * Defines the stuntman based on the game map.
      * 
-     * @param initPos The initial position of the stuntman
-     * @param shift   The displacement size of the stuntman
+     * @param initPos    The initial position of the stuntman
+     * @param shift      The displacement size of the stuntman
      * @param environmet The stuntman's environment
      */
     public Stuntman(final Position initPos, final Pair<Double, Double> shift, final Environment environmet) {
         super(environmet);
         this.stuntmanshift = shift;
         this.life = new Life();
+        this.climbing = false;
+    }
+
+    @Override
+    public void setClimbing(final boolean climbing) {
+        this.climbing = climbing;
     }
 
     @Override
@@ -74,6 +81,11 @@ public final class Stuntman extends AbstractEntity implements Character {
      */
     public Property getLife() {
         return this.life;
+    }
+
+    @Override
+    public boolean isClimbing() {
+        return this.climbing;
     }
 
 }

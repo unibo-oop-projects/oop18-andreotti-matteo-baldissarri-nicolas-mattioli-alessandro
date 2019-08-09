@@ -8,6 +8,18 @@ import model.property.Property;
 public interface Character extends Entity {
 
     /**
+     * Set if the Stuntman is climbing a floor.
+     * 
+     * @param climbing The status of the stuntman
+     */
+    void setClimbing(boolean climbing);
+
+    /**
+     * @return If the Stuntman is climbing a floor
+     */
+    boolean isClimbing();
+
+    /**
      * @throws UnsupportedOperationException {@link Stuntman} cannot move down
      */
     void moveDown();
