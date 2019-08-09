@@ -40,12 +40,12 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public LifeBonus createLifeBonus(final Pair<Double, Double> size) {
-        return new LifeBonus(size);
+    public LifeBonus createLifeBonus(final Pair<Double, Double> size, final Environment environment) {
+        return new LifeBonus(size, environment);
     }
 
     @Override
-    public ScoreBonus createScoreBonus(final Pair<Double, Double> size) {
-        return new ScoreBonus(size);
+    public ScoreBonus createScoreBonus(final Pair<Double, Double> size, final Environment environment) {
+        return new ScoreBonus(size, environment);
     }
 }
