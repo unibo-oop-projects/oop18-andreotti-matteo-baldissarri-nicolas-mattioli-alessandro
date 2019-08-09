@@ -6,6 +6,8 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
+import model.bonus.LifeBonus;
+import model.bonus.ScoreBonus;
 import model.enemy.Enemy;
 import model.enemy.Hawk;
 import model.enemy.Vase;
@@ -152,15 +154,73 @@ public class EntityControllerImpl implements EntityController {
 
     /**
      * Spawn a Bonus at a random point on the map.
+     * 
+     * @param bonus The list of LifeBonus.
      */
-    public void spawnBonus() {
-        // TODO Auto-generated method stub
+    public void spawnLifeBonus(final List<LifeBonus> bonus) {
+        Random r = new Random();
+        boolean spawned = false;
+        if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
+            Iterator<LifeBonus> it = bonus.iterator();
+            while (it.hasNext() || !spawned) {
+                LifeBonus lb = it.next();
+                if (!lb.isInGame()) {
+                    lb.setInGame(true);
+                    spawned = true;
+                }
+            }
+        }
+        updateLifeBonus(bonus);
     }
 
     /**
-     * Hide a Bonus previously spawned.
+     * Update Bonus previously spawned.
+     * 
+     * @param lifeBonus The list of LifeBonus.
      */
-    public void hideBonus() {
-        // TODO Auto-generated method stub
+    public void updateLifeBonus(final List<LifeBonus> lifeBonus) {
+        Iterator<LifeBonus> it = lifeBonus.iterator();
+        while (it.hasNext()) {
+            LifeBonus lb = it.next();
+            if (lb.isInGame()) {
+                lb.moveDown();
+            }
+        }
+    }
+
+    /**
+     * Spawn a Bonus at a random point on the map.
+     * 
+     * @param bonus The list of ScoreBonus.
+     */
+    public void spawnScoreBonus(final List<ScoreBonus> bonus) {
+        Random r = new Random();
+        boolean spawned = false;
+        if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
+            Iterator<ScoreBonus> it = bonus.iterator();
+            while (it.hasNext() || !spawned) {
+                ScoreBonus sb = it.next();
+                if (!sb.isInGame()) {
+                    sb.setInGame(true);
+                    spawned = true;
+                }
+            }
+        }
+        updateScoreBonus(bonus);
+    }
+
+    /**
+     * Update Bonus previously spawned.
+     * 
+     * @param scoreBonus The list of ScoreBonus.
+     */
+    public void updateScoreBonus(final List<ScoreBonus> scoreBonus) {
+        Iterator<ScoreBonus> it = scoreBonus.iterator();
+        while (it.hasNext()) {
+            ScoreBonus sb = it.next();
+            if (sb.isInGame()) {
+                sb.moveDown();
+            }
+        }
     }
 }
