@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.enemy.Hawk;
 import model.enemy.Vase;
+import model.entities.Environment;
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
@@ -16,8 +17,9 @@ import utils.Pair;
 public final class EntityFactoryController implements EntityFactoryObserver {
 
     @Override
-    public Stuntman createStuntman(final Position initPos, final Pair<Double, Double> shift) {
-        return new Stuntman(initPos, shift);
+    public Stuntman createStuntman(final Position initPos, final Pair<Double, Double> shift,
+            final Environment environment) {
+        return new Stuntman(initPos, shift, environment);
     }
 
     @Override
@@ -26,13 +28,13 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public Hawk createHawk(final Pair<Double, Double> dimension) {
-        return new Hawk(dimension);
+    public Hawk createHawk(final Pair<Double, Double> dimension, final Environment environment) {
+        return new Hawk(dimension, environment);
     }
 
     @Override
-    public Vase createVase(final Pair<Double, Double> dimension) {
-        return new Vase(dimension);
+    public Vase createVase(final Pair<Double, Double> dimension, final Environment environment) {
+        return new Vase(dimension, environment);
     }
 
 }

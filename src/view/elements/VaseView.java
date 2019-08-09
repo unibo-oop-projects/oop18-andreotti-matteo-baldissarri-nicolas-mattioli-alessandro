@@ -14,8 +14,8 @@ import javafx.scene.image.Image;
  */
 public class VaseView extends AbstractElementView {
 
-    private static final double DIMENSION_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 19;
-    private static final double DIMENSION_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 16.5;
+    private static final double DIMENSION_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 12.5;
+    private static final double DIMENSION_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 11;
 
     /**
      * Contructor.
@@ -23,9 +23,9 @@ public class VaseView extends AbstractElementView {
     public VaseView() {
         super(new Dimension2D(DIMENSION_WIDTH, DIMENSION_HEIGHT));
         getSprites().addAll(Arrays.asList(
-                new Image("entity" + File.separator + "vase" + File.separator + "vase00.png", DIMENSION_WIDTH,
-                        DIMENSION_HEIGHT, false, true),
-                new Image("entity" + File.separator + "vase" + File.separator + "vase01.png", DIMENSION_WIDTH * 3,
+                new Image("entity" + File.separator + "vase" + File.separator + "vase00.png", DIMENSION_WIDTH / 2,
+                        DIMENSION_HEIGHT / 2, false, true),
+                new Image("entity" + File.separator + "vase" + File.separator + "vase01.png", DIMENSION_WIDTH * 2,
                         DIMENSION_HEIGHT, false, true)));
     }
 }
