@@ -58,15 +58,17 @@ public interface EntityFactoryObserver {
      * 
      * @param size The size of the LifeBonus.
      * @return The LifeBonus
+     * @param environment The environment of LifeBonus
      */
-    LifeBonus createLifeBonus(Pair<Double, Double> size);
+    LifeBonus createLifeBonus(Pair<Double, Double> size, Environment environment);
 
     /**
      * Create the ScoreBonus.
      * 
      * @param size The size of the ScoreBonus.
      * @return The ScoreBonus
+     * @param environment The environment of ScoreBonus
      */
-    ScoreBonus createScoreBonus(Pair<Double, Double> size);
+    ScoreBonus createScoreBonus(Pair<Double, Double> size, Environment environment);
 
 }
