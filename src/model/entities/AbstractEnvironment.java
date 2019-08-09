@@ -43,6 +43,15 @@ public abstract class AbstractEnvironment implements Environment {
     }
 
     /**
+     * Set the entity's position.
+     */
+    @Override
+    public void setPosition(final Position position) {
+        this.entityShape.translate(-this.entityShape.getCenter().x + position.getX(),
+                -this.entityShape.getCenter().y + position.getY());
+    }
+
+    /**
      * @return The entity position
      */
     @Override

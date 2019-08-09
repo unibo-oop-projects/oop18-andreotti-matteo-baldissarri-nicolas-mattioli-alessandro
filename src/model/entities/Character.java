@@ -1,17 +1,23 @@
 package model.entities;
 
+import model.property.Property;
+
 /**
  * Model the Stuntman.
  */
-public interface Character extends Movable {
+public interface Character extends Entity {
 
     /**
-     * Allows the stuntman to move.
+     * Set if the Stuntman is climbing a floor.
      * 
-     * @param x Where to move horizontally
-     * @param y Where to move vertically
+     * @param climbing The status of the stuntman
      */
-    void move(double x, double y);
+    void setClimbing(boolean climbing);
+
+    /**
+     * @return If the Stuntman is climbing a floor
+     */
+    boolean isClimbing();
 
     /**
      * @throws UnsupportedOperationException {@link Stuntman} cannot move down
@@ -19,23 +25,8 @@ public interface Character extends Movable {
     void moveDown();
 
     /**
-     * @return The height of the {@link Stuntman}
+     * @return The life of the character
      */
-    double getHeight();
-
-    /**
-     * @return The width of the {@link Stuntman}
-     */
-    double getWidth();
-
-    /**
-     * @return The {@link Stuntman} environment
-     */
-    Position getPosition();
-
-    /**
-     * @return The enemy environment
-     */
-    Environment getEnvironment();
+    Property getLife();
 
 }

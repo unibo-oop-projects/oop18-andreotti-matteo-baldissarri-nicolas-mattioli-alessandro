@@ -1,38 +1,41 @@
 package model.entities;
 
-import java.util.Optional;
-
 import model.property.Life;
 import model.property.Property;
-import utils.ComputeBorders;
 import utils.Pair;
 
 /**
  * The Climber.
  */
-public final class Stuntman implements Character {
+public final class Stuntman extends AbstractEntity implements Character {
 
     private static final double RATIO = 0.63;
-    private final StuntmanEnvironment environment;
     private final Pair<Double, Double> stuntmanshift;
     private final Property life;
+    private boolean climbing;
 
     /**
      * Defines the stuntman based on the game map.
      * 
-     * @param initPos The initial position of the stuntman
-     * @param shift   The displacement size of the stuntman
+     * @param initPos    The initial position of the stuntman
+     * @param shift      The displacement size of the stuntman
+     * @param environmet The stuntman's environment
      */
-    public Stuntman(final Position initPos, final Pair<Double, Double> shift) {
-        this.stuntmanshift = new Pair<Double, Double>(shift.getX(), shift.getY());
-        this.environment = new StuntmanEnvironment(initPos, this.getHeight(), this.getWidth(),
-                Optional.of(ComputeBorders.computeStuntmanBorder(initPos, shift)));
+    public Stuntman(final Position initPos, final Pair<Double, Double> shift, final Environment environmet) {
+        super(environmet);
+        this.stuntmanshift = shift;
         this.life = new Life();
+        this.climbing = false;
+    }
+
+    @Override
+    public void setClimbing(final boolean climbing) {
+        this.climbing = climbing;
     }
 
     @Override
     public void moveUp() {
-        this.move(0, this.stuntmanshift.getY());
+        this.move(0, 0);
     }
 
     @Override
@@ -51,9 +54,8 @@ public final class Stuntman implements Character {
      * @param x Where to move horizontally
      * @param y Where to move vertically
      */
-    @Override
-    public void move(final double x, final double y) {
-        this.environment.move(x, y);
+    private void move(final double x, final double y) {
+        this.getEnvironment().move(x, y);
     }
 
     /**
@@ -82,13 +84,8 @@ public final class Stuntman implements Character {
     }
 
     @Override
-    public Position getPosition() {
-        return this.environment.getPosition();
-    }
-
-    @Override
-    public Environment getEnvironment() {
-        return this.environment;
+    public boolean isClimbing() {
+        return this.climbing;
     }
 
 }

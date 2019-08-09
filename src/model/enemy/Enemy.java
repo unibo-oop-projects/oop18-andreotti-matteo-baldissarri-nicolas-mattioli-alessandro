@@ -1,23 +1,19 @@
 package model.enemy;
 
-import model.entities.Environment;
-import model.entities.Movable;
+import model.entities.Entity;
 import model.entities.Position;
-import utils.Pair;
 
 /**
  * 
  * Interface of Abstract Enemy class.
  *
  */
-public interface Enemy extends Movable {
+public interface Enemy extends Entity {
 
     /**
-     * 
-     * @return The Position of Enemy.
-     * 
+     * Let the enemy come down when the stuntman rises.
      */
-    Position getPosition();
+    void shiftDown();
 
     /**
      * 
@@ -29,21 +25,16 @@ public interface Enemy extends Movable {
     void setPosition(Position position);
 
     /**
-     * 
-     * @return The size of Enemy.
+     * @return True if the Enemy is in game, otherwise False.
      */
-    Pair<Double, Double> getSize();
+    boolean isInGame();
 
     /**
      * 
-     * Update the position of Enemy.
+     * Set True if the Enemy is in game, otherwise false.
+     * 
+     * @param state The new State of Enemy.
      * 
      */
-    void move();
-
-    /**
-     * @return The enemy environment
-     */
-    Environment getEnvironment();
-
+    void setInGame(boolean state);
 }

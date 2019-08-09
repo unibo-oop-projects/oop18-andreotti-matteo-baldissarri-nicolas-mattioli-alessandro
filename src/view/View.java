@@ -1,6 +1,5 @@
 package view;
 
-import controller.MainController;
 import javafx.scene.Scene;
 import javafx.scene.layout.StackPane;
 
@@ -20,13 +19,14 @@ public interface View {
 
     /**
      * 
-     * @return the mainScene.
+     * @return
+     *          game view root.
      */
-    Scene getScene();
+    GameView setGameView();
 
     /**
      * 
-     * @param controller main
+     * @return the mainScene.
      */
-    void setController(MainController controller);
+    Scene getScene();
 }

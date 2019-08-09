@@ -1,9 +1,6 @@
 package view;
 
 import java.awt.Toolkit;
-import java.util.Optional;
-
-import controller.MainController;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.Pane;
@@ -19,8 +16,6 @@ public final class ViewImpl implements View {
 
     private final Stage stage = new Stage();
     private final Scene scene = new Scene(new Pane());
-    private final KeyboardInput input = new KeyboardInput(scene);
-    private Optional<MainController> controller = Optional.empty();
 
 
     /**
@@ -48,8 +43,7 @@ public final class ViewImpl implements View {
     }
 
     @Override
-    public void setController(final MainController controller) {
-        input.setController(controller);
-        this.controller = Optional.of(controller);
+    public GameView setGameView() {
+        return new GameView(stage);
     }
 }

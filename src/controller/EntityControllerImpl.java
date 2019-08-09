@@ -7,6 +7,8 @@ import java.util.List;
 import java.util.Random;
 
 import model.enemy.Enemy;
+import model.enemy.Hawk;
+import model.enemy.Vase;
 import model.entities.Position;
 import model.palace.Floor;
 import model.palace.Palace;
@@ -27,7 +29,6 @@ public class EntityControllerImpl implements EntityController {
     private static final int VISIBLE_FLOOR = 11;
     private static final int SPAWN_RANGE = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
-    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
     private static final int SECONDS = 90;
     private int loop = 0;
     private boolean isHawkCallable = false;
@@ -88,10 +89,11 @@ public class EntityControllerImpl implements EntityController {
                 Iterator<Enemy> it = hawks.iterator();
                 while (it.hasNext() && !isHawkNullPosition) {
                     Enemy tmp = it.next();
-                    if (tmp.getPosition() == null) {
+                    if (!tmp.isInGame()) {
                         int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR)
                                 * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
-                        tmp.setPosition(new Position(-tmp.getSize().getX(), casualSpan));
+                        tmp.setPosition(new Position(-tmp.getWidth(), casualSpan));
+                        tmp.setInGame(true);
                         isHawkNullPosition = true;
                     }
                 }
@@ -110,21 +112,25 @@ public class EntityControllerImpl implements EntityController {
      * 
      */
     public void spawnVase(final Palace palace, final List<Enemy> vases) {
+        double x = (palace.getFloors().get(0).getWindows().get(1).getPosition().getX()
+                - palace.getFloors().get(0).getWindows().get(0).getPosition().getX());
         Random r = new Random();
         Window window;
         if (loop % SECONDS == 0 || isVaseCallable) {
             isVaseCallable = true;
-            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && vases.get(0).getPosition() == null) {
+            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && !vases.get(0).isInGame()) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(0)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(0).getSize().getY()));
+                vases.get(0).setPosition(new Position(window.getPosition().getX() - (vases.get(0).getWidth() / 2),
+                        -vases.get(0).getHeight()));
+                vases.get(0).setInGame(true);
             }
-            if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && vases.get(1).getPosition() == null) {
+            if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && !vases.get(1).isInGame()) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
                 vases.get(1)
-                        .setPosition(new Position(window.getPosition().getX(), 0.0 - vases.get(1).getSize().getY()));
+                        .setPosition(new Position(window.getPosition().getX() - (x / 2), -vases.get(1).getHeight()));
+                vases.get(1).setInGame(true);
             }
         }
         updateEnemy(vases);
@@ -134,10 +140,11 @@ public class EntityControllerImpl implements EntityController {
         Iterator<Enemy> it = e.iterator();
         while (it.hasNext()) {
             Enemy enemy = it.next();
-            if (enemy.getPosition() != null) {
-                enemy.move();
-                if (enemy.getPosition().getX() > SCREEN_WIDTH) {
-                    enemy.setPosition(null);
+            if (enemy.isInGame()) {
+                if (enemy instanceof Hawk) {
+                    enemy.moveRight();
+                } else if (enemy instanceof Vase) {
+                    enemy.moveDown();
                 }
             }
         }

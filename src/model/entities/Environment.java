@@ -23,6 +23,13 @@ public interface Environment {
     void move(double x, double y);
 
     /**
+     * Set entity's position.
+     * 
+     * @param position The new position
+     */
+    void setPosition(Position position);
+
+    /**
      * @return The entity position
      */
     Position getPosition();
