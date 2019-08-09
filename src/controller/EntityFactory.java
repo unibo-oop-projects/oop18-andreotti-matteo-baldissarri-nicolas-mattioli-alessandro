@@ -148,7 +148,8 @@ public final class EntityFactory {
     public void lifeBonus() {
         lifeBonus.addAll(Stream
                 .generate(() -> this.factoryObserver
-                        .createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2)))
+                        .createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2),
+                                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())))
                 .limit(2).collect(Collectors.toList()));
     }
 
@@ -158,7 +159,8 @@ public final class EntityFactory {
     public void scoreBonus() {
         scoreBonus.addAll(Stream
                 .generate(() -> this.factoryObserver
-                        .createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2)))
+                        .createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2),
+                                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())))
                 .limit(2).collect(Collectors.toList()));
     }
 
