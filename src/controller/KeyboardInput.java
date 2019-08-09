@@ -47,8 +47,10 @@ public class KeyboardInput {
         switch (GameState.getGameState().getState()) {
         case INGAME:
             if (getPressedKey().equals(KeyCode.LEFT)) {
+                factory.getStuntman().moveLeft();
             }
             if (getPressedKey().equals(KeyCode.RIGHT)) {
+                factory.getStuntman().moveRight();
             }
             if (getPressedKey().equals(KeyCode.UP)) {
                 factory.getPalace().addFloor();
