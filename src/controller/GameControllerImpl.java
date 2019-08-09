@@ -1,0 +1,62 @@
+package controller;
+
+import javafx.animation.AnimationTimer;
+import view.GameView;
+import view.PauseMenu;
+import view.View;
+
+/**
+ * 
+ * Implementation of GameController.
+ *
+ */
+public final class GameControllerImpl implements GameController {
+
+    private static final int NANOSECOND_PER_FRAME = 16000;
+    private long lastUpdate = 0;
+    private final AnimationTimer animationTimer;
+    private final MainController controller;
+    private final EntityController entityController = new EntityControllerImpl();
+    private final GameView gameView;
+    private final EntityFactory factory = new EntityFactory();
+
+    /**
+     * Constructor.
+     * 
+     * @param view       View of the game.
+     * @param input      Input handler.
+     * @param controller The main controller.
+     */
+    public GameControllerImpl(final View view, final KeyboardInput input, final MainController controller) {
+        this.controller = controller;
+        gameView = view.setGameView();
+        input.setFactory(factory);
+        animationTimer = new AnimationTimer() {
+            public void handle(final long now) {
+                if (now - lastUpdate >= NANOSECOND_PER_FRAME) {
+                    gameView.update(factory);
+                    entityController.switchPalaceStatus(factory.getPalace());
+                    entityController.spawnHawk(factory.getHawks());
+                    entityController.spawnVase(factory.getPalace(), factory.getVases());
+                    lastUpdate = now;
+                }
+            }
+        };
+        start();
+    }
+
+    @Override
+    public void start() {
+        animationTimer.start();
+        if (gameView.getChildren().size() == 4) {
+            gameView.getChildren().remove(3);
+            gameView.getChildren().remove(2);
+        }
+    }
+
+    @Override
+    public void stop() {
+        animationTimer.stop();
+        new PauseMenu(gameView, controller);
+    }
+}
