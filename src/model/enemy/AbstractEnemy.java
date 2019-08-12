@@ -39,7 +39,7 @@ public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
      */
     @Override
     public void shiftDown() {
-        this.getEnvironment().move(0, this.getHeight());
+        this.move(0, this.getHeight());
     }
 
     /**

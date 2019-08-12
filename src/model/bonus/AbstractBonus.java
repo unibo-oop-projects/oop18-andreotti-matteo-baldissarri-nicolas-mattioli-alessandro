@@ -1,8 +1,11 @@
 package model.bonus;
 
+import java.awt.Toolkit;
+
 import model.entities.AbstractEntity;
 import model.entities.Environment;
 import model.entities.Position;
+import model.entities.Stuntman;
 import utils.Pair;
 
 /**
@@ -10,7 +13,9 @@ import utils.Pair;
  * Abstract Bonus class.
  *
  */
-public abstract class AbstractBonus extends AbstractEntity {
+public abstract class AbstractBonus extends AbstractEntity implements Bonus {
+
+    private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
 
     /**
      * 
@@ -23,7 +28,7 @@ public abstract class AbstractBonus extends AbstractEntity {
 
     /**
      * 
-     * @param size The size of Bonus.
+     * @param size        The size of Bonus.
      * @param environment The bonus's environment
      * 
      */
@@ -67,37 +72,61 @@ public abstract class AbstractBonus extends AbstractEntity {
     }
 
     /**
-    *
-    * @param status The status of bonus, if is in game or not.
-    */
-   public void setInGame(final boolean status) {
-       this.inGame = status;
-   }
+     *
+     * @param status The status of bonus, if is in game or not.
+     */
+    public void setInGame(final boolean status) {
+        this.inGame = status;
+    }
 
-   /**
-    * 
-    * @return The status of Bonus
-    */
-   public boolean isInGame() {
-       return this.inGame;
-   }
+    /**
+     * 
+     * @return The status of Bonus
+     */
+    public boolean isInGame() {
+        return this.inGame;
+    }
 
-   /**
-    * Allows the Bonus to move.
-    * 
-    * @param x Where to move horizontally
-    * @param y Where to move vertically
-    */
-   protected void move(final double x, final double y) {
-       if (this.checkInGame()) {
-           this.getEnvironment().move(x, y);
-       }
-   }
+    /**
+     * Allows the Bonus to move.
+     * 
+     * @param x Where to move horizontally
+     * @param y Where to move vertically
+     */
+    protected void move(final double x, final double y) {
+        if (this.checkInGame()) {
+            this.getEnvironment().move(x, y);
+        }
+    }
 
-   /**
-    * Check if the bonus is in game, otherwise set spawned to false.
-    * 
-    * @return If the bonus is in game
-    */
-   public abstract boolean checkInGame();
+    /**
+     * Let the bonus come down when the stuntman rises.
+     */
+    @Override
+    public void shiftDown() {
+        if (this.checkInGame()) {
+            this.move(0, this.getHeight());
+        }
+    }
+
+    /**
+     * Check if the bonus is in game, otherwise set spawned to false.
+     * 
+     * @return If the bonus is in game
+     */
+    private boolean checkInGame() {
+        if (this.getEnvironment().getShape().getVertices()[3].y >= SCREEN_HEIGHT) {
+            this.setInGame(false);
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Applies the bonus effect.
+     * 
+     * @param stuntman The stuntman to whom the bonus effect applies
+     */
+    public abstract void applyEffect(Stuntman stuntman);
+
 }

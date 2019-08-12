@@ -2,6 +2,8 @@ package model.entities;
 
 import model.property.Life;
 import model.property.Property;
+import utils.Counter;
+import utils.CounterFloor;
 import utils.Pair;
 
 /**
@@ -13,6 +15,7 @@ public final class Stuntman extends AbstractEntity implements Character {
     private final Pair<Double, Double> stuntmanshift;
     private final Property life;
     private boolean climbing;
+    private final Counter scaledFloors;
 
     /**
      * Defines the stuntman based on the game map.
@@ -26,6 +29,7 @@ public final class Stuntman extends AbstractEntity implements Character {
         this.stuntmanshift = shift;
         this.life = new Life();
         this.climbing = false;
+        this.scaledFloors = new CounterFloor();
     }
 
     @Override
@@ -86,6 +90,11 @@ public final class Stuntman extends AbstractEntity implements Character {
     @Override
     public boolean isClimbing() {
         return this.climbing;
+    }
+
+    @Override
+    public Counter getCounterFloors() {
+        return this.scaledFloors;
     }
 
 }
