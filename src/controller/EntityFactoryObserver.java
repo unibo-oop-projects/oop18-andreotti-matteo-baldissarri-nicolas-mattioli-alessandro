@@ -2,8 +2,7 @@ package controller;
 
 import java.util.List;
 
-import model.bonus.LifeBonus;
-import model.bonus.ScoreBonus;
+import model.bonus.Bonus;
 import model.enemy.Hawk;
 import model.enemy.Vase;
 import model.entities.Environment;
@@ -60,7 +59,7 @@ public interface EntityFactoryObserver {
      * @return The LifeBonus
      * @param environment The environment of LifeBonus
      */
-    LifeBonus createLifeBonus(Pair<Double, Double> size, Environment environment);
+    Bonus createLifeBonus(Pair<Double, Double> size, Environment environment);
 
     /**
      * Create the ScoreBonus.
@@ -69,6 +68,6 @@ public interface EntityFactoryObserver {
      * @return The ScoreBonus
      * @param environment The environment of ScoreBonus
      */
-    ScoreBonus createScoreBonus(Pair<Double, Double> size, Environment environment);
+    Bonus createScoreBonus(Pair<Double, Double> size, Environment environment);
 
 }

@@ -7,8 +7,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-import model.bonus.LifeBonus;
-import model.bonus.ScoreBonus;
+import model.bonus.Bonus;
 import model.enemy.Enemy;
 import model.entities.EnemyEnvironment;
 import model.entities.Position;
@@ -35,8 +34,7 @@ public final class EntityFactory {
     private Palace palace;
     private List<Enemy> hawks = new ArrayList<>();
     private List<Enemy> vases = new ArrayList<>();
-    private List<LifeBonus> lifeBonus = new ArrayList<>();
-    private List<ScoreBonus> scoreBonus = new ArrayList<>();
+    private List<Bonus> bonus = new ArrayList<>();
 
     /**
      * Instantiate the factory controller and the entities.
@@ -47,8 +45,7 @@ public final class EntityFactory {
         this.hawk();
         this.vase();
         this.stuntman();
-        this.lifeBonus();
-        this.scoreBonus();
+        this.bonus();
     }
 
     /**
@@ -122,6 +119,16 @@ public final class EntityFactory {
     }
 
     /**
+     * Initialize the LifeBonus.
+     */
+    public void bonus() {
+        this.bonus.add(this.factoryObserver.createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT),
+                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT, WINDOWS_WIDTH, Optional.empty())));
+        this.bonus.add(this.factoryObserver.createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT),
+                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())));
+    }
+
+    /**
      * @return The Stuntman.
      */
     public Stuntman getStuntman() {
@@ -143,38 +150,9 @@ public final class EntityFactory {
     }
 
     /**
-     * Initialize the LifeBonus.
+     * @return The list of Bonus.
      */
-    public void lifeBonus() {
-        lifeBonus.addAll(Stream
-                .generate(() -> this.factoryObserver
-                        .createLifeBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2),
-                                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())))
-                .limit(2).collect(Collectors.toList()));
-    }
-
-    /**
-     * Initialize the ScoreBonus.
-     */
-    public void scoreBonus() {
-        scoreBonus.addAll(Stream
-                .generate(() -> this.factoryObserver
-                        .createScoreBonus(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2),
-                                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())))
-                .limit(2).collect(Collectors.toList()));
-    }
-
-    /**
-     * @return The list of LifeBonus.
-     */
-    public List<LifeBonus> getLifeBonus() {
-        return this.lifeBonus;
-    }
-
-    /**
-     * @return The list of ScoreBonus.
-     */
-    public List<ScoreBonus> getScoreBonus() {
-        return this.scoreBonus;
+    public List<Bonus> getBonus() {
+        return this.bonus;
     }
 }

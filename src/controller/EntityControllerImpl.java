@@ -6,8 +6,7 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Random;
 
-import model.bonus.LifeBonus;
-import model.bonus.ScoreBonus;
+import model.bonus.Bonus;
 import model.enemy.Enemy;
 import model.enemy.Hawk;
 import model.enemy.Vase;
@@ -22,7 +21,7 @@ import model.palace.Window.StatusOfWindow;
  * Implements Entity Controller.
  *
  */
-public class EntityControllerImpl implements EntityController {
+public final class EntityControllerImpl implements EntityController {
 
     private List<Window> changedWindows = new ArrayList<>();
     private static final int NUM_WINDOWS_TO_CHANGE_STATUS = 5;
@@ -155,72 +154,27 @@ public class EntityControllerImpl implements EntityController {
     /**
      * Spawn a Bonus at a random point on the map.
      * 
-     * @param bonus The list of LifeBonus.
+     * @param palace The palace
+     * @param bonus  The list of LifeBonus.
      */
-    public void spawnLifeBonus(final List<LifeBonus> bonus) {
+    public void spawnBonus(final Palace palace, final List<Bonus> bonus) {
+        double windowHeight = (palace.getFloors().get(0).getWindows().get(0).getPosition().getY()
+                - palace.getFloors().get(1).getWindows().get(0).getPosition().getY());
         Random r = new Random();
         boolean spawned = false;
         if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
-            Iterator<LifeBonus> it = bonus.iterator();
-            while (it.hasNext() || !spawned) {
-                LifeBonus lb = it.next();
+            Iterator<Bonus> it = bonus.iterator();
+            while (it.hasNext() && !spawned) {
+                Bonus lb = it.next();
                 if (!lb.isInGame()) {
+                    Window window = palace.getRandomFloor().getRandomWindow();
+                    lb.setPosition(new Position(window.getPosition().getX(), -(windowHeight / 2)));
                     lb.setInGame(true);
                     spawned = true;
                 }
             }
-        }
-        updateLifeBonus(bonus);
-    }
-
-    /**
-     * Update Bonus previously spawned.
-     * 
-     * @param lifeBonus The list of LifeBonus.
-     */
-    public void updateLifeBonus(final List<LifeBonus> lifeBonus) {
-        Iterator<LifeBonus> it = lifeBonus.iterator();
-        while (it.hasNext()) {
-            LifeBonus lb = it.next();
-            if (lb.isInGame()) {
-                lb.moveDown();
-            }
+            spawned = false;
         }
     }
 
-    /**
-     * Spawn a Bonus at a random point on the map.
-     * 
-     * @param bonus The list of ScoreBonus.
-     */
-    public void spawnScoreBonus(final List<ScoreBonus> bonus) {
-        Random r = new Random();
-        boolean spawned = false;
-        if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
-            Iterator<ScoreBonus> it = bonus.iterator();
-            while (it.hasNext() || !spawned) {
-                ScoreBonus sb = it.next();
-                if (!sb.isInGame()) {
-                    sb.setInGame(true);
-                    spawned = true;
-                }
-            }
-        }
-        updateScoreBonus(bonus);
-    }
-
-    /**
-     * Update Bonus previously spawned.
-     * 
-     * @param scoreBonus The list of ScoreBonus.
-     */
-    public void updateScoreBonus(final List<ScoreBonus> scoreBonus) {
-        Iterator<ScoreBonus> it = scoreBonus.iterator();
-        while (it.hasNext()) {
-            ScoreBonus sb = it.next();
-            if (sb.isInGame()) {
-                sb.moveDown();
-            }
-        }
-    }
 }
