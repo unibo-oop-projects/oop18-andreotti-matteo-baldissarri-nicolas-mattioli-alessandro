@@ -20,6 +20,7 @@ public final class GameControllerImpl implements GameController {
     private final GameView gameView;
     private final EntityFactory factory = new EntityFactory();
     private final CollisionController collision;
+    private final MovementController movement;
 
     /**
      * Constructor.
@@ -32,8 +33,9 @@ public final class GameControllerImpl implements GameController {
         this.controller = controller;
         collision = new CollisionController(controller);
         entityController = new EntityControllerImpl(new MovementController(factory, collision), collision);
+        movement = new MovementController(factory, collision);
         gameView = view.setGameView();
-        input.setFactory(factory);
+        input.setParameters(factory, movement);
         animationTimer = new AnimationTimer() {
             public void handle(final long now) {
                 if (now - lastUpdate >= NANOSECOND_PER_FRAME) {
