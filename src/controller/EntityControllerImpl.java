@@ -23,9 +23,9 @@ import model.palace.Window.StatusOfWindow;
 public final class EntityControllerImpl implements EntityController {
 
     private List<Window> changedWindows = new ArrayList<>();
-    private static final int NUM_WINDOWS_TO_CHANGE_STATUS = 5;
-    private static final int MAX_WINDOWS_NOT_DEFAULT_STATUS = 4;
-    private static final int DIFFICULTY = 8;
+    private static final int NUM_WINDOWS_TO_CHANGE_STATUS = 4;
+    private static final int MAX_WINDOWS_NOT_DEFAULT_STATUS = 2;
+    private static final int DIFFICULTY = 80;
     private static final int VISIBLE_FLOOR = 11;
     private static final int SPAWN_RANGE = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
@@ -71,7 +71,7 @@ public final class EntityControllerImpl implements EntityController {
                 }
                 if (count > MAX_WINDOWS_NOT_DEFAULT_STATUS - 1) {
                     Window win = floor.getRandomWindow();
-                    if (!this.changedWindows.contains(win) && win.getStatus() != StatusOfWindow.OPEN) {
+                    if (!this.changedWindows.contains(win) && win.getStatus() == StatusOfWindow.CLOSE) {
                         win.changeStatus();
                         this.changedWindows.add(win);
                     }
