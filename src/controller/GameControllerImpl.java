@@ -16,9 +16,10 @@ public final class GameControllerImpl implements GameController {
     private long lastUpdate = 0;
     private final AnimationTimer animationTimer;
     private final MainController controller;
-    private final EntityController entityController = new EntityControllerImpl();
+    private final EntityController entityController;
     private final GameView gameView;
     private final EntityFactory factory = new EntityFactory();
+    private final CollisionController collision;
 
     /**
      * Constructor.
@@ -29,13 +30,15 @@ public final class GameControllerImpl implements GameController {
      */
     public GameControllerImpl(final View view, final KeyboardInput input, final MainController controller) {
         this.controller = controller;
+        collision = new CollisionController(controller);
+        entityController = new EntityControllerImpl(new MovementController(factory, collision), collision);
         gameView = view.setGameView();
         input.setFactory(factory);
         animationTimer = new AnimationTimer() {
             public void handle(final long now) {
                 if (now - lastUpdate >= NANOSECOND_PER_FRAME) {
                     gameView.update(factory);
-                    entityController.switchPalaceStatus(factory.getPalace());
+                    entityController.switchPalaceStatus(factory.getPalace(), factory.getStuntman());
                     entityController.spawnHawk(factory.getHawks());
                     entityController.spawnVase(factory.getPalace(), factory.getVases());
                     lastUpdate = now;

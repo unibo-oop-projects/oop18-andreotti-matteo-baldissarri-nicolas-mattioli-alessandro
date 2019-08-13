@@ -4,6 +4,7 @@ import java.util.List;
 
 import model.bonus.Bonus;
 import model.enemy.Enemy;
+import model.entities.Stuntman;
 import model.palace.Palace;
 
 /**
@@ -19,9 +20,10 @@ public interface EntityController {
      * Change the status of all windows in the palace.
      * 
      * @param palace The palace on which to change the state of the windows
+     * @param stuntman The Stuntman.
      * 
      */
-    void switchPalaceStatus(Palace palace);
+    void switchPalaceStatus(Palace palace, Stuntman stuntman);
 
     /**
      * Spawn a Hawk that crosses the map.

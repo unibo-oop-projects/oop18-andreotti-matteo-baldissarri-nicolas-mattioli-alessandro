@@ -30,7 +30,7 @@ public final class Vase extends AbstractEnemy {
 
     @Override
     public void moveDown() {
-        this.move(0, -SPEED);
+        this.move(0, SPEED);
     }
 
     @Override
