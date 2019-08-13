@@ -3,6 +3,7 @@ package controller;
 import javafx.scene.Scene;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import utils.Direction;
 
 /**
  * 
@@ -14,6 +15,7 @@ public class KeyboardInput {
     private KeyCode pressedKey = KeyCode.UNDEFINED;
     private MainController controller;
     private EntityFactory factory;
+    private MovementController movement;
 
     /**
      * @param mainScene The view main scene.
@@ -47,12 +49,18 @@ public class KeyboardInput {
         switch (GameState.getGameState().getState()) {
         case INGAME:
             if (getPressedKey().equals(KeyCode.LEFT)) {
-                factory.getStuntman().moveLeft();
+                movement.moveStuntman(Direction.LEFT);
             }
             if (getPressedKey().equals(KeyCode.RIGHT)) {
-                factory.getStuntman().moveRight();
+                movement.moveStuntman(Direction.RIGHT);
             }
             if (getPressedKey().equals(KeyCode.UP)) {
+                factory.getHawks().forEach(hawk -> {
+                    hawk.shiftDown();
+                });
+                factory.getVases().forEach(vase -> {
+                    vase.shiftDown();
+                });
                 factory.getPalace().addFloor();
             }
             if (getPressedKey().equals(KeyCode.ESCAPE)) {
@@ -78,8 +86,10 @@ public class KeyboardInput {
     /**
      * 
      * @param factory The entity factory.
+     * @param movement The movement controller.
      */
-    public void setFactory(final EntityFactory factory) {
+    public void setParameters(final EntityFactory factory, final MovementController movement) {
         this.factory = factory;
+        this.movement = movement;
     }
 }
