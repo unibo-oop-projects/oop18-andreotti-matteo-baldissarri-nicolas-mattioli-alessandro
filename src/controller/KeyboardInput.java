@@ -62,6 +62,7 @@ public class KeyboardInput {
                     vase.shiftDown();
                 });
                 factory.getPalace().addFloor();
+                movement.moveStuntman(Direction.UP);
             }
             if (getPressedKey().equals(KeyCode.ESCAPE)) {
                 controller.pause();

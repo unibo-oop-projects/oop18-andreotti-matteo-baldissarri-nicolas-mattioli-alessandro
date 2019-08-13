@@ -72,16 +72,20 @@ public class GameView extends Pane {
                 this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
 
         if (factory.getHawks().stream().anyMatch(hawk -> hawk.isInGame())) {
-            gc.drawImage(factoryView.getHawk().getSprites().get(0), factory.getHawks().get(0).getPosition().getX(),
-                    factory.getHawks().get(0).getPosition().getY());
+            gc.drawImage(factoryView.getHawk().getSprites().get(0),
+                    factory.getHawks().get(0).getPosition().getX() - (factory.getHawks().get(0).getWidth() / 2),
+                    factory.getHawks().get(0).getPosition().getY() - (factory.getHawks().get(0).getHeight() / 2));
         }
+
         if (factory.getVases().get(0).isInGame()) {
-            gc.drawImage(factoryView.getVase().getSprites().get(0), factory.getVases().get(0).getPosition().getX(),
-                    factory.getVases().get(0).getPosition().getY());
+            gc.drawImage(factoryView.getVase().getSprites().get(0),
+                    factory.getVases().get(0).getPosition().getX() - (factory.getVases().get(0).getWidth() / 2),
+                    factory.getVases().get(0).getPosition().getY() - (factory.getVases().get(0).getHeight() / 2));
         }
         if (factory.getVases().get(1).isInGame()) {
-            gc.drawImage(factoryView.getVase().getSprites().get(1), factory.getVases().get(1).getPosition().getX(),
-                    factory.getVases().get(1).getPosition().getY());
+            gc.drawImage(factoryView.getVase().getSprites().get(1),
+                    factory.getVases().get(1).getPosition().getX() - (factory.getVases().get(1).getWidth() / 2),
+                    factory.getVases().get(1).getPosition().getY() - (factory.getVases().get(1).getHeight() / 2));
         }
         if ((int) (this.getHeight() - factoryView.getWindow().getDimension().getHeight()
                 - translateEntityY) != (int) factory.getStuntman().getPosition().getY()) {

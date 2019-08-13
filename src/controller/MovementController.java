@@ -34,6 +34,9 @@ public final class MovementController implements MovementObserver {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        if (direction.equals(Direction.UP)) {
+            this.factory.getStuntman().getCounterFloors().increment();
+        }
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
         this.collision(this.factory.getStuntman(), this.factory.getVases());
         this.collision(this.factory.getStuntman(), this.factory.getHawks());

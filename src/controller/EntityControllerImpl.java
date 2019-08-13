@@ -40,7 +40,7 @@ public final class EntityControllerImpl implements EntityController {
      * 
      * Instantiate the entity controller.
      * 
-     * @param movement The MovementObserver
+     * @param movement  The MovementObserver
      * @param collision The CollisionObserver
      */
     public EntityControllerImpl(final MovementObserver movement, final CollisionController collision) {
@@ -79,7 +79,7 @@ public final class EntityControllerImpl implements EntityController {
             }
             this.changedWindows.clear();
         }
-        collision.collideWithClosedWindow(stuntman, palace.getFloors());
+        this.collision.collideWithClosedWindow(stuntman, palace.getFloors());
     }
 
     /**
@@ -100,14 +100,15 @@ public final class EntityControllerImpl implements EntityController {
                     if (!tmp.isInGame()) {
                         int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR)
                                 * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
-                        tmp.setPosition(new Position(-tmp.getWidth(), casualSpan));
+                        tmp.setPosition(new Position(-(tmp.getWidth() / 2),
+                                casualSpan + ((SCREEN_HEIGHT / VISIBLE_FLOOR) / 2)));
                         tmp.setInGame(true);
                     }
                 }
                 isHawkCallable = false;
             }
         }
-        movement.moveHawk();
+        this.movement.moveHawk();
     }
 
     /**
@@ -119,7 +120,7 @@ public final class EntityControllerImpl implements EntityController {
      * 
      */
     public void spawnVase(final Palace palace, final List<Enemy> vases) {
-        double x = (palace.getFloors().get(0).getWindows().get(1).getPosition().getX()
+        double windowWidth = (palace.getFloors().get(0).getWindows().get(1).getPosition().getX()
                 - palace.getFloors().get(0).getWindows().get(0).getPosition().getX());
         Random r = new Random();
         Window window;
@@ -128,19 +129,21 @@ public final class EntityControllerImpl implements EntityController {
             if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY) && !vases.get(0).isInGame()) {
                 window = palace.getRandomFloor().getRandomWindow();
                 isVaseCallable = false;
-                vases.get(0).setPosition(new Position(window.getPosition().getX() - (vases.get(0).getWidth() / 2),
-                        -vases.get(0).getHeight()));
+                vases.get(0).setPosition(new Position(window.getPosition().getX(), -(vases.get(0).getHeight() / 2)));
                 vases.get(0).setInGame(true);
             }
             if (r.nextInt(DIFFICULTY * 2) == r.nextInt(DIFFICULTY * 2) && !vases.get(1).isInGame()) {
-                window = palace.getRandomFloor().getRandomWindow();
+                do {
+                    window = palace.getRandomFloor().getRandomWindow();
+                } while (window.getPosition()
+                        .getX() == (palace.getRandomFloor().getWindows().get(SPAWN_RANGE).getPosition().getX()));
                 isVaseCallable = false;
-                vases.get(1)
-                        .setPosition(new Position(window.getPosition().getX() - (x / 2), -vases.get(1).getHeight()));
+                vases.get(1).setPosition(
+                        new Position(window.getPosition().getX() + (windowWidth / 2), -(vases.get(1).getHeight() / 2)));
                 vases.get(1).setInGame(true);
             }
         }
-        movement.moveVase();
+        this.movement.moveVase();
     }
 
     /**

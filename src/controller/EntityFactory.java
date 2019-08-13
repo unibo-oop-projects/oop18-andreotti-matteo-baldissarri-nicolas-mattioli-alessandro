@@ -114,8 +114,8 @@ public final class EntityFactory {
     public void vase() {
         vases.add(this.factoryObserver.createVase(new Pair<Double, Double>(WINDOWS_WIDTH / 2, WINDOWS_HEIGHT / 2),
                 new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH / 2, Optional.empty())));
-        vases.add(this.factoryObserver.createVase(new Pair<Double, Double>(WINDOWS_WIDTH * 2, WINDOWS_HEIGHT / 2),
-                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT / 2, WINDOWS_WIDTH * 2, Optional.empty())));
+        vases.add(this.factoryObserver.createVase(new Pair<Double, Double>(WINDOWS_WIDTH * 2, WINDOWS_HEIGHT),
+                new EnemyEnvironment(new Position(), WINDOWS_HEIGHT, WINDOWS_WIDTH * 2, Optional.empty())));
     }
 
     /**
