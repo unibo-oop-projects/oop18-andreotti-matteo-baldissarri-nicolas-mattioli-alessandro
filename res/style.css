@@ -4,6 +4,12 @@
 	-fx-cursor: CROSSHAIR;
 }
 
+#gameOver {
+	-fx-background-image:url("gameover.jpg");
+	-fx-background-size: cover;
+	-fx-cursor: CROSSHAIR;
+}
+
 .label{
 	-fx-font-weight: bold;
 	-fx-text-fill: #ffffff;

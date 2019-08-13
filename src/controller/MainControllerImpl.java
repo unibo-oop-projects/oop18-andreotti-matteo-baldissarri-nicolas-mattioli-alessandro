@@ -60,6 +60,7 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void gameOver() {
+        player.pauseMusic();
         activeGameEngine = Optional.empty();
         GameState.getGameState().setState(StateList.GAMEOVER);
         new GameOverView(view);
