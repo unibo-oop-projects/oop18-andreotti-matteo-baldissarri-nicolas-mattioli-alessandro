@@ -14,7 +14,7 @@ import java.util.List;
  *
  */
 public class FileHandler {
-    private File file = new File("CClimber-ScoreBoard.txt");
+    private File file;
     private String scoreSet;
     private FileInputStream fIn;
     private byte[] fileContent;
@@ -26,6 +26,9 @@ public class FileHandler {
      * @throws IOException if unable to save.
      */
     public FileHandler() throws IOException {
+        File tmpFile = new File("CClimber-ScoreBoard.txt");
+        file = new File(tmpFile.getAbsolutePath());
+        file.createNewFile();
         fIn = new FileInputStream(file);
         fOut = new FileOutputStream(file, true);
 
@@ -70,5 +73,19 @@ public class FileHandler {
      */
     public void close() throws IOException {
         fIn.close();
+    }
+
+    /**
+     * 
+     * Clear the file of Leaderboard.
+     * 
+     * @throws IOException if unable to save.
+     * 
+     */
+    public void clearFile() throws IOException {
+        file.delete();
+        file.createNewFile();
+        fIn = new FileInputStream(file);
+        fOut = new FileOutputStream(file, true);
     }
 }
