@@ -12,7 +12,7 @@ import model.enemy.Enemy;
 import model.entities.EnemyEnvironment;
 import model.entities.Position;
 import model.entities.Stuntman;
-import model.entities.StuntmanEnvironment;
+import model.entities.CharacterEnvironment;
 import model.palace.Palace;
 import utils.Pair;
 
@@ -66,7 +66,7 @@ public final class EntityFactory {
                         .getPosition().getY() + WINDOWS_HEIGHT / 2);
         final Pair<Double, Double> shift = new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT);
         this.stuntman = this.factoryObserver.createStuntman(initPos, shift,
-                new StuntmanEnvironment(initPos, shift.getY() * 2, shift.getX() * STUNTMAN_SIZE_RATIO, shift));
+                new CharacterEnvironment(initPos, shift.getY() * 2, shift.getX() * STUNTMAN_SIZE_RATIO, shift));
     }
 
     /**
