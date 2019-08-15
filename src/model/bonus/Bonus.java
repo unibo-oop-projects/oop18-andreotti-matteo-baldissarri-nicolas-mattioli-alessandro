@@ -2,7 +2,7 @@ package model.bonus;
 
 import model.entities.Entity;
 import model.entities.Position;
-import model.entities.Stuntman;
+import model.entities.Character;
 
 /**
  * Models the bonus.
@@ -14,7 +14,7 @@ public interface Bonus extends Entity {
      * 
      * @param stuntman The stuntman to whom the bonus effect applies
      */
-    void applyEffect(Stuntman stuntman);
+    void applyEffect(Character stuntman);
 
     /**
      * Let the enemy come down when the stuntman rises.

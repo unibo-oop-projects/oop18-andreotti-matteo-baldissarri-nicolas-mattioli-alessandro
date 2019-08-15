@@ -8,7 +8,7 @@ import utils.Pair;
 /**
  * Implements the Vase.
  */
-public final class Vase extends AbstractEnemy {
+public final class Vase extends AbstractEnemy implements Enemy {
 
     private static final int SPEED = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();

@@ -7,7 +7,7 @@ import model.enemy.Hawk;
 import model.enemy.Vase;
 import model.entities.Environment;
 import model.entities.Position;
-import model.entities.Stuntman;
+import model.entities.Character;
 import model.palace.Palace;
 import utils.Pair;
 
@@ -24,7 +24,7 @@ public interface EntityFactoryObserver {
      * @param environment The stuntman's environment
      * @return The Stuntman
      */
-    Stuntman createStuntman(Position initPos, Pair<Double, Double> shift, Environment environment);
+    Character createStuntman(Position initPos, Pair<Double, Double> shift, Environment environment);
 
     /**
      * Create the Palace.

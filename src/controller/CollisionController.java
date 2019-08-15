@@ -12,7 +12,7 @@ import org.dyn4j.geometry.Vector2;
 
 import model.bonus.Bonus;
 import model.enemy.Enemy;
-import model.entities.Stuntman;
+import model.entities.Character;
 import model.palace.Floor;
 import model.palace.Window;
 
@@ -32,7 +32,7 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void collideWithClosedWindow(final Stuntman stuntman, final List<Floor> floors) {
+    public void collideWithClosedWindow(final Character stuntman, final List<Floor> floors) {
         final List<Vector2> windows = floors.stream()
                                             .map(fl -> fl.getWindows())
                                             .flatMap(List::stream)
@@ -48,7 +48,7 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void collideWithEnemy(final Stuntman stuntman, final Enemy enemy) {
+    public void collideWithEnemy(final Character stuntman, final Enemy enemy) {
         final Collidable<BodyFixture> collStuntman = new Body();
         collStuntman.addFixture(stuntman.getEnvironment().getShape());
         final Collidable<BodyFixture> collEnemy = new Body();
@@ -63,7 +63,7 @@ public final class CollisionController implements CollisionObserver {
     }
 
     @Override
-    public void collideWithBonus(final Stuntman stuntman, final Bonus bonus) {
+    public void collideWithBonus(final Character stuntman, final Bonus bonus) {
         final Collidable<BodyFixture> collStuntman = new Body();
         collStuntman.addFixture(stuntman.getEnvironment().getShape());
         final Collidable<BodyFixture> collBonus = new Body();

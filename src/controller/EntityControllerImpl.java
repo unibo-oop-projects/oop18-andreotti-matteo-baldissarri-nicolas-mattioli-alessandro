@@ -9,7 +9,7 @@ import java.util.Random;
 import model.bonus.Bonus;
 import model.enemy.Enemy;
 import model.entities.Position;
-import model.entities.Stuntman;
+import model.entities.Character;
 import model.palace.Floor;
 import model.palace.Palace;
 import model.palace.Window;
@@ -49,7 +49,7 @@ public final class EntityControllerImpl implements EntityController {
     }
 
     @Override
-    public void switchPalaceStatus(final Palace palace, final Stuntman stuntman) {
+    public void switchPalaceStatus(final Palace palace, final Character stuntman) {
         int count = 0;
         loop++;
         if (loop % SECONDS == 0) {

@@ -8,7 +8,7 @@ import utils.Pair;
 /**
  * Implements the Hawk.
  */
-public final class Hawk extends AbstractEnemy {
+public final class Hawk extends AbstractEnemy implements Enemy {
 
     private static final int SPEED = 5;
     private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();

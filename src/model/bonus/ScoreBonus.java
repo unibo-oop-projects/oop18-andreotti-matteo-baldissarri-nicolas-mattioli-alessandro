@@ -1,7 +1,7 @@
 package model.bonus;
 
+import model.entities.Character;
 import model.entities.Environment;
-import model.entities.Stuntman;
 import utils.Pair;
 
 /**
@@ -22,7 +22,7 @@ public final class ScoreBonus extends AbstractBonus {
     }
 
     @Override
-    public void applyEffect(final Stuntman stuntman) {
+    public void applyEffect(final Character stuntman) {
         int score = stuntman.getCounterFloors().getValue();
         score = (score / 100) * 10;
         for (int i = 0; i < score; i++) {

@@ -3,9 +3,9 @@ package model.bonus;
 import java.awt.Toolkit;
 
 import model.entities.AbstractEntity;
+import model.entities.Character;
 import model.entities.Environment;
 import model.entities.Position;
-import model.entities.Stuntman;
 import utils.Pair;
 
 /**
@@ -127,6 +127,6 @@ public abstract class AbstractBonus extends AbstractEntity implements Bonus {
      * 
      * @param stuntman The stuntman to whom the bonus effect applies
      */
-    public abstract void applyEffect(Stuntman stuntman);
+    public abstract void applyEffect(Character stuntman);
 
 }

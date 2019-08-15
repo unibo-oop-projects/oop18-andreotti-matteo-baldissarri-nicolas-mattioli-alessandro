@@ -9,10 +9,10 @@ import java.util.stream.Stream;
 
 import model.bonus.Bonus;
 import model.enemy.Enemy;
+import model.entities.Character;
+import model.entities.CharacterEnvironment;
 import model.entities.EnemyEnvironment;
 import model.entities.Position;
-import model.entities.Stuntman;
-import model.entities.CharacterEnvironment;
 import model.palace.Palace;
 import utils.Pair;
 
@@ -30,7 +30,7 @@ public final class EntityFactory {
     private static final double WINDOWS_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 12.5;
     private static final double WINDOWS_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 11;
     private final EntityFactoryObserver factoryObserver;
-    private Stuntman stuntman;
+    private Character stuntman;
     private Palace palace;
     private List<Enemy> hawks = new ArrayList<>();
     private List<Enemy> vases = new ArrayList<>();
@@ -131,7 +131,7 @@ public final class EntityFactory {
     /**
      * @return The Stuntman.
      */
-    public Stuntman getStuntman() {
+    public Character getStuntman() {
         return this.stuntman;
     }
 

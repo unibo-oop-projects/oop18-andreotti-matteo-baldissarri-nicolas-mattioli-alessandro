@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.bonus.Bonus;
 import model.enemy.Enemy;
-import model.entities.Stuntman;
+import model.entities.Character;
 import model.palace.Palace;
 
 /**
@@ -23,7 +23,7 @@ public interface EntityController {
      * @param stuntman The Stuntman.
      * 
      */
-    void switchPalaceStatus(Palace palace, Stuntman stuntman);
+    void switchPalaceStatus(Palace palace, Character stuntman);
 
     /**
      * Spawn a Hawk that crosses the map.

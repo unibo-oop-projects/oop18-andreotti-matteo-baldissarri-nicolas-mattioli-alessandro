@@ -1,7 +1,7 @@
 package model.bonus;
 
+import model.entities.Character;
 import model.entities.Environment;
-import model.entities.Stuntman;
 import utils.Pair;
 
 /**
@@ -22,7 +22,7 @@ public final class LifeBonus extends AbstractBonus {
     }
 
     @Override
-    public void applyEffect(final Stuntman stuntman) {
+    public void applyEffect(final Character stuntman) {
         stuntman.getLife().increment();
     }
 
