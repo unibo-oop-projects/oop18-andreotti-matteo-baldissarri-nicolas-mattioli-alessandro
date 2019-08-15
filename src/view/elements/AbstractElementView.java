@@ -15,6 +15,7 @@ public abstract class AbstractElementView implements ElementView {
 
     private List<Image> sprites = new ArrayList<>();
     private final Dimension2D dimension;
+    private int spriteCounter = 0;
 
     /**
      * 
@@ -32,6 +33,20 @@ public abstract class AbstractElementView implements ElementView {
     @Override
     public final List<Image> getSprites() {
         return sprites;
+    }
+
+    @Override
+    public final int getSpriteCounter() {
+        return spriteCounter;
+    }
+    
+    @Override
+    public final void incSpriteCounter() {
+        if(spriteCounter == sprites.size() - 1) {
+            spriteCounter = 0;
+        } else {
+            spriteCounter++;
+        }
     }
 
 }

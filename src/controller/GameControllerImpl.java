@@ -11,8 +11,8 @@ import view.View;
  *
  */
 public final class GameControllerImpl implements GameController {
-
     private static final int NANOSECOND_PER_FRAME = 16000;
+
     private long lastUpdate = 0;
     private final AnimationTimer animationTimer;
     private final MainController controller;
