@@ -11,7 +11,7 @@ import view.View;
  *
  */
 public final class GameControllerImpl implements GameController {
-    private static final int NANOSECOND_PER_FRAME = 16000;
+    private static final int NANOSECOND_PER_FRAME = 32000;
 
     private long lastUpdate = 0;
     private final AnimationTimer animationTimer;
@@ -60,8 +60,13 @@ public final class GameControllerImpl implements GameController {
     }
 
     @Override
-    public void stop() {
+    public void pause() {
         animationTimer.stop();
         new PauseMenu(gameView, controller);
+    }
+
+    @Override
+    public void stop() {
+        animationTimer.stop();
     }
 }

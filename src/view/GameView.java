@@ -2,12 +2,16 @@ package view;
 
 import java.awt.Toolkit;
 import java.util.Arrays;
+import java.util.List;
 
 import controller.EntityFactory;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import model.enemy.Enemy;
+import model.entities.Stuntman;
+import model.palace.Palace;
 import model.palace.Window.StatusOfWindow;
 
 /**
@@ -45,6 +49,7 @@ public class GameView extends Pane {
     public void update(final EntityFactory factory) {
         cicleCount++;
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
+        hud.clearHUD();
         hud.drawLife(factoryView.getHeart(), factory.getStuntman().getLife().getValue());
         gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, 0);
         /*
@@ -58,45 +63,13 @@ public class GameView extends Pane {
             translateY = this.getHeight();
         }
         */
-        for (int i = 0; i < factory.getPalace().getFloors().size(); i++) {
-            for (int j = 0; j < factory.getPalace().getFloors().get(0).getWindows().size(); j++) {
-                gc.drawImage(
-                        factoryView.getWindow().getSprites()
-                                .get(Arrays.asList(StatusOfWindow.values()).indexOf(
-                                        factory.getPalace().getFloors().get(i).getWindows().get(j).getStatus())),
-                        factory.getPalace().getFloors().get(i).getWindows().get(j).getPosition().getX()
-                                - (factoryView.getWindow().getDimension().getWidth() / 2),
-                        factory.getPalace().getFloors().get(i).getWindows().get(j).getPosition().getY()
-                                - (factoryView.getWindow().getDimension().getHeight() / 2));
-            }
-        }
-        gc.drawImage(factoryView.getStuntman().getSprites().get(0),
-                factory.getStuntman().getPosition().getX() - (factoryView.getStuntman().getDimension().getWidth() / 2),
-                this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
+        updatePalace(factory.getPalace());
+        updateStuntman(factory.getStuntman());
+        updateHawks(factory.getHawks());
+        updateVases(factory.getVases());
 
-        factory.getHawks().forEach(hawk -> {
-            if (hawk.isInGame()) {
-                final int index = factory.getHawks().indexOf(hawk);
-                gc.drawImage(factoryView.getHawk().getSprites().get(factoryView.getHawk().getSpriteCounter()),
-                        factory.getHawks().get(index).getPosition().getX()
-                                - (factory.getHawks().get(index).getWidth() / 2),
-                        factory.getHawks().get(index).getPosition().getY()
-                                - (factory.getHawks().get(index).getHeight() / 2));
-            }
-        });
         if(cicleCount%10 == 0) {
             factoryView.getHawk().incSpriteCounter();
-        }
-
-        if (factory.getVases().get(0).isInGame()) {
-            gc.drawImage(factoryView.getVase().getSprites().get(0),
-                    factory.getVases().get(0).getPosition().getX() - (factory.getVases().get(0).getWidth() / 2),
-                    factory.getVases().get(0).getPosition().getY() - (factory.getVases().get(0).getHeight() / 2));
-        }
-        if (factory.getVases().get(1).isInGame()) {
-            gc.drawImage(factoryView.getVase().getSprites().get(1),
-                    factory.getVases().get(1).getPosition().getX() - (factory.getVases().get(1).getWidth() / 2),
-                    factory.getVases().get(1).getPosition().getY() - (factory.getVases().get(1).getHeight() / 2));
         }
         /*
         if ((int) (this.getHeight() - factoryView.getWindow().getDimension().getHeight()
@@ -105,4 +78,50 @@ public class GameView extends Pane {
             translateEntityY += factoryView.getWindow().getDimension().getHeight() / 120;
         } */
     }
+
+    private void updatePalace(final Palace palace) {
+        for (int i = 0; i < palace.getFloors().size(); i++) {
+            for (int j = 0; j < palace.getFloors().get(0).getWindows().size(); j++) {
+                gc.drawImage(
+                        factoryView.getWindow().getSprites()
+                                .get(Arrays.asList(StatusOfWindow.values())
+                                        .indexOf(palace.getFloors().get(i).getWindows().get(j).getStatus())),
+                        palace.getFloors().get(i).getWindows().get(j).getPosition().getX()
+                                - (factoryView.getWindow().getDimension().getWidth() / 2),
+                        palace.getFloors().get(i).getWindows().get(j).getPosition().getY()
+                                - (factoryView.getWindow().getDimension().getHeight() / 2));
+            }
+        }
+    }
+
+    private void updateStuntman(final Stuntman stuntman) {
+        gc.drawImage(factoryView.getStuntman().getSprites().get(0),
+                stuntman.getPosition().getX() - (factoryView.getStuntman().getDimension().getWidth() / 2),
+                this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
+    }
+
+    private void updateHawks(final List<Enemy> hawks) {
+        hawks.forEach(hawk -> {
+            if (hawk.isInGame()) {
+                final int index = hawks.indexOf(hawk);
+                gc.drawImage(factoryView.getHawk().getSprites().get(factoryView.getHawk().getSpriteCounter()),
+                        hawks.get(index).getPosition().getX() - (hawks.get(index).getWidth() / 2),
+                        hawks.get(index).getPosition().getY() - (hawks.get(index).getHeight() / 2));
+            }
+        });
+    }
+
+    private void updateVases(final List<Enemy> vases) {
+        if (vases.get(0).isInGame()) {
+            gc.drawImage(factoryView.getVase().getSprites().get(0),
+                    vases.get(0).getPosition().getX() - (vases.get(0).getWidth() / 2),
+                    vases.get(0).getPosition().getY() - (vases.get(0).getHeight() / 2));
+        }
+        if (vases.get(1).isInGame()) {
+            gc.drawImage(factoryView.getVase().getSprites().get(1),
+                    vases.get(1).getPosition().getX() - (vases.get(1).getWidth() / 2),
+                    vases.get(1).getPosition().getY() - (vases.get(1).getHeight() / 2));
+        }
+    }
+
 }

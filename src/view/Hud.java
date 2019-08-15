@@ -32,4 +32,11 @@ public class Hud extends Canvas {
             gc.drawImage(heart.getSprites().get(0), heart.getDimension().getWidth() * i, 0);
         }
     }
+    
+    /**
+     * Method to clear lifes and score
+     */
+    public void clearHUD() {
+        gc.clearRect(0, 0, this.getWidth(), this.getHeight());
+    }
 }
