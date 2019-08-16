@@ -10,6 +10,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import model.enemy.Enemy;
+import model.entities.Character;
 import model.entities.Stuntman;
 import model.palace.Palace;
 import model.palace.Window.StatusOfWindow;
@@ -94,7 +95,7 @@ public class GameView extends Pane {
         }
     }
 
-    private void updateStuntman(final Stuntman stuntman) {
+    private void updateStuntman(final Character stuntman) {
         gc.drawImage(factoryView.getStuntman().getSprites().get(0),
                 stuntman.getPosition().getX() - (factoryView.getStuntman().getDimension().getWidth() / 2),
                 this.getHeight() - factoryView.getStuntman().getDimension().getHeight());
