@@ -15,6 +15,8 @@ import org.dyn4j.collision.broadphase.Sap;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.dynamics.BodyFixture;
 
+import model.bonus.Bonus;
+import model.bonus.LifeBonus;
 import model.enemy.Enemy;
 import model.enemy.Hawk;
 import model.enemy.Vase;
@@ -53,6 +55,8 @@ public class CollisionTest {
     private final Enemy hawk = new Hawk(new Pair<>(DIM, DIM),
             new EnemyEnvironment(new Position(), DIM / 2, DIM / 2, Optional.empty()));
     private final Palace palace = new PalaceImpl(this.createWindowsPosition());
+    private final Bonus life = new LifeBonus(new Pair<Double, Double>(DIM, DIM),
+            new EnemyEnvironment(new Position(), DIM, DIM, Optional.empty()));
     private final Collidable<BodyFixture> stunt = new Body();
     private final Collidable<BodyFixture> env = new Body();
     private final BroadphaseDetector<Collidable<BodyFixture>, BodyFixture> bp = new Sap<>();
@@ -129,5 +133,21 @@ public class CollisionTest {
         wins = wins.stream().peek(win -> win.changeStatus()).collect(Collectors.toList());
         wins.stream().filter(win -> this.stuntman.getEnvironment().getShape().contains(win.getPosition()))
                 .forEach(win -> assertTrue(win.getStatus().equals(StatusOfWindow.CLOSE)));
+    }
+
+    /**
+     * Test collision between stuntman and a bonus.
+     */
+    @org.junit.Test
+    public void testWithBonus() {
+        this.life.setPosition(new Position(this.stuntman.getPosition().getX() - SHIFT,
+                this.stuntman.getPosition().getY() - SHIFT * 3));
+        this.stunt.addFixture(this.stuntman.getEnvironment().getShape());
+        this.env.addFixture(this.life.getEnvironment().getShape());
+        assertFalse(bp.detect(this.stunt, this.env));
+        this.life.shiftDown();
+        this.life.shiftDown();
+        this.stuntman.moveLeft();
+        assertTrue(bp.detect(this.stunt, this.env));
     }
 }
