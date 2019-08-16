@@ -2,11 +2,11 @@ package test;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.awt.Toolkit;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 import org.dyn4j.collision.Collidable;
@@ -18,6 +18,9 @@ import org.dyn4j.dynamics.BodyFixture;
 import model.enemy.Enemy;
 import model.enemy.Hawk;
 import model.enemy.Vase;
+import model.entities.Character;
+import model.entities.CharacterEnvironment;
+import model.entities.EnemyEnvironment;
 import model.entities.Position;
 import model.entities.Stuntman;
 import model.palace.Palace;
@@ -31,6 +34,7 @@ import utils.Pair;
  */
 public class CollisionTest {
 
+    private static final double STUNTMAN_SIZE_RATIO = 0.63;
     private static final double X_POS = 1305;
     private static final double Y_POS = 100;
     private static final double SHIFT = 10;
@@ -41,9 +45,13 @@ public class CollisionTest {
     private static final double WINDOWS_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 12.5;
     private static final double WINDOWS_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 11;
 
-    private final Stuntman stuntman = new Stuntman(new Position(X_POS, Y_POS), new Pair<>(SHIFT, SHIFT));
-    private final Enemy vase = new Vase(new Pair<>(DIM, DIM));
-    private final Enemy hawk = new Hawk(new Pair<>(DIM, DIM));
+    private final Character stuntman = new Stuntman(new Position(X_POS, Y_POS), new Pair<>(SHIFT, SHIFT),
+            new CharacterEnvironment(new Position(X_POS, Y_POS), SHIFT * 2, SHIFT * STUNTMAN_SIZE_RATIO,
+                    new Pair<>(SHIFT, SHIFT)));
+    private final Enemy vase = new Vase(new Pair<>(DIM, DIM),
+            new EnemyEnvironment(new Position(), DIM / 2, DIM / 2, Optional.empty()));
+    private final Enemy hawk = new Hawk(new Pair<>(DIM, DIM),
+            new EnemyEnvironment(new Position(), DIM / 2, DIM / 2, Optional.empty()));
     private final Palace palace = new PalaceImpl(this.createWindowsPosition());
     private final Collidable<BodyFixture> stunt = new Body();
     private final Collidable<BodyFixture> env = new Body();
@@ -76,17 +84,16 @@ public class CollisionTest {
      */
     @org.junit.Test
     public void testWithVase() {
-        this.vase.setPosition(
-                new Position(this.stuntman.getPosition().getX(), this.stuntman.getPosition().getY() + SHIFT * 3));
+        this.vase.setPosition(new Position(this.stuntman.getPosition().getX(),
+                this.stuntman.getEnvironment().getShape().getVertices()[3].y - SHIFT * 3));
         stunt.addFixture(this.stuntman.getEnvironment().getShape());
         env.addFixture(this.vase.getEnvironment().getShape());
         assertFalse(bp.detect(stunt, env));
-        this.vase.move();
-        this.vase.move();
-        this.vase.move();
+        this.vase.moveDown();
+        this.vase.moveDown();
+        this.vase.moveDown();
+        this.vase.moveDown();
         assertTrue(bp.detect(stunt, env));
-        assertEquals(this.stuntman.getEnvironment().getShape().getVertices()[3].y,
-                this.vase.getEnvironment().getShape().getVertices()[0].y);
     }
 
     /**
@@ -99,9 +106,9 @@ public class CollisionTest {
         stunt.addFixture(this.stuntman.getEnvironment().getShape());
         env.addFixture(this.hawk.getEnvironment().getShape());
         assertFalse(bp.detect(stunt, env));
-        this.hawk.move();
-        this.hawk.move();
-        this.hawk.move();
+        this.hawk.moveRight();
+        this.hawk.moveRight();
+        this.hawk.moveRight();
         assertTrue(bp.detect(stunt, env));
     }
 

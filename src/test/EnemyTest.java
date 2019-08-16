@@ -2,9 +2,12 @@ package test;
 
 import static org.junit.Assert.assertNotEquals;
 
+import java.util.Optional;
+
 import model.enemy.Enemy;
 import model.enemy.Hawk;
 import model.enemy.Vase;
+import model.entities.EnemyEnvironment;
 import model.entities.Position;
 import utils.Pair;
 
@@ -14,8 +17,10 @@ import utils.Pair;
 public class EnemyTest {
 
     private static final double DIMENSIONS = 10;
-    private final Enemy vase = new Vase(new Pair<>(DIMENSIONS, DIMENSIONS));
-    private final Enemy hawk = new Hawk(new Pair<>(DIMENSIONS, DIMENSIONS));
+    private final Enemy vase = new Vase(new Pair<>(DIMENSIONS, DIMENSIONS),
+            new EnemyEnvironment(new Position(), DIMENSIONS / 2, DIMENSIONS / 2, Optional.empty()));
+    private final Enemy hawk = new Hawk(new Pair<>(DIMENSIONS, DIMENSIONS),
+            new EnemyEnvironment(new Position(), DIMENSIONS / 2, DIMENSIONS / 2, Optional.empty()));
 
     /**
      * Test move vase.
@@ -23,9 +28,9 @@ public class EnemyTest {
     @org.junit.Test
     public void testMoveVase() {
         final Position pos = new Position(this.vase.getPosition().getX(), this.vase.getPosition().getY());
-        this.vase.move();
-        this.vase.move();
-        this.vase.move();
+        this.vase.moveDown();
+        this.vase.moveDown();
+        this.vase.moveDown();
         assertNotEquals(this.vase.getPosition(), pos);
     }
 
@@ -44,9 +49,9 @@ public class EnemyTest {
     @org.junit.Test
     public void testMoveHawk() {
         final Position pos = new Position(this.hawk.getPosition().getX(), this.hawk.getPosition().getY());
-        this.hawk.move();
-        this.hawk.move();
-        this.hawk.move();
+        this.hawk.moveRight();
+        this.hawk.moveRight();
+        this.hawk.moveRight();
         assertNotEquals(this.hawk.getPosition(), pos);
     }
 
