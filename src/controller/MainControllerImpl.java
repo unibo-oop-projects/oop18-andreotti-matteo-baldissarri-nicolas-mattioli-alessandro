@@ -16,6 +16,7 @@ import view.ViewImpl;
 public final class MainControllerImpl implements MainController {
 
     private final View view = new ViewImpl();
+    private final Leaderboard leaderboard = new Leaderboard();
     private final AudioPlayer player = new AudioPlayer();
     private final KeyboardInput input;
     private Optional<GameControllerImpl> activeGameEngine = Optional.empty();
@@ -63,7 +64,7 @@ public final class MainControllerImpl implements MainController {
         activeGameEngine.get().stop();
         player.pauseMusic();
         GameState.getGameState().setState(StateList.GAMEOVER);
-        new GameOverView(view, this, score);
+        new GameOverView(view, this, score, leaderboard);
     }
 
     @Override

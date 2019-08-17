@@ -22,17 +22,22 @@ public class Leaderboard {
      * 
      * @throws IOException if unable to save.
      */
-    public Leaderboard() throws IOException {
+    public Leaderboard() {
         if (scoreBoard.size() == 0) {
-            fh = new FileHandler();
-            List<String> scores = fh.read();
-            for (int i = 0; i < scores.size(); i++) {
-                String[] line = scores.get(i).split(",");
-                int score = Integer.parseInt(line[1]);
-                String name = line[0];
-                scoreBoard.add(new Pair<String, Integer>(name, score));
+            try {
+                fh = new FileHandler();
+                List<String> scores = fh.read();
+                for (int i = 0; i < scores.size(); i++) {
+                    String[] line = scores.get(i).split(",");
+                    int score = Integer.parseInt(line[1]);
+                    String name = line[0];
+                    scoreBoard.add(new Pair<String, Integer>(name, score));
+                }
+            } catch (IOException e) {
+                System.out.println("errore");
             }
         }
+
     }
 
     /**
