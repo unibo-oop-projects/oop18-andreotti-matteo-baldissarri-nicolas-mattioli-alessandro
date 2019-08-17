@@ -4,10 +4,10 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import model.entities.Character;
-import model.entities.CharacterEnvironment;
+import java.awt.Toolkit;
+
+import controller.EntityFactory;
 import model.entities.Position;
-import model.entities.Stuntman;
 import utils.Pair;
 
 /**
@@ -15,24 +15,22 @@ import utils.Pair;
  */
 public class StuntmanTest {
 
-    private static final double STUNTMAN_SIZE_RATIO = 0.63;
-    private static final double X_POS = 1305;
-    private static final double Y_POS = 100;
-    private static final double SHIFT = 10;
-
-    private final Character stuntman = new Stuntman(new Position(X_POS, Y_POS), new Pair<>(SHIFT, SHIFT),
-            new CharacterEnvironment(new Position(X_POS, Y_POS), SHIFT * 2, SHIFT * STUNTMAN_SIZE_RATIO,
-                    new Pair<>(SHIFT, SHIFT)));
+    private static final double WINDOWS_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 12.5;
+    private final EntityFactory factory = new EntityFactory();
+    private final Position initPos = new Position(this.factory.getStuntman().getPosition().getX(),
+            this.factory.getStuntman().getPosition().getY());
+    private final Pair<Double, Double> shift = new Pair<>(WINDOWS_WIDTH, this.factory.getStuntman().getHeight() / 2);
 
     /**
      * Test move stuntman.
      */
     @org.junit.Test
     public void testMove() {
-        this.stuntman.moveUp();
-        assertEquals(this.stuntman.getPosition(), new Position(X_POS, Y_POS));
-        this.stuntman.moveLeft();
-        assertEquals(this.stuntman.getPosition(), new Position(X_POS - SHIFT, Y_POS));
+        this.factory.getStuntman().moveUp();
+        assertEquals(this.factory.getStuntman().getPosition(), initPos);
+        this.factory.getStuntman().moveLeft();
+        assertEquals(this.factory.getStuntman().getPosition(),
+                new Position(this.initPos.getX() - this.shift.getX(), this.initPos.getY()));
     }
 
     /**
@@ -40,7 +38,7 @@ public class StuntmanTest {
      */
     @org.junit.Test(expected = UnsupportedOperationException.class)
     public void testMoveDown() {
-        this.stuntman.moveDown();
+        this.factory.getStuntman().moveDown();
     }
 
     /**
@@ -48,19 +46,19 @@ public class StuntmanTest {
      */
     @org.junit.Test
     public void testStuntmanLife() {
-        assertEquals(this.stuntman.getLife().getValue(), 3);
-        assertTrue(this.stuntman.getLife().isMaximum());
-        assertFalse(this.stuntman.getLife().isConsummate());
-        this.stuntman.getLife().decrement();
-        this.stuntman.getLife().decrement();
-        this.stuntman.getLife().decrement();
-        assertEquals(this.stuntman.getLife().getValue(), 0);
-        assertTrue(this.stuntman.getLife().isConsummate());
+        assertEquals(this.factory.getStuntman().getLife().getValue(), 3);
+        assertTrue(this.factory.getStuntman().getLife().isMaximum());
+        assertFalse(this.factory.getStuntman().getLife().isConsummate());
+        this.factory.getStuntman().getLife().decrement();
+        this.factory.getStuntman().getLife().decrement();
+        this.factory.getStuntman().getLife().decrement();
+        assertEquals(this.factory.getStuntman().getLife().getValue(), 0);
+        assertTrue(this.factory.getStuntman().getLife().isConsummate());
         for (int i = 0; i < 10; i++) {
-            this.stuntman.getLife().increment();
+            this.factory.getStuntman().getLife().increment();
         }
-        assertTrue(this.stuntman.getLife().isMaximum());
-        assertEquals(this.stuntman.getLife().getValue(), 3);
+        assertTrue(this.factory.getStuntman().getLife().isMaximum());
+        assertEquals(this.factory.getStuntman().getLife().getValue(), 3);
     }
 
     /**
@@ -68,13 +66,14 @@ public class StuntmanTest {
      */
     @org.junit.Test
     public void testBorder() {
-        this.stuntman.moveUp();
-        this.stuntman.moveUp();
+        this.factory.getStuntman().moveUp();
+        this.factory.getStuntman().moveUp();
         for (int i = 0; i < 100; i++) {
-            this.stuntman.moveLeft();
+            this.factory.getStuntman().moveLeft();
         }
-        final Position pos = new Position(this.stuntman.getPosition().getX(), this.stuntman.getPosition().getY());
-        this.stuntman.moveLeft();
-        assertEquals(pos, this.stuntman.getPosition());
+        final Position pos = new Position(this.factory.getStuntman().getPosition().getX(),
+                this.factory.getStuntman().getPosition().getY());
+        this.factory.getStuntman().moveLeft();
+        assertEquals(pos, this.factory.getStuntman().getPosition());
     }
 }
