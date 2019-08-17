@@ -50,9 +50,7 @@ public abstract class AbstractProperty implements Property {
      * @return If the property is consumed
      */
     @Override
-    public boolean isConsummate() {
-        return this.value <= 0;
-    }
+    public abstract boolean isConsummate();
 
     /**
      * Returns a string representation of the Property.

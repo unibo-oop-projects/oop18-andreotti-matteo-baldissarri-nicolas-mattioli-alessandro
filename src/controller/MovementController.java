@@ -3,7 +3,7 @@ package controller;
 import java.util.List;
 
 import model.enemy.Enemy;
-import model.entities.Stuntman;
+import model.entities.Character;
 import utils.Direction;
 
 /**
@@ -34,6 +34,9 @@ public final class MovementController implements MovementObserver {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        if (direction.equals(Direction.UP)) {
+            this.factory.getStuntman().getCounterFloors().increment();
+        }
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
         this.collision(this.factory.getStuntman(), this.factory.getVases());
         this.collision(this.factory.getStuntman(), this.factory.getHawks());
@@ -57,7 +60,7 @@ public final class MovementController implements MovementObserver {
         this.collision(this.factory.getStuntman(), this.factory.getHawks());
     }
 
-    private void collision(final Stuntman stuntman, final List<Enemy> enemies) {
+    private void collision(final Character stuntman, final List<Enemy> enemies) {
         enemies.stream()
                .filter(enemy -> enemy.isInGame())
                .forEach(enemy -> this.collision.collideWithEnemy(this.factory.getStuntman(), enemy));

@@ -2,9 +2,9 @@ package controller;
 
 import java.util.List;
 
-import model.bonus.LifeBonus;
-import model.bonus.ScoreBonus;
+import model.bonus.Bonus;
 import model.enemy.Enemy;
+import model.entities.Character;
 import model.palace.Palace;
 
 /**
@@ -20,9 +20,10 @@ public interface EntityController {
      * Change the status of all windows in the palace.
      * 
      * @param palace The palace on which to change the state of the windows
+     * @param stuntman The Stuntman.
      * 
      */
-    void switchPalaceStatus(Palace palace);
+    void switchPalaceStatus(Palace palace, Character stuntman);
 
     /**
      * Spawn a Hawk that crosses the map.
@@ -41,29 +42,8 @@ public interface EntityController {
 
     /**
      * Spawn a LifeBonus at a random point on the map.
-     * 
-     * @param lifeBonus The list of LifeBonus.
+     * @param palace The palace
+     * @param bonus The list of Bonus.
      */
-    void spawnLifeBonus(List<LifeBonus> lifeBonus);
-
-    /**
-     * Update a LifeBonus previously spawned.
-     * 
-     * @param lifeBonus The list of LifeBonus.
-     */
-    void updateLifeBonus(List<LifeBonus> lifeBonus);
-
-    /**
-     * Spawn a ScoreBonus at a random point on the map.
-     * 
-     * @param scoreBonus The list of ScoreBonus.
-     */
-    void spawnScoreBonus(List<ScoreBonus> scoreBonus);
-
-    /**
-     * Update a ScoreBonus previously spawned.
-     * 
-     * @param scoreBonus The list of ScoreBonus.
-     */
-    void updateScoreBonus(List<ScoreBonus> scoreBonus);
+    void spawnBonus(Palace palace, List<Bonus> bonus);
 }

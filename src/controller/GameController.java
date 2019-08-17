@@ -13,7 +13,12 @@ public interface GameController {
     void start();
 
     /**
-     * method to stop/pause game.
+     * Method to pause game.
+     */
+    void pause();
+
+    /**
+     * Method to stop game.
      */
     void stop();
 }

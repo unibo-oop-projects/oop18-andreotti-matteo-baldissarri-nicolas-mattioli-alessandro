@@ -47,7 +47,7 @@ public final class MainControllerImpl implements MainController {
     public void pause() {
         player.pauseMusic();
         GameState.getGameState().setState(StateList.PAUSE);
-        activeGameEngine.get().stop();
+        activeGameEngine.get().pause();
     }
 
     @Override
@@ -60,9 +60,10 @@ public final class MainControllerImpl implements MainController {
 
     @Override
     public void gameOver() {
-        activeGameEngine = Optional.empty();
+        activeGameEngine.get().stop();
+        player.pauseMusic();
         GameState.getGameState().setState(StateList.GAMEOVER);
-        new GameOverView(view);
+        new GameOverView(view, this);
     }
 
     @Override

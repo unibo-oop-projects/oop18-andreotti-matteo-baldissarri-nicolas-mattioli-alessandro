@@ -1,8 +1,6 @@
 package model.bonus;
 
-import java.awt.Toolkit;
-
-import controller.Score;
+import model.entities.Character;
 import model.entities.Environment;
 import utils.Pair;
 
@@ -11,9 +9,7 @@ import utils.Pair;
  * Implementation of ScoreBonus Class.
  *
  */
-public class ScoreBonus extends AbstractBonus {
-
-    private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+public final class ScoreBonus extends AbstractBonus {
 
     /**
      * ScoreBonus constructor.
@@ -25,19 +21,17 @@ public class ScoreBonus extends AbstractBonus {
         super(size, environment);
     }
 
-    /**
-     * Increase of the score.
-     * 
-     * @param s The score Object
-     */
-    public void increaseScore(final Score s) {
-        int score = s.getScore();
+    @Override
+    public void applyEffect(final Character stuntman) {
+        int score = stuntman.getCounterFloors().getValue();
         score = (score / 100) * 10;
-        s.increaseScore(score);
+        for (int i = 0; i < score; i++) {
+            stuntman.getCounterFloors().increment();
+        }
     }
 
     @Override
-    public final void moveUp() {
+    public void moveUp() {
         throw new UnsupportedOperationException("Invalid operation for movement of ScoreBonus.");
 
     }
@@ -45,28 +39,20 @@ public class ScoreBonus extends AbstractBonus {
     /**
      * Move the ScoreBonus down.
      */
-    public final void moveDown() {
-        this.move(0, this.getHeight() / 10);
+    public void moveDown() {
+        throw new UnsupportedOperationException("Invalid operation for movement of ScoreBonus.");
     }
 
     @Override
-    public final void moveLeft() {
+    public void moveLeft() {
         throw new UnsupportedOperationException("Invalid operation for movement of ScoreBonus.");
 
     }
 
     @Override
-    public final void moveRight() {
+    public void moveRight() {
         throw new UnsupportedOperationException("Invalid operation for movement of ScoreBonus.");
 
     }
 
-    @Override
-    public final boolean checkInGame() {
-        if (this.getEnvironment().getShape().getVertices()[0].x >= SCREEN_WIDTH) {
-            this.setInGame(false);
-            return false;
-        }
-        return true;
-    }
 }

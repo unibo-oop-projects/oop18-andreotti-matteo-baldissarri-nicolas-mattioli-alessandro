@@ -1,6 +1,7 @@
 package model.entities;
 
 import model.property.Property;
+import utils.Counter;
 
 /**
  * Model the Stuntman.
@@ -28,5 +29,10 @@ public interface Character extends Entity {
      * @return The life of the character
      */
     Property getLife();
+
+    /**
+     * @return The floors scaled by the stuntman
+     */
+    Counter getCounterFloors();
 
 }

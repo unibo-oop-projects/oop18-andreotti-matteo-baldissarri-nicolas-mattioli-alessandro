@@ -2,10 +2,12 @@ package controller;
 
 import java.util.List;
 
+import model.bonus.Bonus;
 import model.bonus.LifeBonus;
 import model.bonus.ScoreBonus;
 import model.enemy.Hawk;
 import model.enemy.Vase;
+import model.entities.Character;
 import model.entities.Environment;
 import model.entities.Position;
 import model.entities.Stuntman;
@@ -19,7 +21,7 @@ import utils.Pair;
 public final class EntityFactoryController implements EntityFactoryObserver {
 
     @Override
-    public Stuntman createStuntman(final Position initPos, final Pair<Double, Double> shift,
+    public Character createStuntman(final Position initPos, final Pair<Double, Double> shift,
             final Environment environment) {
         return new Stuntman(initPos, shift, environment);
     }
@@ -40,12 +42,12 @@ public final class EntityFactoryController implements EntityFactoryObserver {
     }
 
     @Override
-    public LifeBonus createLifeBonus(final Pair<Double, Double> size, final Environment environment) {
+    public Bonus createLifeBonus(final Pair<Double, Double> size, final Environment environment) {
         return new LifeBonus(size, environment);
     }
 
     @Override
-    public ScoreBonus createScoreBonus(final Pair<Double, Double> size, final Environment environment) {
+    public Bonus createScoreBonus(final Pair<Double, Double> size, final Environment environment) {
         return new ScoreBonus(size, environment);
     }
 }

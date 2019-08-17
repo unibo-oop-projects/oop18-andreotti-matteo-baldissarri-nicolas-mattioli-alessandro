@@ -3,7 +3,7 @@ package model.property;
 /**
  * Models the property Life of the Stuntman.
  */
-public class Life extends AbstractProperty {
+public final class Life extends AbstractProperty {
 
     private static final int MAX_VALUE = 3;
 
@@ -14,12 +14,14 @@ public class Life extends AbstractProperty {
         super(MAX_VALUE);
     }
 
-    /**
-     * If the property is at its maximum.
-     */
     @Override
     public boolean isMaximum() {
-        return this.getValue() == MAX_VALUE;
+        return this.getValue() >= MAX_VALUE;
+    }
+
+    @Override
+    public boolean isConsummate() {
+        return this.getValue() <= 0;
     }
 
 }

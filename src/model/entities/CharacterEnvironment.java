@@ -7,7 +7,7 @@ import utils.Pair;
 /**
  * Models the environment in which the stuntman is situated.
  */
-public final class StuntmanEnvironment extends AbstractEnvironment {
+public final class CharacterEnvironment extends AbstractEnvironment {
 
     /**
      * @param initPos    The stuntman's initial position
@@ -15,7 +15,7 @@ public final class StuntmanEnvironment extends AbstractEnvironment {
      * @param width      The width of the stuntman
      * @param windowSize The size of a window
      */
-    public StuntmanEnvironment(final Position initPos, final double height, final double width,
+    public CharacterEnvironment(final Position initPos, final double height, final double width,
             final Pair<Double, Double> windowSize) {
         super(initPos, height, width,
                 Optional.ofNullable(ComputeBorders.computeStuntmanBorder(initPos, windowSize)));

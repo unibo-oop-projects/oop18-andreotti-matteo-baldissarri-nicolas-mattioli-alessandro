@@ -21,4 +21,9 @@ public interface ElementView {
      * @return All sprites .
      */
     List<Image> getSprites();
+
+    int getSpriteCounter();
+    
+    void incSpriteCounter();
+
 }
