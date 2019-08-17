@@ -29,8 +29,9 @@ public interface MainController {
 
     /**
      * Ends the game and allows the user to save the score.
+     * @param score The final score of last game.
      */
-    void gameOver();
+    void gameOver(int score);
 
     /**
      * close the application.

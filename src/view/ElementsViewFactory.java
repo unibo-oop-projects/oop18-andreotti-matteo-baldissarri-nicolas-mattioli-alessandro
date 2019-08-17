@@ -1,6 +1,7 @@
 package view;
 
 import view.elements.BackgroundView;
+import view.elements.BonusView;
 import view.elements.HawkView;
 import view.elements.HeartView;
 import view.elements.StuntmanView;
@@ -19,6 +20,7 @@ public final class ElementsViewFactory {
     private HeartView heart;
     private VaseView vase;
     private HawkView hawk;
+    private BonusView bonus;
 
     /**
      * Instantiate the factory controller and the elements of the view.
@@ -31,48 +33,56 @@ public final class ElementsViewFactory {
         this.heart();
         this.vase();
         this.hawk();
+        this.bonus();
     }
 
     /**
      * Initialize the Background.
      */
-    public void background() {
+    private void background() {
         this.background = this.factoryObserver.createBackground();
     }
 
     /**
      * Initialize the Palace.
      */
-    public void window() {
+    private void window() {
         this.window = this.factoryObserver.createWindow();
     }
 
     /**
      * Initialize the Stuntman.
      */
-    public void stuntman() {
+    private void stuntman() {
         this.stuntman = this.factoryObserver.createStuntman();
     }
 
     /**
      * Initialize the heart.
      */
-    public void heart() {
+    private void heart() {
         this.heart = this.factoryObserver.createHeart();
     }
 
     /**
      * Initialize the vase.
      */
-    public void vase() {
+    private void vase() {
         this.vase = this.factoryObserver.createVase();
     }
 
     /**
      * Initialize the hawk.
      */
-    public void hawk() {
+    private void hawk() {
         this.hawk = this.factoryObserver.createHawk();
+    }
+
+    /**
+     * Initialize Bonus.
+     */
+    private void bonus() {
+        this.bonus = this.factoryObserver.createBonus();
     }
 
     /**
@@ -115,6 +125,13 @@ public final class ElementsViewFactory {
      */
     public HawkView getHawk() {
         return this.hawk;
+    }
+
+    /**
+     * @return The bonus.
+     */
+    public BonusView getBonus() {
+        return this.bonus;
     }
 
 }

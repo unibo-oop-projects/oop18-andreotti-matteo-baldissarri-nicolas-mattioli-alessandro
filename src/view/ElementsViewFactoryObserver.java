@@ -1,6 +1,7 @@
 package view;
 
 import view.elements.BackgroundView;
+import view.elements.BonusView;
 import view.elements.HawkView;
 import view.elements.HeartView;
 import view.elements.StuntmanView;
@@ -47,5 +48,11 @@ public interface ElementsViewFactoryObserver {
      * @return the hawk view.
      */
     HawkView createHawk();
+
+    /**
+     * 
+     * @return the Bonus view.
+     */
+    BonusView createBonus();
 
 }

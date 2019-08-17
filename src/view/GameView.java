@@ -9,6 +9,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
+import model.bonus.Bonus;
 import model.enemy.Enemy;
 import model.entities.Character;
 import model.entities.Stuntman;
@@ -68,6 +69,7 @@ public class GameView extends Pane {
         updateStuntman(factory.getStuntman());
         updateHawks(factory.getHawks());
         updateVases(factory.getVases());
+        updateBonus(factory.getBonus());
 
         if(cicleCount%10 == 0) {
             factoryView.getHawk().incSpriteCounter();
@@ -122,6 +124,19 @@ public class GameView extends Pane {
             gc.drawImage(factoryView.getVase().getSprites().get(1),
                     vases.get(1).getPosition().getX() - (vases.get(1).getWidth() / 2),
                     vases.get(1).getPosition().getY() - (vases.get(1).getHeight() / 2));
+        }
+    }
+
+    private void updateBonus(final List<Bonus> bonus) {
+        if (bonus.get(0).isInGame()) {
+            gc.drawImage(factoryView.getBonus().getSprites().get(0),
+                    bonus.get(0).getPosition().getX() - (bonus.get(0).getWidth() / 2),
+                    bonus.get(0).getPosition().getY() - (bonus.get(0).getHeight() / 2));
+        }
+        if (bonus.get(1).isInGame()) {
+            gc.drawImage(factoryView.getBonus().getSprites().get(1),
+                    bonus.get(1).getPosition().getX() - (bonus.get(1).getWidth() / 2),
+                    bonus.get(1).getPosition().getY() - (bonus.get(1).getHeight() / 2));
         }
     }
 

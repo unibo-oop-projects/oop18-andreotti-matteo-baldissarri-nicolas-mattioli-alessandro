@@ -22,8 +22,9 @@ public class GameOverView extends StackPane {
      * 
      * @param view The main view.
      * @param controller The Main Controller.
+     * @param score The final score.
      */
-    public GameOverView(final View view, final MainController controller) {
+    public GameOverView(final View view, final MainController controller, final int score) {
         super();
         this.controller = controller;
         inNickname.setTranslateX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100);

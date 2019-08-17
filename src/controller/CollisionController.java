@@ -43,7 +43,7 @@ public final class CollisionController implements CollisionObserver {
             while (!stuntman.getLife().isConsummate()) {
                 stuntman.getLife().decrement();
             }
-            this.main.gameOver();
+            this.main.gameOver(stuntman.getCounterFloors().getValue());
         }
     }
 
@@ -57,7 +57,7 @@ public final class CollisionController implements CollisionObserver {
             stuntman.getLife().decrement();
             enemy.setInGame(false);
             if (stuntman.getLife().isConsummate()) {
-                this.main.gameOver();
+                this.main.gameOver(stuntman.getCounterFloors().getValue());
             }
         }
     }

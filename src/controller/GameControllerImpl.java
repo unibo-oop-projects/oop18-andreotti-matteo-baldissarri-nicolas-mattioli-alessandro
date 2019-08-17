@@ -43,6 +43,7 @@ public final class GameControllerImpl implements GameController {
                     entityController.switchPalaceStatus(factory.getPalace(), factory.getStuntman());
                     entityController.spawnHawk(factory.getHawks());
                     entityController.spawnVase(factory.getPalace(), factory.getVases());
+                    entityController.spawnBonus(factory.getPalace(), factory.getBonus());
                     lastUpdate = now;
                 }
             }

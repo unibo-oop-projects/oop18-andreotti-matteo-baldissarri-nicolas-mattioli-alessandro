@@ -1,6 +1,7 @@
 package view;
 
 import view.elements.BackgroundView;
+import view.elements.BonusView;
 import view.elements.HawkView;
 import view.elements.HeartView;
 import view.elements.StuntmanView;
@@ -40,5 +41,10 @@ public final class ElementsViewFactoryController implements ElementsViewFactoryO
     @Override
     public HawkView createHawk() {
         return new HawkView();
+    }
+
+    @Override
+    public BonusView createBonus() {
+        return new BonusView();
     }
 }

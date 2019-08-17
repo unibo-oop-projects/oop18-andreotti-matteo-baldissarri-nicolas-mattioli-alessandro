@@ -61,6 +61,9 @@ public class KeyboardInput {
                 factory.getVases().forEach(vase -> {
                     vase.shiftDown();
                 });
+                factory.getBonus().forEach(bonus -> {
+                    bonus.shiftDown();
+                });
                 factory.getPalace().addFloor();
                 movement.moveStuntman(Direction.UP);
             }
