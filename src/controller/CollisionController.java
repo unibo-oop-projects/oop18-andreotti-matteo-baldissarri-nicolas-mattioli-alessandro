@@ -69,6 +69,7 @@ public final class CollisionController implements CollisionObserver {
         final Collidable<BodyFixture> collBonus = new Body();
         collBonus.addFixture(bonus.getEnvironment().getShape());
         if (bp.detect(collStuntman, collBonus)) {
+            bonus.setInGame(false);
             bonus.applyEffect(stuntman);
         }
     }

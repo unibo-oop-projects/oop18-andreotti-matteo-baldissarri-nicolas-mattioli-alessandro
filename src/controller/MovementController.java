@@ -40,6 +40,10 @@ public final class MovementController implements MovementObserver {
         this.collision.collideWithClosedWindow(this.factory.getStuntman(), this.factory.getPalace().getFloors());
         this.collision(this.factory.getStuntman(), this.factory.getVases());
         this.collision(this.factory.getStuntman(), this.factory.getHawks());
+        this.factory.getBonus()
+                    .stream()
+                    .filter(bonus -> bonus.isInGame())
+                    .forEach(bonus -> this.collision.collideWithBonus(this.factory.getStuntman(), bonus));
     }
 
     @Override
