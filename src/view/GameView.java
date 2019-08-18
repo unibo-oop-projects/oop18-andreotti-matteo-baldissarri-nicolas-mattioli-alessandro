@@ -12,7 +12,6 @@ import javafx.stage.Stage;
 import model.bonus.Bonus;
 import model.enemy.Enemy;
 import model.entities.Character;
-import model.entities.Stuntman;
 import model.palace.Palace;
 import model.palace.Window.StatusOfWindow;
 
@@ -53,6 +52,7 @@ public class GameView extends Pane {
         gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
         hud.clearHUD();
         hud.drawLife(factoryView.getHeart(), factory.getStuntman().getLife().getValue());
+        hud.drawPoints(factory.getStuntman().getCounterFloors().getValue());
         gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, 0);
         /*
         if (translateY < this.getHeight()) {
@@ -71,15 +71,16 @@ public class GameView extends Pane {
         updateVases(factory.getVases());
         updateBonus(factory.getBonus());
 
-        if(cicleCount%10 == 0) {
+        if (cicleCount % 10 == 0) {
             factoryView.getHawk().incSpriteCounter();
         }
         /*
-        if ((int) (this.getHeight() - factoryView.getWindow().getDimension().getHeight()
-                - translateEntityY) != (int) factory.getStuntman().getPosition().getY()) {
-            translateY += factoryView.getWindow().getDimension().getHeight() / 120;
-            translateEntityY += factoryView.getWindow().getDimension().getHeight() / 120;
-        } */
+         * if ((int) (this.getHeight() -
+         * factoryView.getWindow().getDimension().getHeight() - translateEntityY) !=
+         * (int) factory.getStuntman().getPosition().getY()) { translateY +=
+         * factoryView.getWindow().getDimension().getHeight() / 120; translateEntityY +=
+         * factoryView.getWindow().getDimension().getHeight() / 120; }
+         */
     }
 
     private void updatePalace(final Palace palace) {

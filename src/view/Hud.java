@@ -1,7 +1,10 @@
 package view;
 
+import java.awt.Toolkit;
+
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.text.Font;
 import view.elements.HeartView;
 
 /**
@@ -11,7 +14,12 @@ import view.elements.HeartView;
  */
 public class Hud extends Canvas {
 
+    private static final double TEXT_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 15;
+    private static final double TEXT_X = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100;
+    private static final double TEXT_Y = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 1.02;
+
     private final GraphicsContext gc = this.getGraphicsContext2D();
+
 
     /**
      * 
@@ -32,9 +40,18 @@ public class Hud extends Canvas {
             gc.drawImage(heart.getSprites().get(0), heart.getDimension().getWidth() * i, 0);
         }
     }
-    
+
     /**
-     * Method to clear lifes and score
+     * 
+     * @param points Points accumulated so far.
+     */
+    public void drawPoints(final int points) {
+        gc.setFont(new Font(TEXT_WIDTH));
+        gc.fillText(Integer.toString(points), TEXT_X, TEXT_Y);
+    }
+
+    /**
+     * Method to clear lifes and score.
      */
     public void clearHUD() {
         gc.clearRect(0, 0, this.getWidth(), this.getHeight());
