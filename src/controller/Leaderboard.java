@@ -97,4 +97,12 @@ public class Leaderboard {
     public void printLeaderboard() {
         System.out.println(scoreBoard.toString());
     }
+
+    /**
+     * getter of Score Board.
+     * @return scoreboard.
+     */
+    public List<Pair<String, Integer>> getScoreBoard() {
+        return scoreBoard;
+    }
 }

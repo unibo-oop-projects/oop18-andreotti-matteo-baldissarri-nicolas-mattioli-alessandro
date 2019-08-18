@@ -34,7 +34,7 @@ public final class MainControllerImpl implements MainController {
         activeGameEngine = Optional.empty();
         player.playMusic(Sound.MENUTRACK.getPath());
         GameState.getGameState().setState(StateList.MENU);
-        new MenuControllerImpl(view, this, player);
+        new MenuControllerImpl(view, this, player, leaderboard);
     }
 
     @Override
