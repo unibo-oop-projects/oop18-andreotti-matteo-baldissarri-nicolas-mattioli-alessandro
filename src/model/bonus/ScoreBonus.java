@@ -23,8 +23,7 @@ public final class ScoreBonus extends AbstractBonus {
 
     @Override
     public void applyEffect(final Character stuntman) {
-        int score = stuntman.getCounterFloors().getValue();
-        score = (score / 100) * 10;
+        int score = stuntman.getCounterFloors().getValue() / 10;
         for (int i = 0; i < score; i++) {
             stuntman.getCounterFloors().increment();
         }
