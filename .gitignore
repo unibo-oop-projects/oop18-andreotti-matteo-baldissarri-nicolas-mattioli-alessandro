@@ -3,3 +3,4 @@ doc/
 *.log
 *.pdf
 .DS_Store
+*.txt
