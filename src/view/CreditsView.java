@@ -18,7 +18,7 @@ import javafx.scene.layout.StackPane;
  */
 public class CreditsView extends StackPane {
     private static final double FONT_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.025;
-    private static final double PADDING = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 40;
+    private static final double PADDING = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 80;
 
     private final MenuTitle title = new MenuTitle(3.7, 4);
     private final MenuBox rolesBox = new MenuBox();

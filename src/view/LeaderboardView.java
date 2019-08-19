@@ -19,7 +19,7 @@ import javafx.scene.layout.StackPane;
  */
 public class LeaderboardView extends StackPane {
     private static final double FONT_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.025;
-    private static final double PADDING = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 80;
+    private static final double PADDING = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100;
 
     private final MenuTitle title = new MenuTitle(3.7, 4);
     private final MenuBox leaderboardBox = new MenuBox(5.5, 50);
