@@ -38,9 +38,12 @@ public final class CollisionController implements CollisionObserver {
 
     @Override
     public void collideWithClosedWindow(final Character stuntman, final List<Floor> floors) {
-        final List<Vector2> windows = floors.stream().map(fl -> fl.getWindows()).flatMap(List::stream)
-                .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE)).map(win -> win.getPosition())
-                .collect(Collectors.toList());
+        final List<Vector2> windows = floors.stream()
+                                            .map(fl -> fl.getWindows())
+                                            .flatMap(List::stream)
+                                            .filter(win -> win.getStatus().equals(Window.StatusOfWindow.CLOSE))
+                                            .map(win -> win.getPosition())
+                                            .collect(Collectors.toList());
         if (windows.stream().anyMatch(pos -> stuntman.getEnvironment().getShape().contains(pos))) {
             while (!stuntman.getLife().isConsummate()) {
                 stuntman.getLife().decrement();
@@ -52,8 +55,8 @@ public final class CollisionController implements CollisionObserver {
     @Override
     public void collideWithEnemy(final Character stuntman, final Enemy enemy) {
         final Collidable<BodyFixture> collStuntman = new Body();
-        collStuntman.addFixture(stuntman.getEnvironment().getShape());
         final Collidable<BodyFixture> collEnemy = new Body();
+        collStuntman.addFixture(stuntman.getEnvironment().getShape());
         collEnemy.addFixture(enemy.getEnvironment().getShape());
         if (bp.detect(collStuntman, collEnemy)) {
             audioPlayer.playSFX(SFX.SFXCOLLISION.getPath());
@@ -68,8 +71,8 @@ public final class CollisionController implements CollisionObserver {
     @Override
     public void collideWithBonus(final Character stuntman, final Bonus bonus) {
         final Collidable<BodyFixture> collStuntman = new Body();
-        collStuntman.addFixture(stuntman.getEnvironment().getShape());
         final Collidable<BodyFixture> collBonus = new Body();
+        collStuntman.addFixture(stuntman.getEnvironment().getShape());
         collBonus.addFixture(bonus.getEnvironment().getShape());
         if (bp.detect(collStuntman, collBonus)) {
             audioPlayer.playSFX(SFX.SFXBONUS.getPath());

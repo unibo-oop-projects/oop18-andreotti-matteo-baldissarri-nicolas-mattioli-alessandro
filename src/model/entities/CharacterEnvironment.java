@@ -17,23 +17,19 @@ public final class CharacterEnvironment extends AbstractEnvironment {
      */
     public CharacterEnvironment(final Position initPos, final double height, final double width,
             final Pair<Double, Double> windowSize) {
-        super(initPos, height, width,
-                Optional.ofNullable(ComputeBorders.computeStuntmanBorder(initPos, windowSize)));
+        super(initPos, height, width, Optional.ofNullable(ComputeBorders.computeStuntmanBorder(initPos, windowSize)));
     }
 
     @Override
     public boolean canMove(final Position position) {
-        if (!this.getBorders().isPresent()) {
-            return true;
-        }
-        return (!this.getBorders().get().getTop().isPresent()
+        return !this.getBorders().isPresent() || ((!this.getBorders().get().getTop().isPresent()
                 || position.getY() <= this.getBorders().get().getTop().get())
                 && (!this.getBorders().get().getBottom().isPresent()
                         || position.getY() <= this.getBorders().get().getBottom().get())
                 && (!this.getBorders().get().getLeft().isPresent()
                         || position.getX() >= this.getBorders().get().getLeft().get())
                 && (!this.getBorders().get().getRight().isPresent()
-                        || position.getX() <= this.getBorders().get().getRight().get());
+                        || position.getX() <= this.getBorders().get().getRight().get()));
     }
 
     /**
