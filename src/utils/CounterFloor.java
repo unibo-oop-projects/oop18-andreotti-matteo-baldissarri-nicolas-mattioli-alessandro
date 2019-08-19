@@ -3,7 +3,7 @@ package utils;
 /**
  * Counts the stuntman's climbed plans.
  */
-public class CounterFloor implements Counter {
+public final class CounterFloor implements Counter {
 
     private int scaledFloors = 0;
 

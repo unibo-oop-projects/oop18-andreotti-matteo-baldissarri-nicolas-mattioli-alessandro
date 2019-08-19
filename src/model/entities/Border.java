@@ -5,7 +5,7 @@ import java.util.Optional;
 /**
  * Models the movement boundary of an entity.
  */
-public class Border {
+public final class Border {
 
     private final Optional<Double> top;
     private final Optional<Double> bottom;

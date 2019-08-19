@@ -5,7 +5,7 @@ import org.dyn4j.geometry.Vector2;
 /**
  * Defines entities position.
  */
-public class Position extends Vector2 {
+public final class Position extends Vector2 {
 
     /**
      * @param x The x-axis
