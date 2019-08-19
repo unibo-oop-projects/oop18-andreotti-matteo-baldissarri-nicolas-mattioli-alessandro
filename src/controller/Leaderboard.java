@@ -1,10 +1,14 @@
 package controller;
 
 import java.io.IOException;
+import java.io.PrintStream;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import utils.Pair;
 
@@ -26,7 +30,8 @@ public class Leaderboard {
         if (scoreBoard.size() == 0) {
             try {
                 fh = new FileHandler();
-                List<String> scores = fh.read();
+                final List<String> scores = Collections.unmodifiableList(
+                        Files.lines(Paths.get("CClimber-ScoreBoard.txt")).collect(Collectors.toList()));
                 for (int i = 0; i < scores.size(); i++) {
                     String[] line = scores.get(i).split(",");
                     int score = Integer.parseInt(line[1]);
@@ -37,7 +42,6 @@ public class Leaderboard {
                 System.out.println("errore");
             }
         }
-
     }
 
     /**
@@ -58,13 +62,6 @@ public class Leaderboard {
                     return score2.getY().compareTo(score1.getY());
                 }
             });
-            try {
-                for (int i = 0; i < scoreBoard.size(); i++) {
-                    fh.write(scoreBoard.get(i).getX(), scoreBoard.get(i).getY());
-                }
-            } catch (IOException e) {
-                System.out.println(e);
-            }
         } else {
             for (int i = 0; i < 10; i++) {
                 if (score >= scoreBoard.get(i).getY()) {
@@ -81,14 +78,8 @@ public class Leaderboard {
                     }
                 }
             }
-            for (int i = 0; i < 10; i++) {
-                try {
-                    fh.write(scoreBoard.get(i).getX(), scoreBoard.get(i).getY());
-                } catch (IOException e) {
-                    System.out.println(e);
-                }
-            }
         }
+        this.save();
     }
 
     /**
@@ -100,9 +91,18 @@ public class Leaderboard {
 
     /**
      * getter of Score Board.
+     * 
      * @return scoreboard.
      */
     public List<Pair<String, Integer>> getScoreBoard() {
         return scoreBoard;
+    }
+
+    private void save() {
+        try (PrintStream ps = new PrintStream("CClimber-ScoreBoard.txt")) {
+            scoreBoard.stream().map(s -> s.getX() + "," + s.getY()).forEach(score -> ps.println(score));
+        } catch (IOException e) {
+            throw new IllegalStateException();
+        }
     }
 }

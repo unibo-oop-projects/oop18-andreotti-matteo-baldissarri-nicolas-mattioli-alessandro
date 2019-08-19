@@ -21,7 +21,8 @@ import utils.Pair;
  */
 public final class EntityFactory {
 
-    private static final double STUNTMAN_SIZE_RATIO = 0.63;
+    private static final double STUNTMAN_Y_RATIO = 0.63;
+    private static final double STUNTMAN_X_RATIO = 1.90;
     private static final int INIT_FLOOR_STUNTMAN_LOCATED = 1;
     private static final int INIT_WINDOW_STUNTMAN_LOCATED = 3;
     private static final int SIGHT_FLOOR = 12;
@@ -66,7 +67,7 @@ public final class EntityFactory {
                         .getPosition().getY() + WINDOWS_HEIGHT / 2);
         final Pair<Double, Double> shift = new Pair<Double, Double>(WINDOWS_WIDTH, WINDOWS_HEIGHT);
         this.stuntman = this.factoryObserver.createStuntman(initPos, shift,
-                new CharacterEnvironment(initPos, shift.getY() * 2, shift.getX() * STUNTMAN_SIZE_RATIO, shift));
+                new CharacterEnvironment(initPos, shift.getY() * STUNTMAN_X_RATIO, shift.getX() * STUNTMAN_Y_RATIO, shift));
     }
 
     /**

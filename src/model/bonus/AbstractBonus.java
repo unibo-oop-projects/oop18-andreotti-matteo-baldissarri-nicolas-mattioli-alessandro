@@ -16,6 +16,7 @@ import utils.Pair;
 public abstract class AbstractBonus extends AbstractEntity implements Bonus {
 
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final int SIGHT_FLOORS = 11;
 
     /**
      * 
@@ -105,7 +106,7 @@ public abstract class AbstractBonus extends AbstractEntity implements Bonus {
     @Override
     public void shiftDown() {
         if (this.checkInGame()) {
-            this.move(0, this.getHeight());
+            this.move(0, SCREEN_HEIGHT / SIGHT_FLOORS);
         }
     }
 

@@ -1,5 +1,7 @@
 package model.enemy;
 
+import java.awt.Toolkit;
+
 import model.entities.AbstractEntity;
 import model.entities.Environment;
 import model.entities.Position;
@@ -12,6 +14,7 @@ public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
 
     private boolean spawned = false;
     private final Pair<Double, Double> size;
+    private static final double WINDOWS_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 11;
 
     /**
      * @param size        The size of Enemy.
@@ -39,7 +42,7 @@ public abstract class AbstractEnemy extends AbstractEntity implements Enemy {
      */
     @Override
     public void shiftDown() {
-        this.move(0, this.getHeight());
+        this.move(0, WINDOWS_HEIGHT);
     }
 
     /**
