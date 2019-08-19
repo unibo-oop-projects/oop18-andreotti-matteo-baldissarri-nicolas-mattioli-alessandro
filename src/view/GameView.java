@@ -54,17 +54,6 @@ public class GameView extends Pane {
         hud.drawLife(factoryView.getHeart(), factory.getStuntman().getLife().getValue());
         hud.drawPoints(factory.getStuntman().getCounterFloors().getValue());
         gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, 0);
-        /*
-        if (translateY < this.getHeight()) {
-                gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, translateY);
-        }
-        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() - translateY));
-        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() * 2 - translateY));
-        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, -(this.getHeight() * 3 - translateY));
-        if (translateY >= this.getHeight() * 2) {
-            translateY = this.getHeight();
-        }
-        */
         updatePalace(factory.getPalace());
         updateStuntman(factory.getStuntman());
         updateHawks(factory.getHawks());
@@ -74,13 +63,6 @@ public class GameView extends Pane {
         if (cicleCount % 10 == 0) {
             factoryView.getHawk().incSpriteCounter();
         }
-        /*
-         * if ((int) (this.getHeight() -
-         * factoryView.getWindow().getDimension().getHeight() - translateEntityY) !=
-         * (int) factory.getStuntman().getPosition().getY()) { translateY +=
-         * factoryView.getWindow().getDimension().getHeight() / 120; translateEntityY +=
-         * factoryView.getWindow().getDimension().getHeight() / 120; }
-         */
     }
 
     private void updatePalace(final Palace palace) {

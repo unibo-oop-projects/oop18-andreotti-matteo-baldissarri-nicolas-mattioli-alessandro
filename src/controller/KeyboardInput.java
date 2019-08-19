@@ -18,7 +18,7 @@ public class KeyboardInput {
     private MovementController movement;
 
     /**
-     * @param mainScene The view main scene.
+     * @param mainScene  The view main scene.
      * @param controller The main controller of the game.
      */
     public KeyboardInput(final Scene mainScene, final MainController controller) {
@@ -89,7 +89,7 @@ public class KeyboardInput {
 
     /**
      * 
-     * @param factory The entity factory.
+     * @param factory  The entity factory.
      * @param movement The movement controller.
      */
     public void setParameters(final EntityFactory factory, final MovementController movement) {

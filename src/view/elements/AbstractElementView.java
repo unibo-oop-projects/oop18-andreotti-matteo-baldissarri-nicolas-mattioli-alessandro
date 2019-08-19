@@ -13,7 +13,7 @@ import javafx.scene.image.Image;
  */
 public abstract class AbstractElementView implements ElementView {
 
-    private List<Image> sprites = new ArrayList<>();
+    private final List<Image> sprites = new ArrayList<>();
     private final Dimension2D dimension;
     private int spriteCounter = 0;
 
@@ -39,14 +39,13 @@ public abstract class AbstractElementView implements ElementView {
     public final int getSpriteCounter() {
         return spriteCounter;
     }
-    
+
     @Override
     public final void incSpriteCounter() {
-        if(spriteCounter == sprites.size() - 1) {
+        if (spriteCounter == sprites.size() - 1) {
             spriteCounter = 0;
         } else {
             spriteCounter++;
         }
     }
-
 }

@@ -17,7 +17,6 @@ public class GameOverView extends StackPane {
 
     private static final double INPUT_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 3;
     private static final double FONT_SIZE = Toolkit.getDefaultToolkit().getScreenSize().getWidth() * 0.025;
-    private MainController controller;
     private TextField inNickname = new TextField();
 
     /**
@@ -29,7 +28,6 @@ public class GameOverView extends StackPane {
      */
     public GameOverView(final View view, final MainController controller, final int score, final Leaderboard leaderboard) {
         super();
-        this.controller = controller;
         inNickname.setTranslateX(Toolkit.getDefaultToolkit().getScreenSize().getWidth() / 100);
         inNickname.setTranslateY(Toolkit.getDefaultToolkit().getScreenSize().getHeight() / 3);
         inNickname.setStyle(String.format("-fx-font-size: %dpx;", (int) ((FONT_SIZE))));

@@ -22,8 +22,15 @@ public interface ElementView {
      */
     List<Image> getSprites();
 
+    /**
+     * 
+     * @return the actual sprite position in the list.
+     */
     int getSpriteCounter();
-    
+
+    /**
+     * Increment the sprite counter.
+     */
     void incSpriteCounter();
 
 }

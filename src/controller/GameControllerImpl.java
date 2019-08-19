@@ -1,6 +1,7 @@
 package controller;
 
 import javafx.animation.AnimationTimer;
+import view.AudioPlayer;
 import view.GameView;
 import view.PauseMenu;
 import view.View;
@@ -11,7 +12,7 @@ import view.View;
  *
  */
 public final class GameControllerImpl implements GameController {
-    private static final int NANOSECOND_PER_FRAME = 32000;
+    private static final int NANOSECOND_PER_FRAME = 3200000;
 
     private long lastUpdate = 0;
     private final AnimationTimer animationTimer;
@@ -25,13 +26,15 @@ public final class GameControllerImpl implements GameController {
     /**
      * Constructor.
      * 
-     * @param view       View of the game.
-     * @param input      Input handler.
-     * @param controller The main controller.
+     * @param view        View of the game.
+     * @param input       Input handler.
+     * @param controller  The main controller.
+     * @param audioPlayer The audio player.
      */
-    public GameControllerImpl(final View view, final KeyboardInput input, final MainController controller) {
+    public GameControllerImpl(final View view, final KeyboardInput input, final MainController controller,
+            final AudioPlayer audioPlayer) {
         this.controller = controller;
-        collision = new CollisionController(controller);
+        collision = new CollisionController(controller, audioPlayer);
         entityController = new EntityControllerImpl(new MovementController(factory, collision), collision);
         movement = new MovementController(factory, collision);
         gameView = view.setGameView();

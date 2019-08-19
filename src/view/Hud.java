@@ -20,7 +20,6 @@ public class Hud extends Canvas {
 
     private final GraphicsContext gc = this.getGraphicsContext2D();
 
-
     /**
      * 
      * @param width  Horizontal dimension of the frame.
@@ -33,7 +32,7 @@ public class Hud extends Canvas {
     /**
      * 
      * @param actualLife The number of remaining lifes.
-     * @param heart The representation of life.
+     * @param heart      The representation of life.
      */
     public void drawLife(final HeartView heart, final int actualLife) {
         for (int i = 0; i < actualLife; i++) {
