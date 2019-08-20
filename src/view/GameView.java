@@ -53,7 +53,7 @@ public class GameView extends Pane {
         hud.clearHUD();
         hud.drawLife(factoryView.getHeart(), factory.getStuntman().getLife().getValue());
         hud.drawPoints(factory.getStuntman().getCounterFloors().getValue());
-        gc.drawImage(factoryView.getBackground().getSprites().get(0), 0, 0);
+        gc.drawImage(factoryView.getBackground().getSprites().get(1), 0, 0);
         updatePalace(factory.getPalace());
         updateStuntman(factory.getStuntman());
         updateHawks(factory.getHawks());
