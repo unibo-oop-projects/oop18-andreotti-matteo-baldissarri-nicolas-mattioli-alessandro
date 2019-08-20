@@ -26,7 +26,7 @@ public class FileHandler {
      * @throws IOException if unable to save.
      */
     public FileHandler() throws IOException {
-        File tmpFile = new File("CClimber-ScoreBoard.txt");
+        File tmpFile = new File("res/CClimber-ScoreBoard.txt");
         file = new File(tmpFile.getAbsolutePath());
         file.createNewFile();
         fIn = new FileInputStream(file);

@@ -31,7 +31,7 @@ public class Leaderboard {
             try {
                 fh = new FileHandler();
                 final List<String> scores = Collections.unmodifiableList(
-                        Files.lines(Paths.get("CClimber-ScoreBoard.txt")).collect(Collectors.toList()));
+                        Files.lines(Paths.get("res/CClimber-ScoreBoard.txt")).collect(Collectors.toList()));
                 for (int i = 0; i < scores.size(); i++) {
                     String[] line = scores.get(i).split(",");
                     int score = Integer.parseInt(line[1]);
@@ -99,7 +99,7 @@ public class Leaderboard {
     }
 
     private void save() {
-        try (PrintStream ps = new PrintStream("CClimber-ScoreBoard.txt")) {
+        try (PrintStream ps = new PrintStream("res/CClimber-ScoreBoard.txt")) {
             scoreBoard.stream().map(s -> s.getX() + "," + s.getY()).forEach(score -> ps.println(score));
         } catch (IOException e) {
             throw new IllegalStateException();
