@@ -26,6 +26,7 @@ public final class EntityControllerImpl implements EntityController {
     private static final int NUM_WINDOWS_TO_CHANGE_STATUS = 4;
     private static final int MAX_WINDOWS_NOT_DEFAULT_STATUS = 2;
     private static final int DIFFICULTY = 80;
+    private static final int BONUS_DIFFICULTY = 200;
     private static final int VISIBLE_FLOOR = 11;
     private static final int SPAWN_RANGE = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
@@ -93,10 +94,10 @@ public final class EntityControllerImpl implements EntityController {
         Random r = new Random();
         if (loop % SECONDS == 0 || isHawkCallable) {
             isHawkCallable = true;
-            if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
-                Iterator<Enemy> it = hawks.iterator();
-                while (it.hasNext()) {
-                    Enemy tmp = it.next();
+            Iterator<Enemy> it = hawks.iterator();
+            while (it.hasNext()) {
+                Enemy tmp = it.next();
+                if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
                     if (!tmp.isInGame()) {
                         int casualSpan = (int) (SCREEN_HEIGHT / VISIBLE_FLOOR)
                                 * (r.nextInt(SPAWN_RANGE) + (SPAWN_RANGE - 2));
@@ -104,8 +105,8 @@ public final class EntityControllerImpl implements EntityController {
                                 casualSpan + ((SCREEN_HEIGHT / VISIBLE_FLOOR) / 2)));
                         tmp.setInGame(true);
                     }
+                    isHawkCallable = false;
                 }
-                isHawkCallable = false;
             }
         }
         this.movement.moveHawk();
@@ -157,18 +158,21 @@ public final class EntityControllerImpl implements EntityController {
                 - palace.getFloors().get(1).getWindows().get(0).getPosition().getY());
         Random r = new Random();
         boolean spawned = false;
-        if (r.nextInt(DIFFICULTY) == r.nextInt(DIFFICULTY)) {
-            Iterator<Bonus> it = bonus.iterator();
-            while (it.hasNext() && !spawned) {
-                Bonus lb = it.next();
+        Iterator<Bonus> it = bonus.iterator();
+        while (it.hasNext() && !spawned) {
+            Bonus lb = it.next();
+            if (r.nextInt(BONUS_DIFFICULTY) == r.nextInt(BONUS_DIFFICULTY)) {
                 if (!lb.isInGame()) {
                     Window window = palace.getRandomFloor().getRandomWindow();
-                    lb.setPosition(new Position(window.getPosition().getX(), -(windowHeight / 2)));
-                    lb.setInGame(true);
-                    spawned = true;
+                    if (bonus.stream().filter(b -> b.isInGame())
+                            .noneMatch(b -> b.getPosition().equals(window.getPosition()))) {
+                        lb.setPosition(new Position(window.getPosition().getX(), -(windowHeight / 2)));
+                        lb.setInGame(true);
+                        spawned = true;
+                    }
                 }
+                spawned = false;
             }
-            spawned = false;
         }
     }
 

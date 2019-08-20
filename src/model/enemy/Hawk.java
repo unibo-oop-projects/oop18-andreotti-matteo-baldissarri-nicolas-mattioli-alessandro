@@ -10,8 +10,9 @@ import utils.Pair;
  */
 public final class Hawk extends AbstractEnemy implements Enemy {
 
-    private static final int SPEED = 5;
     private static final double SCREEN_WIDTH = Toolkit.getDefaultToolkit().getScreenSize().getWidth();
+    private static final double RATIO = 30;
+    private static final double SPEED = (SCREEN_WIDTH / 12.5) / RATIO;
 
     /**
      * Hawk builder.

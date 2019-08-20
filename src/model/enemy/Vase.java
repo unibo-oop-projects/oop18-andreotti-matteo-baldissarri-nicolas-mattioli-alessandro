@@ -10,8 +10,10 @@ import utils.Pair;
  */
 public final class Vase extends AbstractEnemy implements Enemy {
 
-    private static final int SPEED = 5;
     private static final double SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().getHeight();
+    private static final double SIGHT_FLOORS = 11;
+    private static final double RATIO = 15;
+    private static final double SPEED = (SCREEN_HEIGHT / SIGHT_FLOORS) / RATIO;
 
     /**
      * Vase builder.
@@ -45,7 +47,7 @@ public final class Vase extends AbstractEnemy implements Enemy {
 
     @Override
     public boolean checkInGame() {
-        if (this.getEnvironment().getShape().getVertices()[3].y >= SCREEN_HEIGHT) {
+        if (this.getEnvironment().getShape().getVertices()[0].y >= SCREEN_HEIGHT) {
             this.setInGame(false);
             return false;
         }
